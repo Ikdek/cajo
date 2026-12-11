@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./components/badge/badge.scss" />
     <link rel="stylesheet" href="./components/notification/notification.scss" />
     <link rel="stylesheet" href="./components/tooltip/tooltip.scss" />
+    <link rel="stylesheet" href="./components/input/input.scss" />
   </head>
   <body>
     <div class="docs-layout">
@@ -53,7 +54,7 @@
               <li><a class="docs-nav__link docs-nav__link--soon" href="#loader">Indicateur de chargement</a></li>
               <li><a class="docs-nav__link" href="#tooltip">Infobulle</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#field">Champ de formulaire</a></li>
-              <li><a class="docs-nav__link docs-nav__link--soon" href="#input">Champ de texte</a></li>
+              <li><a class="docs-nav__link" href="#input">Champ de texte</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#textarea">Zone de texte</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#checkbox">Case à cocher</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#radio">Bouton radio</a></li>
@@ -589,9 +590,59 @@
         <section class="docs-section" id="input">
           <div class="docs-section__header">
             <h2 class="docs-section__title">Champ de texte</h2>
-            <span class="ui-badge ui-badge--neutral ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>À venir</span>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
           </div>
-          <p class="docs-section__description">Saisie d'un texte court. Module en cours de réalisation.</p>
+          <p class="docs-section__description">Saisie d'un texte court. La classe s'applique directement à l'élément <code>&lt;input&gt;</code> ; associez-lui toujours un libellé (<code>&lt;label&gt;</code> ou <code>aria-label</code>).</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">La couleur s'applique à la bordure, au curseur et au halo de focus. Cliquez dans un champ ou atteignez-le avec Tab.</p>
+          <div class="docs-demo">
+            <input class="ui-input ui-input--primary" id="input-primary" type="text" aria-label="Primaire" placeholder="Primaire" />
+            <input class="ui-input ui-input--secondary" id="input-secondary" type="text" aria-label="Secondaire" placeholder="Secondaire" />
+            <input class="ui-input ui-input--success" id="input-success" type="text" aria-label="Succès" placeholder="Succès" />
+            <input class="ui-input ui-input--warning" id="input-warning" type="text" aria-label="Avertissement" placeholder="Avertissement" />
+            <input class="ui-input ui-input--danger" id="input-danger" type="text" aria-label="Erreur" placeholder="Erreur" />
+            <input class="ui-input ui-input--neutral" id="input-neutral" type="text" aria-label="Neutre" placeholder="Neutre" />
+          </div>
+          <pre class="docs-code"><code>&lt;input class="ui-input ui-input--primary" id="input-primary" type="text" aria-label="Primaire" placeholder="Primaire" /&gt;
+&lt;input class="ui-input ui-input--secondary" id="input-secondary" type="text" aria-label="Secondaire" placeholder="Secondaire" /&gt;
+&lt;input class="ui-input ui-input--success" id="input-success" type="text" aria-label="Succès" placeholder="Succès" /&gt;
+&lt;input class="ui-input ui-input--warning" id="input-warning" type="text" aria-label="Avertissement" placeholder="Avertissement" /&gt;
+&lt;input class="ui-input ui-input--danger" id="input-danger" type="text" aria-label="Erreur" placeholder="Erreur" /&gt;
+&lt;input class="ui-input ui-input--neutral" id="input-neutral" type="text" aria-label="Neutre" placeholder="Neutre" /&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Petit : 32 px · Moyen : 40 px (par défaut) · Grand : 48 px.</p>
+          <div class="docs-demo">
+            <input class="ui-input ui-input--sm" id="input-sm" type="text" aria-label="Petit champ" placeholder="Petit" />
+            <input class="ui-input ui-input--md" id="input-md" type="text" aria-label="Champ moyen" placeholder="Moyen" />
+            <input class="ui-input ui-input--lg" id="input-lg" type="text" aria-label="Grand champ" placeholder="Grand" />
+          </div>
+          <pre class="docs-code"><code>&lt;input class="ui-input ui-input--sm" id="input-sm" type="text" aria-label="Petit champ" placeholder="Petit" /&gt;
+&lt;input class="ui-input ui-input--md" id="input-md" type="text" aria-label="Champ moyen" placeholder="Moyen" /&gt;
+&lt;input class="ui-input ui-input--lg" id="input-lg" type="text" aria-label="Grand champ" placeholder="Grand" /&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour les codes et identifiants.</p>
+          <div class="docs-demo">
+            <input class="ui-input ui-input--sans" id="input-sans" type="text" aria-label="Nom complet" placeholder="Plus Jakarta Sans" />
+            <input class="ui-input ui-input--mono" id="input-mono" type="text" aria-label="Clé d'API" placeholder="sk-cajo-0000" />
+          </div>
+          <pre class="docs-code"><code>&lt;input class="ui-input ui-input--sans" id="input-sans" type="text" aria-label="Nom complet" placeholder="Plus Jakarta Sans" /&gt;
+&lt;input class="ui-input ui-input--mono" id="input-mono" type="text" aria-label="Clé d'API" placeholder="sk-cajo-0000" /&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">États</h3>
+          <p class="docs-section__description">Une adresse invalide passe en erreur après la saisie (<code>:user-invalid</code>) ; <code>aria-invalid="true"</code> force cet état. Les attributs natifs <code>readonly</code> et <code>disabled</code> sont pris en charge.</p>
+          <div class="docs-demo">
+            <input class="ui-input" id="input-email" type="email" aria-label="Adresse e-mail" placeholder="vous@exemple.fr" required />
+            <input class="ui-input" id="input-invalid" type="text" aria-label="Identifiant" value="ab" aria-invalid="true" />
+            <input class="ui-input" id="input-readonly" type="text" aria-label="Référence" value="CAJO-2026-001" readonly />
+            <input class="ui-input" id="input-disabled" type="text" aria-label="Champ désactivé" placeholder="Indisponible" disabled />
+          </div>
+          <pre class="docs-code"><code>&lt;input class="ui-input" id="input-email" type="email" aria-label="Adresse e-mail" placeholder="vous@exemple.fr" required /&gt;
+&lt;input class="ui-input" id="input-invalid" type="text" aria-label="Identifiant" value="ab" aria-invalid="true" /&gt;
+&lt;input class="ui-input" id="input-readonly" type="text" aria-label="Référence" value="CAJO-2026-001" readonly /&gt;
+&lt;input class="ui-input" id="input-disabled" type="text" aria-label="Champ désactivé" placeholder="Indisponible" disabled /&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="textarea">
