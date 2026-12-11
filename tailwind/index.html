@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./docs.css" />
     <link rel="stylesheet" href="./components/button/button.css" />
+    <link rel="stylesheet" href="./components/notification/notification.css" />
   </head>
   <body>
     <header class="docs-header">
@@ -103,8 +104,219 @@
           <h2 class="docs-section__title">Barre de progression</h2>
         </section>
 
-        <section class="docs-section" id="notification">
-          <h2 class="docs-section__title">Notification</h2>
+        <section class="docs-section" id="notification" aria-labelledby="notification-title">
+          <div class="docs-button-heading">
+            <h2 class="docs-button-title" id="notification-title">Les notifications.</h2>
+            <p class="docs-lead">Informe l'utilisateur d'un événement : succès, avertissement ou erreur. Icône, message et bouton de fermeture facultatifs.</p>
+          </div>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Couleurs</h3>
+            <p class="docs-description">Six intentions, du message informatif à l'erreur critique. Utilisez <code>role="alert"</code> pour les messages urgents.</p>
+            <div class="docs-examples">
+              <div class="ui-notification ui-notification--primary" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">i</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Nouvelle version</p>
+                  <p class="ui-notification__message">CAJO 1.2 est disponible.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--secondary" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">★</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Astuce</p>
+                  <p class="ui-notification__message">Glissez-déposez vos fichiers pour les importer.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--success" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">✓</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Modifications enregistrées</p>
+                  <p class="ui-notification__message">Votre profil a bien été mis à jour.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--warning" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">!</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Espace presque plein</p>
+                  <p class="ui-notification__message">Il vous reste 5 % de stockage.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--danger" role="alert">
+                <span class="ui-notification__icon" aria-hidden="true">×</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Échec de l'envoi</p>
+                  <p class="ui-notification__message">Vérifiez votre connexion puis réessayez.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--neutral" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">•</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Maintenance prévue</p>
+                  <p class="ui-notification__message">Le service sera indisponible dimanche à 2 h.</p>
+                </div>
+              </div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;div class="ui-notification ui-notification--primary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Nouvelle version&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;CAJO 1.2 est disponible.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--secondary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;★&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Astuce&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Glissez-déposez vos fichiers pour les importer.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Modifications enregistrées&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Votre profil a bien été mis à jour.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--warning" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;!&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Espace presque plein&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Il vous reste 5 % de stockage.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--danger" role="alert"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;×&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Échec de l'envoi&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Vérifiez votre connexion puis réessayez.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--neutral" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;•&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Maintenance prévue&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Le service sera indisponible dimanche à 2 h.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Tailles</h3>
+            <p class="docs-description">Petit, moyen (par défaut) et grand.</p>
+            <div class="docs-examples">
+              <div class="ui-notification ui-notification--success ui-notification--sm" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">✓</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Petite notification</p>
+                  <p class="ui-notification__message">Message court.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--success ui-notification--md" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">✓</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Notification moyenne</p>
+                  <p class="ui-notification__message">Message court.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--success ui-notification--lg" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">✓</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Grande notification</p>
+                  <p class="ui-notification__message">Message court.</p>
+                </div>
+              </div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;div class="ui-notification ui-notification--success ui-notification--sm" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Petite notification&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success ui-notification--md" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Notification moyenne&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success ui-notification--lg" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Grande notification&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Polices</h3>
+            <p class="docs-description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+            <div class="docs-examples">
+              <div class="ui-notification ui-notification--primary ui-notification--sans" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">i</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Plus Jakarta Sans</p>
+                  <p class="ui-notification__message">Police par défaut.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--primary ui-notification--mono" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">i</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">JetBrains Mono</p>
+                  <p class="ui-notification__message">Build terminé en 1,2 s.</p>
+                </div>
+              </div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;div class="ui-notification ui-notification--primary ui-notification--sans" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Plus Jakarta Sans&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Police par défaut.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--primary ui-notification--mono" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;JetBrains Mono&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Build terminé en 1,2 s.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Fermeture et contenu minimal</h3>
+            <p class="docs-description">La croix est une case à cocher stylée : cochée, elle masque la notification via <code>:has()</code>, sans JavaScript. Le message est facultatif.</p>
+            <div class="docs-examples">
+              <div class="ui-notification ui-notification--warning" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">!</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Session bientôt expirée</p>
+                  <p class="ui-notification__message">Enregistrez votre travail.</p>
+                </div>
+                <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /><span aria-hidden="true">×</span></label>
+              </div>
+              <div class="ui-notification ui-notification--secondary" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">i</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Copié dans le presse-papiers</p>
+                </div>
+                <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /><span aria-hidden="true">×</span></label>
+              </div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;div class="ui-notification ui-notification--warning" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;!&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Session bientôt expirée&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Enregistrez votre travail.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--secondary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Copié dans le presse-papiers&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</code></pre></details>
+          </article>
         </section>
 
         <section class="docs-section" id="loader">
