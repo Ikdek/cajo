@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./docs/docs.scss" />
     <link rel="stylesheet" href="./components/badge/badge.scss" />
+    <link rel="stylesheet" href="./components/notification/notification.scss" />
+    <link rel="stylesheet" href="./components/tooltip/tooltip.scss" />
   </head>
   <body>
     <div class="docs-layout">
@@ -47,9 +49,9 @@
               <li><a class="docs-nav__link docs-nav__link--soon" href="#button">Bouton</a></li>
               <li><a class="docs-nav__link" href="#badge">Badge</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#progress">Barre de progression</a></li>
-              <li><a class="docs-nav__link docs-nav__link--soon" href="#notification">Notification</a></li>
+              <li><a class="docs-nav__link" href="#notification">Notification</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#loader">Indicateur de chargement</a></li>
-              <li><a class="docs-nav__link docs-nav__link--soon" href="#tooltip">Infobulle</a></li>
+              <li><a class="docs-nav__link" href="#tooltip">Infobulle</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#field">Champ de formulaire</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#input">Champ de texte</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#textarea">Zone de texte</a></li>
@@ -211,9 +213,213 @@
         <section class="docs-section" id="notification">
           <div class="docs-section__header">
             <h2 class="docs-section__title">Notification</h2>
-            <span class="ui-badge ui-badge--neutral ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>À venir</span>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
           </div>
-          <p class="docs-section__description">Informe l'utilisateur d'un événement. Module en cours de réalisation.</p>
+          <p class="docs-section__description">Informe l'utilisateur d'un événement : succès, avertissement ou erreur. Icône, message et bouton de fermeture facultatifs.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">Six intentions, du message informatif à l'erreur critique. Utilisez <code>role="alert"</code> pour les messages urgents.</p>
+          <div class="docs-demo">
+            <div class="ui-notification ui-notification--primary" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">i</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Nouvelle version</p>
+                <p class="ui-notification__message">CAJO 1.2 est disponible.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--secondary" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">★</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Astuce</p>
+                <p class="ui-notification__message">Glissez-déposez vos fichiers pour les importer.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--success" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">✓</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Modifications enregistrées</p>
+                <p class="ui-notification__message">Votre profil a bien été mis à jour.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--warning" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">!</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Espace presque plein</p>
+                <p class="ui-notification__message">Il vous reste 5 % de stockage.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--danger" role="alert">
+              <span class="ui-notification__icon" aria-hidden="true">×</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Échec de l'envoi</p>
+                <p class="ui-notification__message">Vérifiez votre connexion puis réessayez.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--neutral" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">•</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Maintenance prévue</p>
+                <p class="ui-notification__message">Le service sera indisponible dimanche à 2 h.</p>
+              </div>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-notification ui-notification--primary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Nouvelle version&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;CAJO 1.2 est disponible.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--secondary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;★&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Astuce&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Glissez-déposez vos fichiers pour les importer.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Modifications enregistrées&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Votre profil a bien été mis à jour.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--warning" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;!&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Espace presque plein&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Il vous reste 5 % de stockage.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--danger" role="alert"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;×&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Échec de l'envoi&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Vérifiez votre connexion puis réessayez.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--neutral" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;•&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Maintenance prévue&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Le service sera indisponible dimanche à 2 h.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Petit, moyen (par défaut) et grand.</p>
+          <div class="docs-demo">
+            <div class="ui-notification ui-notification--success ui-notification--sm" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">✓</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Petite notification</p>
+                <p class="ui-notification__message">Message court.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--success ui-notification--md" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">✓</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Notification moyenne</p>
+                <p class="ui-notification__message">Message court.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--success ui-notification--lg" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">✓</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Grande notification</p>
+                <p class="ui-notification__message">Message court.</p>
+              </div>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-notification ui-notification--success ui-notification--sm" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Petite notification&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success ui-notification--md" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Notification moyenne&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success ui-notification--lg" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Grande notification&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <div class="ui-notification ui-notification--primary ui-notification--sans" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">i</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Plus Jakarta Sans</p>
+                <p class="ui-notification__message">Police par défaut.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--primary ui-notification--mono" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">i</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">JetBrains Mono</p>
+                <p class="ui-notification__message">Build terminé en 1,2 s.</p>
+              </div>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-notification ui-notification--primary ui-notification--sans" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Plus Jakarta Sans&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Police par défaut.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--primary ui-notification--mono" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;JetBrains Mono&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Build terminé en 1,2 s.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Fermeture et contenu minimal</h3>
+          <p class="docs-section__description">La croix est une case à cocher stylée : cochée, elle masque la notification via <code>:has()</code>, sans JavaScript. Le message est facultatif.</p>
+          <div class="docs-demo">
+            <div class="ui-notification ui-notification--warning" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">!</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Session bientôt expirée</p>
+                <p class="ui-notification__message">Enregistrez votre travail.</p>
+              </div>
+              <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /><span aria-hidden="true">×</span></label>
+            </div>
+            <div class="ui-notification ui-notification--secondary" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">i</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Copié dans le presse-papiers</p>
+              </div>
+              <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /><span aria-hidden="true">×</span></label>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-notification ui-notification--warning" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;!&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Session bientôt expirée&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Enregistrez votre travail.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--secondary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Copié dans le presse-papiers&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="loader">
@@ -227,9 +433,149 @@
         <section class="docs-section" id="tooltip">
           <div class="docs-section__header">
             <h2 class="docs-section__title">Infobulle</h2>
-            <span class="ui-badge ui-badge--neutral ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>À venir</span>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
           </div>
-          <p class="docs-section__description">Affiche une information au survol ou au focus. Module en cours de réalisation.</p>
+          <p class="docs-section__description">Affiche une information courte au survol ou au focus d'un élément. La bulle est reliée au déclencheur par <code>aria-describedby</code>.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">Survolez ou atteignez chaque déclencheur avec Tab : la bulle apparaît au survol comme au focus clavier.</p>
+          <div class="docs-demo">
+            <span class="ui-tooltip ui-tooltip--primary">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-primary">Primaire</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-primary">Information générale</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--secondary">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-secondary">Secondaire</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-secondary">Astuce ou raccourci</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--success">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-success">Succès</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-success">Action réussie</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--warning">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-warning">Avertissement</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-warning">À vérifier avant de continuer</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--danger">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-danger">Erreur</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-danger">Action irréversible</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--neutral">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-neutral">Neutre</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-neutral">Détail secondaire</span>
+            </span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-tooltip ui-tooltip--primary"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-primary"&gt;Primaire&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-primary"&gt;Information générale&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--secondary"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-secondary"&gt;Secondaire&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-secondary"&gt;Astuce ou raccourci&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--success"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-success"&gt;Succès&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-success"&gt;Action réussie&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--warning"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-warning"&gt;Avertissement&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-warning"&gt;À vérifier avant de continuer&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--danger"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-danger"&gt;Erreur&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-danger"&gt;Action irréversible&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--neutral"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-neutral"&gt;Neutre&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-neutral"&gt;Détail secondaire&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Positions</h3>
+          <p class="docs-section__description">En haut par défaut, ou <code>--bottom</code>, <code>--left</code> et <code>--right</code>.</p>
+          <div class="docs-demo">
+            <span class="ui-tooltip ui-tooltip--top">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-top">En haut</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-top">Position par défaut</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--bottom">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-bottom">En bas</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-bottom">Sous le déclencheur</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--left">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-left">À gauche</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-left">À gauche</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--right">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-right">À droite</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-right">À droite</span>
+            </span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-tooltip ui-tooltip--top"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-top"&gt;En haut&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-top"&gt;Position par défaut&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--bottom"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-bottom"&gt;En bas&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-bottom"&gt;Sous le déclencheur&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--left"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-left"&gt;À gauche&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-left"&gt;À gauche&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--right"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-right"&gt;À droite&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-right"&gt;À droite&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Petit, moyen (par défaut) et grand.</p>
+          <div class="docs-demo">
+            <span class="ui-tooltip ui-tooltip--sm">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-sm">Petite</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-sm">Petite infobulle</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--md">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-md">Moyenne</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-md">Infobulle moyenne</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--lg">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-lg">Grande</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-lg">Grande infobulle</span>
+            </span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-tooltip ui-tooltip--sm"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-sm"&gt;Petite&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-sm"&gt;Petite infobulle&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--md"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-md"&gt;Moyenne&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-md"&gt;Infobulle moyenne&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--lg"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-lg"&gt;Grande&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-lg"&gt;Grande infobulle&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <span class="ui-tooltip ui-tooltip--sans">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-sans">Plus Jakarta Sans</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-sans">Police par défaut</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--mono">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-mono">JetBrains Mono</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-mono">Ctrl + Maj + P</span>
+            </span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-tooltip ui-tooltip--sans"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-sans"&gt;Plus Jakarta Sans&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-sans"&gt;Police par défaut&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--mono"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-mono"&gt;JetBrains Mono&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-mono"&gt;Ctrl + Maj + P&lt;/span&gt;
+&lt;/span&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="field">

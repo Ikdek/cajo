@@ -1,0 +1,219 @@
+@use 'sass:color';
+@use 'sass:map';
+@use 'sass:meta';
+@use '../../abstracts/variables' as *;
+@use '../../abstracts/mixins' as *;
+
+$offset: 0.625rem;
+$arrow: 0.625rem;
+
+$sizes: (
+  sm: (font-size: 0.75rem, padding: 0.25rem 0.5rem, radius: 0.375rem),
+  md: (font-size: 0.8125rem, padding: 0.375rem 0.625rem, radius: $radius-sm),
+  lg: (font-size: 0.9375rem, padding: 0.5rem 0.875rem, radius: 0.75rem),
+);
+
+@mixin tooltip-color($color) {
+  --tooltip-bg: #{color.mix($color, $surface-raised, 20%)};
+  --tooltip-border: #{color.change($color, $alpha: 0.45)};
+  --tooltip-glow: #{color.change($color, $alpha: 0.25)};
+  --tooltip-accent: #{$color};
+}
+
+@mixin tooltip-size($size) {
+  --tooltip-padding: #{map.get($sizes, $size, padding)};
+  --tooltip-radius: #{map.get($sizes, $size, radius)};
+  --tooltip-font-size: #{map.get($sizes, $size, font-size)};
+}
+
+.ui-tooltip {
+  @include tooltip-color(map.get($colors, primary));
+  @include tooltip-size(md);
+  --tooltip-font: #{meta.inspect(map.get($fonts, sans))};
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+
+  &__trigger {
+    @include focus-ring;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: none;
+    color: $text;
+    font: inherit;
+    text-decoration: underline dotted var(--tooltip-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    cursor: help;
+
+    &:focus-visible {
+      outline-color: var(--tooltip-accent);
+    }
+  }
+
+  &__bubble {
+    position: absolute;
+    z-index: 10;
+    bottom: calc(100% + #{$offset});
+    left: 50%;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 16rem;
+    padding: var(--tooltip-padding);
+    border: 1px solid var(--tooltip-border);
+    border-radius: var(--tooltip-radius);
+    background-color: var(--tooltip-bg);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.4), 0 0 1rem var(--tooltip-glow);
+    color: $text;
+    font-family: var(--tooltip-font);
+    font-size: var(--tooltip-font-size);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% 0.25rem;
+    transition: opacity 150ms ease, translate 150ms ease, visibility 150ms;
+
+    // Flèche
+    &::before {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: $arrow;
+      height: $arrow;
+      border: 0 solid var(--tooltip-border);
+      border-width: 0 1px 1px 0;
+      background-color: var(--tooltip-bg);
+      translate: -50% -50%;
+      rotate: 45deg;
+    }
+
+    // Pont invisible : la bulle reste ouverte quand le pointeur la rejoint.
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      height: $offset;
+    }
+  }
+
+  &:hover &__bubble,
+  &:focus-within &__bubble {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+  }
+
+  // Positions
+  &--bottom &__bubble {
+    top: calc(100% + #{$offset});
+    bottom: auto;
+    translate: -50% -0.25rem;
+
+    &::before {
+      top: 0;
+      border-width: 1px 0 0 1px;
+    }
+
+    &::after {
+      top: auto;
+      bottom: 100%;
+    }
+  }
+
+  &--left &__bubble,
+  &--right &__bubble {
+    top: 50%;
+    bottom: auto;
+
+    &::before {
+      top: 50%;
+    }
+
+    &::after {
+      top: 0;
+      bottom: 0;
+      width: $offset;
+      height: auto;
+    }
+  }
+
+  &--left &__bubble {
+    right: calc(100% + #{$offset});
+    left: auto;
+    translate: 0.25rem -50%;
+
+    &::before {
+      left: 100%;
+      border-width: 1px 1px 0 0;
+    }
+
+    &::after {
+      right: auto;
+      left: 100%;
+    }
+  }
+
+  &--right &__bubble {
+    left: calc(100% + #{$offset});
+    translate: -0.25rem -50%;
+
+    &::before {
+      left: 0;
+      border-width: 0 0 1px 1px;
+    }
+
+    &::after {
+      right: 100%;
+      left: auto;
+    }
+  }
+
+  &--bottom:hover &__bubble,
+  &--bottom:focus-within &__bubble {
+    translate: -50% 0;
+  }
+
+  &--left:hover &__bubble,
+  &--left:focus-within &__bubble,
+  &--right:hover &__bubble,
+  &--right:focus-within &__bubble {
+    translate: 0 -50%;
+  }
+
+  @each $name, $color in $colors {
+    &--#{$name} {
+      @include tooltip-color($color);
+    }
+  }
+
+  @each $size, $values in $sizes {
+    &--#{$size} {
+      @include tooltip-size($size);
+    }
+  }
+
+  @each $name, $family in $fonts {
+    &--#{$name} {
+      --tooltip-font: #{meta.inspect($family)};
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tooltip__bubble {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-tooltip__bubble,
+  .ui-tooltip__bubble::before {
+    border-color: CanvasText;
+  }
+}
