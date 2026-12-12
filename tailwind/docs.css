@@ -42,3 +42,19 @@
 .docs-note { @apply mt-5 border-l-2 pl-4 text-xs leading-6; border-color: #8b5cf6; color: #a5aacb; }
 .docs-footer { @apply border-t px-6 py-6 text-center text-xs; border-color: #34385b; color: #a5aacb; }
 @media (forced-colors: active) { html { scrollbar-color: auto; } }
+
+
+.docs-input-demo { @apply grid gap-5 md:grid-cols-2; }
+.docs-input-sample { @apply flex min-w-0 flex-col gap-3 rounded-xl border p-4; border-color: #34385b; background: #0b0d1a; }
+.docs-input-sample > span, .docs-input-sample > label { @apply text-sm font-medium; }
+.docs-input-hint { @apply mt-2 text-xs leading-5; color: #a5aacb; }
+.docs-input-sample .ui-input { @apply max-w-none; }
+
+.docs-input-heading { @apply mb-8 max-w-3xl; }
+.docs-input-title { @apply mb-4 text-4xl font-bold tracking-tight sm:text-5xl; }
+
+/* Démonstration du champ de message illustré dans la référence. */
+.docs-input-message { @apply relative flex max-w-sm items-center; }
+.docs-input-message .ui-input { @apply max-w-none pr-14; }
+.docs-input-send { @apply absolute right-2 inline-flex h-9 w-9 items-center justify-center rounded-full; color: #080b18; background: linear-gradient(135deg, #8b5cf6, #38bdf8); box-shadow: 0 0 1rem rgb(99 102 241 / 35%); }
+.docs-input-message::after { content: ""; @apply pointer-events-none absolute bottom-0 left-1 h-2 w-12 rounded-full; background: #8b5cf6; filter: blur(0.75rem); opacity: 0.7; }

@@ -1,0 +1,127 @@
+@reference "tailwindcss";
+
+/* Référence Sass : sc/feat/champTexte, commit 7fa43e6.
+   Mélanges de couleurs compilés depuis Sass pour préserver son rendu. */
+.ui-input {
+  --input-bg: rgb(7.8588235294%, 7.1921568627%, 18.9411764706%);
+  --input-border: rgba(99, 102, 241, 0.3);
+  --input-border-hover: rgba(99, 102, 241, 0.55);
+  --input-accent: #6366f1;
+  --input-ring: rgba(99, 102, 241, 0.25);
+  min-height: 2.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  @apply block box-border w-full max-w-96;
+  margin: 0;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: #f1f2fb;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+  caret-color: var(--input-accent);
+  @apply appearance-none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.ui-input::placeholder {
+  color: #6e7194;
+  opacity: 1;
+}
+.ui-input:hover:not(:disabled, :focus) {
+  border-color: var(--input-border-hover);
+}
+.ui-input:focus {
+  outline: none;
+}
+.ui-input:focus-visible {
+  border-color: var(--input-accent);
+  box-shadow: 0 0 0 3px var(--input-ring), 0 0 1rem var(--input-ring);
+}
+.ui-input:user-invalid, .ui-input[aria-invalid=true] {
+  --input-bg: rgb(11.1529411765%, 6.3921568627%, 14.8705882353%);
+  --input-border: rgba(239, 68, 68, 0.3);
+  --input-border-hover: rgba(239, 68, 68, 0.55);
+  --input-accent: #ef4444;
+  --input-ring: rgba(239, 68, 68, 0.25);
+}
+.ui-input:read-only:not(:disabled) {
+  border-style: dashed;
+  background-color: #0f0d24;
+}
+.ui-input:disabled {
+  border-color: rgba(255, 255, 255, 0.08);
+  background-color: #0f0d24;
+  color: #6e7194;
+  cursor: not-allowed;
+}
+.ui-input--primary {
+  --input-bg: rgb(7.8588235294%, 7.1921568627%, 18.9411764706%);
+  --input-border: rgba(99, 102, 241, 0.3);
+  --input-border-hover: rgba(99, 102, 241, 0.55);
+  --input-accent: #6366f1;
+  --input-ring: rgba(99, 102, 241, 0.25);
+}
+.ui-input--secondary {
+  --input-bg: rgb(5.6705882353%, 9.0745098039%, 18.2588235294%);
+  --input-border: rgba(6, 182, 212, 0.3);
+  --input-border-hover: rgba(6, 182, 212, 0.55);
+  --input-accent: #06b6d4;
+  --input-ring: rgba(6, 182, 212, 0.25);
+}
+.ui-input--success {
+  --input-bg: rgb(5.9058823529%, 9.1450980392%, 16.3058823529%);
+  --input-border: rgba(16, 185, 129, 0.3);
+  --input-border-hover: rgba(16, 185, 129, 0.55);
+  --input-accent: #10b981;
+  --input-ring: rgba(16, 185, 129, 0.25);
+}
+.ui-input--warning {
+  --input-bg: rgb(11.2941176471%, 8.5098039216%, 13.5294117647%);
+  --input-border: rgba(245, 158, 11, 0.3);
+  --input-border-hover: rgba(245, 158, 11, 0.55);
+  --input-accent: #f59e0b;
+  --input-ring: rgba(245, 158, 11, 0.25);
+}
+
+
+.ui-input--sm {
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+}
+.ui-input--md {
+  min-height: 2.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+.ui-input--lg {
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+}
+.ui-input--sans {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+.ui-input--mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-input {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .ui-input {
+    border-color: FieldText;
+  }
+  .ui-input:focus-visible {
+    outline: 2px solid Highlight;
+  }
+  .ui-input:disabled {
+    border-color: GrayText;
+  }
+}
