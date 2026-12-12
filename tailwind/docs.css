@@ -42,3 +42,11 @@
 .docs-note { @apply mt-5 border-l-2 pl-4 text-xs leading-6; border-color: #8b5cf6; color: #a5aacb; }
 .docs-footer { @apply border-t px-6 py-6 text-center text-xs; border-color: #34385b; color: #a5aacb; }
 @media (forced-colors: active) { html { scrollbar-color: auto; } }
+
+/* Présentation des démonstrations de zone de texte. */
+.docs-textarea-demo { @apply grid gap-5 md:grid-cols-2; }
+.docs-textarea-sample { @apply flex min-w-0 flex-col gap-3 rounded-xl border p-4; border-color: #34385b; background: #0b0d1a; }
+.docs-textarea-sample > label { @apply text-sm font-medium; }
+.docs-textarea-sample .ui-textarea { @apply max-w-none; }
+.docs-textarea-feature { @apply max-w-2xl; }
+.docs-textarea-hint { @apply mt-2 text-xs leading-5; color: #a5aacb; }
