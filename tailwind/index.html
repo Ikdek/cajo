@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./docs.css" />
     <link rel="stylesheet" href="./components/button/button.css" />
+    <link rel="stylesheet" href="./components/textarea/textarea.css" />
   </head>
   <body>
     <header class="docs-header">
@@ -123,8 +124,86 @@
           <h2 class="docs-section__title">Champ de texte</h2>
         </section>
 
-        <section class="docs-section" id="textarea">
-          <h2 class="docs-section__title">Zone de texte</h2>
+                <section class="docs-section" id="textarea" aria-labelledby="textarea-title">
+          <div class="docs-button-heading">
+            <h2 class="docs-button-title" id="textarea-title">La zone de texte.</h2>
+            <p class="docs-lead">Saisissez un message sur plusieurs lignes, avec les palettes et la typographie de Nova UI. Aucun JavaScript.</p>
+          </div>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Démonstration principale</h3>
+            <p class="docs-description">Une zone sombre, son accent violet et sa poignée de redimensionnement native reprennent la référence visuelle.</p>
+            <div class="docs-textarea-feature">
+              <div class="docs-textarea-sample">
+                <label for="textarea-message">Votre message</label>
+                <textarea class="ui-textarea ui-textarea--primary ui-textarea--md ui-textarea--sans" id="textarea-message" rows="4" placeholder="Écrivez votre message ici..."></textarea>
+              </div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label for="textarea-message"&gt;Votre message&lt;/label&gt;
+&lt;textarea class="ui-textarea ui-textarea--primary ui-textarea--md ui-textarea--sans" id="textarea-message" rows="4" placeholder="Écrivez votre message ici..."&gt;&lt;/textarea&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Quatre couleurs</h3>
+            <p class="docs-description">Violet Nebula, Arctic Cyan, Emerald Pulse et Solar Amber.</p>
+            <div class="docs-textarea-demo">
+              <div class="docs-textarea-sample"><label for="textarea-primary">Primaire</label><textarea class="ui-textarea ui-textarea--primary" id="textarea-primary" rows="3" placeholder="Violet Nebula"></textarea></div>
+              <div class="docs-textarea-sample"><label for="textarea-secondary">Secondaire</label><textarea class="ui-textarea ui-textarea--secondary" id="textarea-secondary" rows="3" placeholder="Arctic Cyan"></textarea></div>
+              <div class="docs-textarea-sample"><label for="textarea-success">Succès</label><textarea class="ui-textarea ui-textarea--success" id="textarea-success" rows="3" placeholder="Emerald Pulse"></textarea></div>
+              <div class="docs-textarea-sample"><label for="textarea-warning">Avertissement</label><textarea class="ui-textarea ui-textarea--warning" id="textarea-warning" rows="3" placeholder="Solar Amber"></textarea></div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label for="textarea-primary"&gt;Primaire&lt;/label&gt;
+&lt;textarea class="ui-textarea ui-textarea--primary" id="textarea-primary" rows="3" placeholder="Violet Nebula"&gt;&lt;/textarea&gt;
+&lt;label for="textarea-secondary"&gt;Secondaire&lt;/label&gt;
+&lt;textarea class="ui-textarea ui-textarea--secondary" id="textarea-secondary" rows="3" placeholder="Arctic Cyan"&gt;&lt;/textarea&gt;
+&lt;label for="textarea-success"&gt;Succès&lt;/label&gt;
+&lt;textarea class="ui-textarea ui-textarea--success" id="textarea-success" rows="3" placeholder="Emerald Pulse"&gt;&lt;/textarea&gt;
+&lt;label for="textarea-warning"&gt;Avertissement&lt;/label&gt;
+&lt;textarea class="ui-textarea ui-textarea--warning" id="textarea-warning" rows="3" placeholder="Solar Amber"&gt;&lt;/textarea&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Trois tailles</h3>
+            <p class="docs-description">Petit : 80 px minimum ; moyen : 128 px ; grand : 192 px. Redimensionnement vertical natif.</p>
+            <div class="docs-textarea-demo">
+              <div class="docs-textarea-sample"><label for="textarea-sm">Petit</label><textarea class="ui-textarea ui-textarea--sm" id="textarea-sm" rows="2" placeholder="Taille sm"></textarea></div>
+              <div class="docs-textarea-sample"><label for="textarea-md">Moyen</label><textarea class="ui-textarea ui-textarea--md" id="textarea-md" rows="3" placeholder="Taille md (par défaut)"></textarea></div>
+              <div class="docs-textarea-sample"><label for="textarea-lg">Grand</label><textarea class="ui-textarea ui-textarea--lg" id="textarea-lg" rows="5" placeholder="Taille lg"></textarea></div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;textarea class="ui-textarea ui-textarea--sm" id="textarea-sm" rows="2" placeholder="Taille sm"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--md" id="textarea-md" rows="3" placeholder="Taille md (par défaut)"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--lg" id="textarea-lg" rows="5" placeholder="Taille lg"&gt;&lt;/textarea&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Deux polices</h3>
+            <p class="docs-description">Plus Jakarta Sans pour le texte courant, JetBrains Mono pour le texte technique.</p>
+            <div class="docs-textarea-demo">
+              <div class="docs-textarea-sample"><label for="textarea-sans">Plus Jakarta Sans</label><textarea class="ui-textarea ui-textarea--sans" id="textarea-sans" rows="3" placeholder="Un message lisible"></textarea></div>
+              <div class="docs-textarea-sample"><label for="textarea-mono">JetBrains Mono</label><textarea class="ui-textarea ui-textarea--mono" id="textarea-mono" rows="3" placeholder="build_output_2026"></textarea></div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;textarea class="ui-textarea ui-textarea--sans" id="textarea-sans" rows="3" placeholder="Un message lisible"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--mono" id="textarea-mono" rows="3" placeholder="build_output_2026"&gt;&lt;/textarea&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">États et accessibilité</h3>
+            <p class="docs-description">Chaque zone a un libellé visible. L’erreur est reliée au champ par aria-describedby et ne dépend pas seulement de la couleur.</p>
+            <div class="docs-textarea-demo">
+              <div class="docs-textarea-sample"><label for="textarea-error">Message — erreur</label><textarea class="ui-textarea ui-textarea--primary" id="textarea-error" rows="3" aria-invalid="true" aria-describedby="textarea-error-message">Texte trop court</textarea><p class="docs-textarea-hint" id="textarea-error-message">Saisissez au moins 20 caractères.</p></div>
+              <div class="docs-textarea-sample"><label for="textarea-disabled">Désactivée</label><textarea class="ui-textarea" id="textarea-disabled" rows="3" placeholder="Indisponible" disabled></textarea></div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label for="textarea-error"&gt;Message — erreur&lt;/label&gt;
+&lt;textarea class="ui-textarea ui-textarea--primary" id="textarea-error" rows="3" aria-invalid="true" aria-describedby="textarea-error-message"&gt;Texte trop court&lt;/textarea&gt;
+&lt;p id="textarea-error-message"&gt;Saisissez au moins 20 caractères.&lt;/p&gt;
+&lt;label for="textarea-disabled"&gt;Désactivée&lt;/label&gt;
+&lt;textarea class="ui-textarea" id="textarea-disabled" rows="3" placeholder="Indisponible" disabled&gt;&lt;/textarea&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Combiner les variantes</h3>
+            <p class="docs-description">Associez Solar Amber, la taille large et la police monospace.</p>
+            <div class="docs-textarea-sample docs-textarea-feature">
+              <label for="textarea-combined">Détail technique</label>
+              <textarea class="ui-textarea ui-textarea--warning ui-textarea--lg ui-textarea--mono" id="textarea-combined" rows="5" placeholder="Décrivez le problème..."></textarea>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label for="textarea-combined"&gt;Détail technique&lt;/label&gt;
+&lt;textarea class="ui-textarea ui-textarea--warning ui-textarea--lg ui-textarea--mono" id="textarea-combined" rows="5" placeholder="Décrivez le problème..."&gt;&lt;/textarea&gt;</code></pre></details>
+          </article>
         </section>
 
         <section class="docs-section" id="checkbox">
