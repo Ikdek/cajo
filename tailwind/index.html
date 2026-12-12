@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./docs.css" />
     <link rel="stylesheet" href="./components/button/button.css" />
+    <link rel="stylesheet" href="./components/checkbox/checkbox.css" />
   </head>
   <body>
     <header class="docs-header">
@@ -127,8 +128,88 @@
           <h2 class="docs-section__title">Zone de texte</h2>
         </section>
 
-        <section class="docs-section" id="checkbox">
-          <h2 class="docs-section__title">Case à cocher</h2>
+        <section class="docs-section" id="checkbox" aria-labelledby="checkbox-title">
+          <div class="docs-button-heading">
+            <h2 class="docs-button-title" id="checkbox-title">La case à cocher.</h2>
+            <p class="docs-lead">Activez ou désactivez une option avec un contrôle natif, stylé pour Nova UI et utilisable sans JavaScript.</p>
+          </div>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Démonstration principale</h3>
+            <p class="docs-description">La case cochée et la case décochée restent de vrais contrôles accessibles au clavier.</p>
+            <div class="docs-checkbox-demo">
+              <div class="docs-checkbox-sample">
+                <span>Préférences</span>
+                <label class="ui-checkbox ui-checkbox--primary">
+                  <input class="ui-checkbox__control" type="checkbox" id="checkbox-terms" checked />
+                  <span class="ui-checkbox__label">Accepter les conditions</span>
+                </label>
+                <label class="ui-checkbox ui-checkbox--primary">
+                  <input class="ui-checkbox__control" type="checkbox" id="checkbox-remember" />
+                  <span class="ui-checkbox__label">Se souvenir de moi</span>
+                </label>
+              </div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary"&gt;
+  &lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-terms" checked /&gt;
+  &lt;span class="ui-checkbox__label"&gt;Accepter les conditions&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--primary"&gt;
+  &lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-remember" /&gt;
+  &lt;span class="ui-checkbox__label"&gt;Se souvenir de moi&lt;/span&gt;
+&lt;/label&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Quatre couleurs</h3>
+            <p class="docs-description">Primaire, secondaire, succès et avertissement reprennent les quatre palettes du projet.</p>
+            <div class="docs-checkbox-demo">
+              <label class="ui-checkbox ui-checkbox--primary"><input class="ui-checkbox__control" type="checkbox" id="checkbox-primary" checked /><span class="ui-checkbox__label">Violet Nebula</span></label>
+              <label class="ui-checkbox ui-checkbox--secondary"><input class="ui-checkbox__control" type="checkbox" id="checkbox-secondary" checked /><span class="ui-checkbox__label">Arctic Cyan</span></label>
+              <label class="ui-checkbox ui-checkbox--success"><input class="ui-checkbox__control" type="checkbox" id="checkbox-success" checked /><span class="ui-checkbox__label">Emerald Pulse</span></label>
+              <label class="ui-checkbox ui-checkbox--warning"><input class="ui-checkbox__control" type="checkbox" id="checkbox-warning" checked /><span class="ui-checkbox__label">Solar Amber</span></label>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-primary" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Violet Nebula&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--secondary"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-secondary" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Arctic Cyan&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--success"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-success" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Emerald Pulse&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--warning"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-warning" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Solar Amber&lt;/span&gt;&lt;/label&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Trois tailles</h3>
+            <p class="docs-description">Petite : 16 px ; moyenne : 20 px ; grande : 24 px.</p>
+            <div class="docs-checkbox-demo">
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--sm"><input class="ui-checkbox__control" type="checkbox" id="checkbox-sm" checked /><span class="ui-checkbox__label">Petit</span></label>
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--md"><input class="ui-checkbox__control" type="checkbox" id="checkbox-md" checked /><span class="ui-checkbox__label">Moyen</span></label>
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--lg"><input class="ui-checkbox__control" type="checkbox" id="checkbox-lg" checked /><span class="ui-checkbox__label">Grand</span></label>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--sm"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-sm" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Petit&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--md"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-md" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Moyen&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--lg"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-lg" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Grand&lt;/span&gt;&lt;/label&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Deux polices</h3>
+            <p class="docs-description">Plus Jakarta Sans pour le texte courant et JetBrains Mono pour le texte technique.</p>
+            <div class="docs-checkbox-demo">
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--sans"><input class="ui-checkbox__control" type="checkbox" id="checkbox-sans" checked /><span class="ui-checkbox__label">Plus Jakarta Sans</span></label>
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--mono"><input class="ui-checkbox__control" type="checkbox" id="checkbox-mono" checked /><span class="ui-checkbox__label">JetBrains Mono</span></label>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--sans"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-sans" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Plus Jakarta Sans&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--mono"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-mono" checked /&gt;&lt;span class="ui-checkbox__label"&gt;JetBrains Mono&lt;/span&gt;&lt;/label&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">État désactivé et combinaison</h3>
+            <p class="docs-description">Le navigateur gère l’état coché. L’état désactivé n’est pas interactif. Les variantes se combinent sans script.</p>
+            <div class="docs-checkbox-demo">
+              <label class="ui-checkbox ui-checkbox--primary"><input class="ui-checkbox__control" type="checkbox" id="checkbox-disabled" disabled /><span class="ui-checkbox__label">Option indisponible</span></label>
+              <label class="ui-checkbox ui-checkbox--warning ui-checkbox--lg ui-checkbox--mono"><input class="ui-checkbox__control" type="checkbox" id="checkbox-combined" checked /><span class="ui-checkbox__label">Confirmer la suppression</span></label>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary"&gt;
+  &lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-disabled" disabled /&gt;
+  &lt;span class="ui-checkbox__label"&gt;Option indisponible&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--warning ui-checkbox--lg ui-checkbox--mono"&gt;
+  &lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-combined" checked /&gt;
+  &lt;span class="ui-checkbox__label"&gt;Confirmer la suppression&lt;/span&gt;
+&lt;/label&gt;</code></pre></details>
+          </article>
         </section>
 
         <section class="docs-section" id="radio">
