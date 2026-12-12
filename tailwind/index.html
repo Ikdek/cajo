@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./docs.css" />
     <link rel="stylesheet" href="./components/button/button.css" />
+    <link rel="stylesheet" href="./components/input/input.css" />
   </head>
   <body>
     <header class="docs-header">
@@ -119,8 +120,113 @@
           <h2 class="docs-section__title">Champ de formulaire</h2>
         </section>
 
-        <section class="docs-section" id="input">
-          <h2 class="docs-section__title">Champ de texte</h2>
+        <section class="docs-section" id="input" aria-labelledby="input-title">
+          <div class="docs-input-heading">
+            <h2 class="docs-input-title" id="input-title">Le champ de texte</h2>
+            <p class="docs-lead">Saisie courte, contraste maîtrisé et libellés accessibles, avec les variantes du système CAJO.</p>
+          </div>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Champ de message</h3>
+            <p class="docs-description">Exemple inspiré de la référence Nova UI, avec une action d’envoi décorative sans JavaScript.</p>
+            <div class="docs-input-message">
+              <label class="sr-only" for="input-message">Votre message</label>
+              <input class="ui-input" id="input-message" type="text" placeholder="Votre message..." />
+              <button class="docs-input-send" type="button" aria-label="Envoyer le message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13" /><path d="m22 2-7 20-4-9-9-4 20-7Z" /></svg>
+              </button>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;div class="docs-input-message"&gt;
+  &lt;label class="sr-only" for="input-message"&gt;Votre message&lt;/label&gt;
+  &lt;input class="ui-input" id="input-message" type="text" placeholder="Votre message..." /&gt;
+  &lt;button class="docs-input-send" type="button" aria-label="Envoyer le message"&gt;
+    &lt;svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M22 2 11 13" /&gt;&lt;path d="m22 2-7 20-4-9-9-4 20-7Z" /&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Couleurs</h3>
+            <p class="docs-description">Quatre couleurs issues de la palette Nova UI. En cas d’erreur, la présentation danger prend le dessus sur la couleur sélectionnée.</p>
+            <form class="docs-input-demo" novalidate>
+<label class="docs-input-sample" for="input-color-primary"><span>Primaire</span><input class="ui-input ui-input--primary" id="input-color-primary" type="text" placeholder="Valeur par défaut" /></label>
+<label class="docs-input-sample" for="input-color-secondary"><span>Secondaire</span><input class="ui-input ui-input--secondary" id="input-color-secondary" type="text" placeholder="Information" /></label>
+<label class="docs-input-sample" for="input-color-success"><span>Succès</span><input class="ui-input ui-input--success" id="input-color-success" type="text" placeholder="Validé" /></label>
+<label class="docs-input-sample" for="input-color-warning"><span>Avertissement</span><input class="ui-input ui-input--warning" id="input-color-warning" type="text" placeholder="À vérifier" /></label>
+</form>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;form class="docs-input-demo" novalidate&gt;
+&lt;label class="docs-input-sample" for="input-color-primary"&gt;&lt;span&gt;Primaire&lt;/span&gt;&lt;input class="ui-input ui-input--primary" id="input-color-primary" type="text" placeholder="Valeur par défaut" /&gt;&lt;/label&gt;
+&lt;label class="docs-input-sample" for="input-color-secondary"&gt;&lt;span&gt;Secondaire&lt;/span&gt;&lt;input class="ui-input ui-input--secondary" id="input-color-secondary" type="text" placeholder="Information" /&gt;&lt;/label&gt;
+&lt;label class="docs-input-sample" for="input-color-success"&gt;&lt;span&gt;Succès&lt;/span&gt;&lt;input class="ui-input ui-input--success" id="input-color-success" type="text" placeholder="Validé" /&gt;&lt;/label&gt;
+&lt;label class="docs-input-sample" for="input-color-warning"&gt;&lt;span&gt;Avertissement&lt;/span&gt;&lt;input class="ui-input ui-input--warning" id="input-color-warning" type="text" placeholder="À vérifier" /&gt;&lt;/label&gt;
+&lt;/form&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Tailles</h3>
+            <p class="docs-description">Petit : 32 px · Moyen : 40 px (par défaut) · Grand : 48 px.</p>
+            <form class="docs-input-demo" novalidate>
+<label class="docs-input-sample" for="input-size-sm"><span>Petit — 32 px</span><input class="ui-input ui-input--sm" id="input-size-sm" type="text" placeholder="Petit" /></label>
+<label class="docs-input-sample" for="input-size-md"><span>Moyen — 40 px</span><input class="ui-input ui-input--md" id="input-size-md" type="text" placeholder="Moyen (par défaut)" /></label>
+<label class="docs-input-sample" for="input-size-lg"><span>Grand — 48 px</span><input class="ui-input ui-input--lg" id="input-size-lg" type="text" placeholder="Grand" /></label>
+</form>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;form class="docs-input-demo" novalidate&gt;
+&lt;label class="docs-input-sample" for="input-size-sm"&gt;&lt;span&gt;Petit — 32 px&lt;/span&gt;&lt;input class="ui-input ui-input--sm" id="input-size-sm" type="text" placeholder="Petit" /&gt;&lt;/label&gt;
+&lt;label class="docs-input-sample" for="input-size-md"&gt;&lt;span&gt;Moyen — 40 px&lt;/span&gt;&lt;input class="ui-input ui-input--md" id="input-size-md" type="text" placeholder="Moyen (par défaut)" /&gt;&lt;/label&gt;
+&lt;label class="docs-input-sample" for="input-size-lg"&gt;&lt;span&gt;Grand — 48 px&lt;/span&gt;&lt;input class="ui-input ui-input--lg" id="input-size-lg" type="text" placeholder="Grand" /&gt;&lt;/label&gt;
+&lt;/form&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Polices</h3>
+            <p class="docs-description">Plus Jakarta Sans par défaut, JetBrains Mono pour les identifiants et codes.</p>
+            <form class="docs-input-demo" novalidate>
+<label class="docs-input-sample" for="input-font-sans"><span>Plus Jakarta Sans</span><input class="ui-input ui-input--sans" id="input-font-sans" type="text" placeholder="Nom complet" /></label>
+<label class="docs-input-sample" for="input-font-mono"><span>JetBrains Mono</span><input class="ui-input ui-input--mono" id="input-font-mono" type="text" placeholder="cajo-build-2026" /></label>
+</form>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;form class="docs-input-demo" novalidate&gt;
+&lt;label class="docs-input-sample" for="input-font-sans"&gt;&lt;span&gt;Plus Jakarta Sans&lt;/span&gt;&lt;input class="ui-input ui-input--sans" id="input-font-sans" type="text" placeholder="Nom complet" /&gt;&lt;/label&gt;
+&lt;label class="docs-input-sample" for="input-font-mono"&gt;&lt;span&gt;JetBrains Mono&lt;/span&gt;&lt;input class="ui-input ui-input--mono" id="input-font-mono" type="text" placeholder="cajo-build-2026" /&gt;&lt;/label&gt;
+&lt;/form&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">États et accessibilité</h3>
+            <p class="docs-description">Le label nomme chaque champ. Le texte d’erreur est relié avec aria-describedby. readonly permet la sélection ; disabled retire le champ de l’édition.</p>
+            <form class="docs-input-demo" novalidate>
+<label class="docs-input-sample" for="input-state-normal"><span>Normal</span><input class="ui-input" id="input-state-normal" type="email" placeholder="vous@exemple.fr" /></label>
+<div class="docs-input-sample">
+  <label for="input-state-invalid"><span>Erreur</span></label>
+  <input class="ui-input ui-input--primary" id="input-state-invalid" type="text" aria-invalid="true" aria-describedby="input-error" value="ab" />
+  <p class="docs-input-hint" id="input-error">Saisissez au moins 3 caractères.</p>
+</div>
+<label class="docs-input-sample" for="input-state-readonly"><span>Lecture seule</span><input class="ui-input" id="input-state-readonly" type="text" value="CAJO-2026-001" readonly /></label>
+<label class="docs-input-sample" for="input-state-disabled"><span>Désactivé</span><input class="ui-input" id="input-state-disabled" type="text" placeholder="Indisponible" disabled /></label>
+</form>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;form class="docs-input-demo" novalidate&gt;
+&lt;label class="docs-input-sample" for="input-state-normal"&gt;&lt;span&gt;Normal&lt;/span&gt;&lt;input class="ui-input" id="input-state-normal" type="email" placeholder="vous@exemple.fr" /&gt;&lt;/label&gt;
+&lt;div class="docs-input-sample"&gt;
+  &lt;label for="input-state-invalid"&gt;&lt;span&gt;Erreur&lt;/span&gt;&lt;/label&gt;
+  &lt;input class="ui-input ui-input--primary" id="input-state-invalid" type="text" aria-invalid="true" aria-describedby="input-error" value="ab" /&gt;
+  &lt;p class="docs-input-hint" id="input-error"&gt;Saisissez au moins 3 caractères.&lt;/p&gt;
+&lt;/div&gt;
+&lt;label class="docs-input-sample" for="input-state-readonly"&gt;&lt;span&gt;Lecture seule&lt;/span&gt;&lt;input class="ui-input" id="input-state-readonly" type="text" value="CAJO-2026-001" readonly /&gt;&lt;/label&gt;
+&lt;label class="docs-input-sample" for="input-state-disabled"&gt;&lt;span&gt;Désactivé&lt;/span&gt;&lt;input class="ui-input" id="input-state-disabled" type="text" placeholder="Indisponible" disabled /&gt;&lt;/label&gt;
+&lt;/form&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Combiner les variantes</h3>
+            <p class="docs-description">Couleur, taille et police se combinent. Les erreurs utilisent aria-invalid et restent explicites en texte.</p>
+            <form class="docs-input-demo" novalidate>
+<div class="docs-input-sample">
+  <label for="input-combined"><span>Identifiant — erreur</span></label>
+  <input class="ui-input ui-input--warning ui-input--lg ui-input--mono" id="input-combined" type="text" aria-invalid="true" aria-describedby="input-combined-error" value="id?" />
+  <p class="docs-input-hint" id="input-combined-error">Utilisez des lettres, chiffres et tirets.</p>
+</div>
+</form>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;form class="docs-input-demo" novalidate&gt;
+&lt;div class="docs-input-sample"&gt;
+  &lt;label for="input-combined"&gt;&lt;span&gt;Identifiant — erreur&lt;/span&gt;&lt;/label&gt;
+  &lt;input class="ui-input ui-input--warning ui-input--lg ui-input--mono" id="input-combined" type="text" aria-invalid="true" aria-describedby="input-combined-error" value="id?" /&gt;
+  &lt;p class="docs-input-hint" id="input-combined-error"&gt;Utilisez des lettres, chiffres et tirets.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/form&gt;</code></pre></details>
+          </article>
         </section>
 
         <section class="docs-section" id="textarea">
