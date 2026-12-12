@@ -1,0 +1,196 @@
+@reference "tailwindcss";
+
+/* Référence Sass : sc/feat/infobulle, commit 8481dbe.
+   Les valeurs et la notation des couleurs Sass sont conservées pour éviter
+   les écarts de pixels. Le positionnement et les transitions sont identiques. */
+.ui-tooltip {
+  --tooltip-bg: rgb(14.3529411765%, 13.9607843137%, 33.3333333333%);
+  --tooltip-border: rgba(99, 102, 241, 0.45);
+  --tooltip-glow: rgba(99, 102, 241, 0.25);
+  --tooltip-accent: #6366f1;
+  --tooltip-padding: 0.375rem 0.625rem;
+  --tooltip-radius: 0.5rem;
+  --tooltip-font-size: 0.8125rem;
+  --tooltip-font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  @apply relative inline-flex align-middle;
+}
+.ui-tooltip__trigger:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+.ui-tooltip__trigger {
+  @apply inline-flex items-center justify-center rounded-full;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--tooltip-border);
+  background-color: rgb(255 255 255 / 0.04);
+  color: var(--tooltip-accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  @apply cursor-help;
+}
+.ui-tooltip__trigger:focus-visible {
+  outline-color: var(--tooltip-accent);
+}
+.ui-tooltip__bubble {
+  @apply absolute z-10;
+  bottom: calc(100% + 0.625rem);
+  left: 50%;
+  @apply box-border w-max max-w-64;
+  padding: var(--tooltip-padding);
+  border: 1px solid var(--tooltip-border);
+  border-radius: var(--tooltip-radius);
+  background-color: var(--tooltip-bg);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4), 0 0 1rem var(--tooltip-glow);
+  color: #f1f2fb;
+  font-family: var(--tooltip-font);
+  font-size: var(--tooltip-font-size);
+  @apply text-center font-medium leading-[1.4];
+  @apply invisible opacity-0;
+  translate: -50% 0.25rem;
+  transition: opacity 150ms ease, translate 150ms ease, visibility 150ms;
+}
+.ui-tooltip__bubble::before {
+  content: "";
+  @apply absolute;
+  top: 100%;
+  left: 50%;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 0 solid var(--tooltip-border);
+  border-width: 0 1px 1px 0;
+  background-color: var(--tooltip-bg);
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+.ui-tooltip__bubble::after {
+  content: "";
+  @apply absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 0.625rem;
+}
+.ui-tooltip:hover .ui-tooltip__bubble, .ui-tooltip:focus-within .ui-tooltip__bubble {
+  @apply visible opacity-100;
+  translate: -50% 0;
+}
+.ui-tooltip--bottom .ui-tooltip__bubble {
+  top: calc(100% + 0.625rem);
+  bottom: auto;
+  translate: -50% -0.25rem;
+}
+.ui-tooltip--bottom .ui-tooltip__bubble::before {
+  top: 0;
+  border-width: 1px 0 0 1px;
+}
+.ui-tooltip--bottom .ui-tooltip__bubble::after {
+  top: auto;
+  bottom: 100%;
+}
+.ui-tooltip--left .ui-tooltip__bubble, .ui-tooltip--right .ui-tooltip__bubble {
+  top: 50%;
+  bottom: auto;
+}
+.ui-tooltip--left .ui-tooltip__bubble::before, .ui-tooltip--right .ui-tooltip__bubble::before {
+  top: 50%;
+}
+.ui-tooltip--left .ui-tooltip__bubble::after, .ui-tooltip--right .ui-tooltip__bubble::after {
+  top: 0;
+  bottom: 0;
+  width: 0.625rem;
+  height: auto;
+}
+.ui-tooltip--left .ui-tooltip__bubble {
+  right: calc(100% + 0.625rem);
+  left: auto;
+  translate: 0.25rem -50%;
+}
+.ui-tooltip--left .ui-tooltip__bubble::before {
+  left: 100%;
+  border-width: 1px 1px 0 0;
+}
+.ui-tooltip--left .ui-tooltip__bubble::after {
+  right: auto;
+  left: 100%;
+}
+.ui-tooltip--right .ui-tooltip__bubble {
+  left: calc(100% + 0.625rem);
+  translate: -0.25rem -50%;
+}
+.ui-tooltip--right .ui-tooltip__bubble::before {
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+.ui-tooltip--right .ui-tooltip__bubble::after {
+  right: 100%;
+  left: auto;
+}
+.ui-tooltip--bottom:hover .ui-tooltip__bubble, .ui-tooltip--bottom:focus-within .ui-tooltip__bubble {
+  translate: -50% 0;
+}
+.ui-tooltip--left:hover .ui-tooltip__bubble, .ui-tooltip--left:focus-within .ui-tooltip__bubble, .ui-tooltip--right:hover .ui-tooltip__bubble, .ui-tooltip--right:focus-within .ui-tooltip__bubble {
+  translate: 0 -50%;
+}
+.ui-tooltip--primary {
+  --tooltip-bg: rgb(14.3529411765%, 13.9607843137%, 33.3333333333%);
+  --tooltip-border: rgba(99, 102, 241, 0.45);
+  --tooltip-glow: rgba(99, 102, 241, 0.25);
+  --tooltip-accent: #6366f1;
+}
+.ui-tooltip--secondary {
+  --tooltip-bg: rgb(7.0588235294%, 20.2352941176%, 31.0588235294%);
+  --tooltip-border: rgba(6, 182, 212, 0.45);
+  --tooltip-glow: rgba(6, 182, 212, 0.25);
+  --tooltip-accent: #06b6d4;
+}
+.ui-tooltip--success {
+  --tooltip-bg: rgb(7.8431372549%, 20.4705882353%, 24.5490196078%);
+  --tooltip-border: rgba(16, 185, 129, 0.45);
+  --tooltip-glow: rgba(16, 185, 129, 0.25);
+  --tooltip-accent: #10b981;
+}
+.ui-tooltip--warning {
+  --tooltip-bg: rgb(25.8039215686%, 18.3529411765%, 15.2941176471%);
+  --tooltip-border: rgba(245, 158, 11, 0.45);
+  --tooltip-glow: rgba(245, 158, 11, 0.25);
+  --tooltip-accent: #f59e0b;
+}
+
+.ui-tooltip--sm {
+  --tooltip-padding: 0.25rem 0.5rem;
+  --tooltip-radius: 0.375rem;
+  --tooltip-font-size: 0.75rem;
+}
+.ui-tooltip--md {
+  --tooltip-padding: 0.375rem 0.625rem;
+  --tooltip-radius: 0.5rem;
+  --tooltip-font-size: 0.8125rem;
+}
+.ui-tooltip--lg {
+  --tooltip-padding: 0.5rem 0.875rem;
+  --tooltip-radius: 0.75rem;
+  --tooltip-font-size: 0.9375rem;
+}
+.ui-tooltip--sans {
+  --tooltip-font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+.ui-tooltip--mono {
+  --tooltip-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tooltip__bubble {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .ui-tooltip__bubble,
+  .ui-tooltip__bubble::before {
+    border-color: CanvasText;
+  }
+}
