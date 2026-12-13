@@ -1,0 +1,93 @@
+@reference "tailwindcss";
+
+.ui-progress {
+  --progress-gradient: linear-gradient(110deg, #a855f7, #6366f1, #22d3ee);
+
+  @apply relative w-full overflow-hidden rounded-full border;
+
+  height: 2rem;
+  border-color: #34365e;
+  background: #1b1d37;
+  color: #f5f5ff;
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.ui-progress__track {
+  @apply absolute overflow-hidden rounded-full;
+
+  inset: 4px;
+}
+
+.ui-progress__bar {
+  @apply h-full rounded-full;
+
+  width: var(--progress);
+  background: var(--progress-gradient);
+  box-shadow: 0 0 12px rgb(139 92 246 / 35%);
+}
+
+.ui-progress__value {
+  @apply absolute top-1/2 right-3 -translate-y-1/2 font-medium;
+
+  text-shadow: 0 1px 3px #0b0d1a;
+}
+
+.ui-progress--primary {
+  --progress-gradient: linear-gradient(110deg, #a855f7, #6366f1, #22d3ee);
+}
+
+.ui-progress--secondary {
+  --progress-gradient: linear-gradient(110deg, #06b6d4, #0ea5e9, #67e8f9);
+}
+
+.ui-progress--success {
+  --progress-gradient: linear-gradient(110deg, #10b981, #059669, #6ee7b7);
+}
+
+.ui-progress--warning {
+  --progress-gradient: linear-gradient(110deg, #f59e0b, #f97316, #fde68a);
+}
+
+.ui-progress--sm {
+  height: 1.5rem;
+  font-size: 0.75rem;
+}
+
+.ui-progress--md {
+  height: 2rem;
+  font-size: 0.875rem;
+}
+
+.ui-progress--lg {
+  height: 2.5rem;
+  font-size: 1rem;
+}
+
+.ui-progress--sans {
+  font-family: Inter, sans-serif;
+}
+
+.ui-progress--serif {
+  font-family: Lora, serif;
+}
+
+.docs-progress__examples {
+  @apply grid gap-4 rounded-2xl p-6;
+
+  max-width: 32rem;
+  background: #101226;
+}
+
+.docs-progress__example {
+  @apply grid gap-2;
+
+  color: #a5aacb;
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+}
+
+.docs-progress__code {
+  @apply overflow-x-auto;
+}
