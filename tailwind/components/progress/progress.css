@@ -9,7 +9,7 @@
   border-color: #34365e;
   background: #1b1d37;
   color: #f5f5ff;
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
   line-height: 1;
 }
@@ -66,7 +66,11 @@
 }
 
 .ui-progress--sans {
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.ui-progress--mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .ui-progress--serif {
@@ -84,10 +88,12 @@
   @apply grid gap-2;
 
   color: #a5aacb;
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
 }
 
 .docs-progress__code {
   @apply overflow-x-auto;
+
+  max-width: 100%;
 }

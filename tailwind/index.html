@@ -6,7 +6,7 @@
     <title>Documentation — Version Tailwind CSS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./components/progress/progress.css" />
   </head>
   <body>
@@ -49,7 +49,6 @@
 
         <section class="docs-section" id="progress">
           <h2 class="docs-section__title">Barre de progression</h2>
-       
           <div class="docs-progress__examples">
             <div class="docs-progress__example">
               <span>Violet Nebula</span>
@@ -80,7 +79,26 @@
               </div>
             </div>
           </div>
-      
+          <p>Pour modifier la progression, indiquez la même valeur dans <code>--progress</code>, <code>aria-valuenow</code> et le texte affiché.</p>
+          <details>
+            <summary>Voir le code HTML</summary>
+            <pre class="docs-progress__code"><code>&lt;div class="ui-progress ui-progress--primary ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Violet Nebula" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%"&gt;
+  &lt;div class="ui-progress__track"&gt;&lt;div class="ui-progress__bar"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;span class="ui-progress__value" aria-hidden="true"&gt;72%&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--secondary ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Arctic Cyan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%"&gt;
+  &lt;div class="ui-progress__track"&gt;&lt;div class="ui-progress__bar"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;span class="ui-progress__value" aria-hidden="true"&gt;72%&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--success ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Emerald Pulse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%"&gt;
+  &lt;div class="ui-progress__track"&gt;&lt;div class="ui-progress__bar"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;span class="ui-progress__value" aria-hidden="true"&gt;72%&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--warning ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Solar Amber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%"&gt;
+  &lt;div class="ui-progress__track"&gt;&lt;div class="ui-progress__bar"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;span class="ui-progress__value" aria-hidden="true"&gt;72%&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </details>
         </section>
 
         <section class="docs-section" id="notification">
