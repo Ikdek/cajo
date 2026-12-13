@@ -1,77 +1,138 @@
 @reference "tailwindcss";
 
-.docs-badge__row {
-  @apply flex flex-wrap items-center gap-6;
-}
-
-.docs-badge__title {
-  @apply mb-0 font-sans text-sm font-medium text-slate-300;
-}
-
-.docs-badge__items {
-  @apply flex flex-wrap items-center gap-5;
-}
-
 .ui-badge {
-  --badge-accent: #8b5cf6;
-  --badge-background: linear-gradient(135deg, #3b1768, #24154c);
-  --badge-border: #8b5cf6;
-  --badge-highlight: #e9d5ff;
-  --badge-glow: rgb(139 92 246 / 14%);
+  --badge-color: #6366f1;
+  --badge-bg: rgb(11.8117647059% 11.3803921569% 28.5882352941%);
+  --badge-text: rgb(60.2352941176% 61% 96.431372549%);
+  --badge-dot-size: 0.5rem;
 
-  @apply inline-flex items-center gap-1 rounded-full border px-1.5 py-1 text-[0.625rem] font-medium leading-none whitespace-nowrap;
+  @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium whitespace-nowrap;
 
-  border-color: var(--badge-border);
-  background-image: var(--badge-background);
-  color: #f1f5f9;
-  font-family: Inter, sans-serif;
-  box-shadow: 0 0 14px var(--badge-glow);
+  border-color: color-mix(in srgb, var(--badge-color) 35%, transparent);
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.25;
 }
 
 .ui-badge__dot {
-  @apply size-2.5 shrink-0 rounded-full;
+  @apply shrink-0 rounded-full;
 
-  background: radial-gradient(circle at 35% 30%, var(--badge-highlight), var(--badge-accent) 72%);
-  box-shadow: 0 0 0.45rem var(--badge-accent);
+  width: var(--badge-dot-size);
+  height: var(--badge-dot-size);
+  background-color: var(--badge-color);
+  box-shadow: 0 0 0.5rem var(--badge-color);
 }
 
 .ui-badge--primary {
-  --badge-accent: #8b5cf6;
-  --badge-background: linear-gradient(135deg, #3b1768, #24154c);
-  --badge-border: #8b5cf6;
-  --badge-highlight: #e9d5ff;
-  --badge-glow: rgb(139 92 246 / 14%);
+  --badge-color: #6366f1;
+  --badge-bg: rgb(11.8117647059% 11.3803921569% 28.5882352941%);
+  --badge-text: rgb(60.2352941176% 61% 96.431372549%);
 }
 
 .ui-badge--secondary {
-  --badge-accent: #12a9ff;
-  --badge-background: linear-gradient(135deg, #15518b, #10274b);
-  --badge-border: #168de3;
-  --badge-highlight: #b7eeff;
-  --badge-glow: rgb(18 169 255 / 24%);
+  --badge-color: #06b6d4;
+  --badge-bg: rgb(5.2470588235% 17.0274509804% 26.5411764706%);
+  --badge-text: rgb(36.5294117647% 81.3921568627% 89.0392156863%);
 }
 
 .ui-badge--success {
-  --badge-accent: #12d894;
-  --badge-background: linear-gradient(135deg, #0a6048, #103a34);
-  --badge-border: #10b981;
-  --badge-highlight: #b9ffe2;
-  --badge-glow: rgb(16 185 129 / 24%);
+  --badge-color: #10b981;
+  --badge-bg: rgb(5.9529411765% 17.2392156863% 20.6823529412%);
+  --badge-text: rgb(39.0784313725% 82.1568627451% 67.8823529412%);
 }
 
 .ui-badge--warning {
-  --badge-accent: #ffae24;
-  --badge-background: linear-gradient(135deg, #704a13, #41301a);
-  --badge-border: #e7a01b;
-  --badge-highlight: #fff0b5;
-  --badge-glow: rgb(245 158 11 / 24%);
+  --badge-color: #f59e0b;
+  --badge-bg: rgb(22.1176470588% 15.3333333333% 12.3529411765%);
+  --badge-text: rgb(97.4509803922% 75.2745098039% 37.8039215686%);
 }
 
 .ui-badge--danger {
-  --badge-accent: #ff536a;
-  --badge-background: linear-gradient(135deg, #702238, #421b2a);
-  --badge-border: #e34c67;
-  --badge-highlight: #ffc2cb;
-  --badge-glow: rgb(239 68 68 / 24%);
+  --badge-color: #ef4444;
+  --badge-bg: rgb(21.6941176471% 8.9803921569% 16.3764705882%);
+  --badge-text: rgb(95.9215686275% 52.3333333333% 52.3333333333%);
 }
 
+.ui-badge--neutral {
+  --badge-color: #94a3b8;
+  --badge-bg: rgb(15.2705882353% 15.6862745098% 24.5647058824%);
+  --badge-text: rgb(72.7254901961% 76.5490196078% 81.9019607843%);
+}
+
+.ui-badge--sm {
+  --badge-dot-size: 0.375rem;
+
+  @apply gap-1 px-2 py-0.5;
+
+  font-size: 0.75rem;
+}
+
+.ui-badge--md {
+  --badge-dot-size: 0.5rem;
+
+  @apply gap-1.5 px-3 py-1;
+
+  font-size: 0.875rem;
+}
+
+.ui-badge--lg {
+  --badge-dot-size: 0.625rem;
+
+  @apply gap-2 px-3.5 py-1.5;
+
+  font-size: 1rem;
+}
+
+.ui-badge--sans {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.ui-badge--mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.docs-badge__header {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.docs-badge__subtitle {
+  margin: 2rem 0 0.875rem;
+}
+
+.docs-badge__demo {
+  @apply flex flex-wrap items-center gap-3;
+
+  padding: 2rem 1.5rem;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: #0f0d24 radial-gradient(rgb(255 255 255 / 6%) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+}
+
+.docs-badge__code {
+  @apply overflow-x-auto;
+
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-top: 0;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: #08071a;
+  color: #c7c9ec;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.docs-badge__code::before {
+  display: block;
+  margin-bottom: 0.625rem;
+  color: #a5a8c8;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  content: "HTML";
+}
