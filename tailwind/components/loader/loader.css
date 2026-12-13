@@ -10,7 +10,7 @@
   @apply inline-flex items-center gap-3;
 
   color: #f5f5ff;
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 .ui-loader__ring {
@@ -67,7 +67,11 @@
 }
 
 .ui-loader--sans {
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.ui-loader--mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .ui-loader--serif {
@@ -97,10 +101,12 @@
   @apply grid justify-items-center gap-3;
 
   color: #a5aacb;
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
 }
 
 .docs-loader__code {
   @apply overflow-x-auto;
+
+  max-width: 100%;
 }
