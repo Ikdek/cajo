@@ -3,22 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Documentation — Version Tailwind CSS</title>
+    <title>Nova UI — Documentation Tailwind CSS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./docs.css" />
   </head>
   <body>
-    <header class="docs-header">
-      <a class="docs-header__brand" href="../">Bibliothèque de composants</a>
-      <nav class="docs-header__nav" aria-label="Versions">
-        <a class="docs-header__link" href="../sass/">Sass</a>
-        <a class="docs-header__link docs-header__link--active" aria-current="page" href="../tailwind/">Tailwind CSS</a>
-      </nav>
-    </header>
-
     <div class="docs-layout">
       <aside class="docs-sidebar">
+        <a class="docs-brand" href="../" aria-label="Nova UI — accueil">
+          <span class="docs-brand__mark" aria-hidden="true">N</span>
+          <span>
+            <span class="docs-brand__name">Nova UI</span>
+            <span class="docs-brand__subtitle">Design System</span>
+          </span>
+        </a>
+
+        <p class="docs-sidebar__intro">Moderne. Flexible. Immersif.</p>
         <nav aria-label="Composants">
           <p class="docs-sidebar__title">Composants</p>
           <ul class="docs-sidebar__list">
@@ -35,57 +37,104 @@
             <li><a class="docs-sidebar__link" href="#radio">Bouton radio</a></li>
           </ul>
         </nav>
+        <div class="docs-sidebar__decoration" aria-hidden="true"></div>
       </aside>
 
       <main class="docs-main">
-        <section class="docs-section" id="button">
-          <h2 class="docs-section__title">Bouton</h2>
-        </section>
+        <header class="docs-header">
+          <div>
+            <p class="docs-header__eyebrow">Nova UI <span aria-hidden="true">/</span> Documentation</p>
+            <h1>Bibliothèque de composants</h1>
+            <p class="docs-header__description">Une collection de composants modernes et élégants, pour une expérience fluide et immersive.</p>
+          </div>
+          <nav class="docs-header__nav" aria-label="Versions">
+            <a class="docs-header__link" href="../sass/">Sass</a>
+            <a class="docs-header__link docs-header__link--active" aria-current="page" href="../tailwind/">Tailwind CSS</a>
+          </nav>
+        </header>
 
-        <section class="docs-section" id="badge">
-          <h2 class="docs-section__title">Badge</h2>
-        </section>
+        <div class="docs-panel">
+          <div class="docs-panel__heading">
+            <span class="docs-panel__dot" aria-hidden="true"></span>
+            <div>
+              <h2>Composants</h2>
+              <p>Explorez les éléments de la bibliothèque Tailwind CSS.</p>
+            </div>
+          </div>
+          <div class="docs-components">
+            <section class="docs-section" id="button">
+              <h3 class="docs-section__title">Bouton</h3>
+            </section>
+            <section class="docs-section" id="badge">
+              <h3 class="docs-section__title">Badge</h3>
+            </section>
+            <section class="docs-section" id="progress">
+              <h3 class="docs-section__title">Barre de progression</h3>
+            </section>
+            <section class="docs-section" id="notification">
+              <h3 class="docs-section__title">Notification</h3>
+            </section>
+            <section class="docs-section" id="loader">
+              <h3 class="docs-section__title">Indicateur de chargement</h3>
+            </section>
+            <section class="docs-section" id="tooltip">
+              <h3 class="docs-section__title">Infobulle</h3>
+            </section>
+            <section class="docs-section" id="field">
+              <h3 class="docs-section__title">Champ de formulaire</h3>
+            </section>
+            <section class="docs-section" id="input">
+              <h3 class="docs-section__title">Champ de texte</h3>
+            </section>
+            <section class="docs-section" id="textarea">
+              <h3 class="docs-section__title">Zone de texte</h3>
+            </section>
+            <section class="docs-section" id="checkbox">
+              <h3 class="docs-section__title">Case à cocher</h3>
+            </section>
+            <section class="docs-section" id="radio">
+              <h3 class="docs-section__title">Bouton radio</h3>
+            </section>
+          </div>
+        </div>
 
-        <section class="docs-section" id="progress">
-          <h2 class="docs-section__title">Barre de progression</h2>
+        <section class="docs-themes" aria-labelledby="themes-title">
+          <div class="docs-panel__heading">
+            <span class="docs-panel__dot" aria-hidden="true"></span>
+            <div>
+              <h2 id="themes-title">Variantes de couleurs</h2>
+              <p>Quatre thèmes pour s'adapter à votre projet.</p>
+            </div>
+          </div>
+          <div class="docs-themes__grid">
+            <article class="docs-theme docs-theme--violet">
+              <h3>Violet Nebula</h3>
+              <div class="docs-theme__gradient" aria-hidden="true"></div>
+              <p>Violet, indigo et bleu lumineux</p>
+              <div class="docs-theme__swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="docs-theme docs-theme--cyan">
+              <h3>Arctic Cyan</h3>
+              <div class="docs-theme__gradient" aria-hidden="true"></div>
+              <p>Cyan et bleu électrique</p>
+              <div class="docs-theme__swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="docs-theme docs-theme--emerald">
+              <h3>Emerald Pulse</h3>
+              <div class="docs-theme__gradient" aria-hidden="true"></div>
+              <p>Vert émeraude et menthe</p>
+              <div class="docs-theme__swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="docs-theme docs-theme--amber">
+              <h3>Solar Amber</h3>
+              <div class="docs-theme__gradient" aria-hidden="true"></div>
+              <p>Orange et ambre solaire</p>
+              <div class="docs-theme__swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </article>
+          </div>
         </section>
-
-        <section class="docs-section" id="notification">
-          <h2 class="docs-section__title">Notification</h2>
-        </section>
-
-        <section class="docs-section" id="loader">
-          <h2 class="docs-section__title">Indicateur de chargement</h2>
-        </section>
-
-        <section class="docs-section" id="tooltip">
-          <h2 class="docs-section__title">Infobulle</h2>
-        </section>
-
-        <section class="docs-section" id="field">
-          <h2 class="docs-section__title">Champ de formulaire</h2>
-        </section>
-
-        <section class="docs-section" id="input">
-          <h2 class="docs-section__title">Champ de texte</h2>
-        </section>
-
-        <section class="docs-section" id="textarea">
-          <h2 class="docs-section__title">Zone de texte</h2>
-        </section>
-
-        <section class="docs-section" id="checkbox">
-          <h2 class="docs-section__title">Case à cocher</h2>
-        </section>
-
-        <section class="docs-section" id="radio">
-          <h2 class="docs-section__title">Bouton radio</h2>
-        </section>
-
+        <footer class="docs-footer">Nova UI · Documentation Tailwind CSS</footer>
       </main>
     </div>
-
-    <footer class="docs-footer">
-    </footer>
   </body>
 </html>
