@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./components/field/field.css" />
   </head>
   <body>
     <header class="docs-header">
@@ -64,6 +65,43 @@
 
         <section class="docs-section" id="field">
           <h2 class="docs-section__title">Champ de formulaire</h2>
+          <div class="docs-field__examples">
+            <div class="docs-field__example">
+              <span>Violet Nebula</span>
+              <div class="ui-field ui-field--primary">
+                <label class="ui-field__label" for="field-email">Adresse e-mail</label>
+                <svg class="ui-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                <input class="ui-field__control ui-field__control--icon" id="field-email" type="email" placeholder="Email" autocomplete="email" />
+              </div>
+            </div>
+            <div class="docs-field__example">
+              <span>Arctic Cyan</span>
+              <div class="ui-field ui-field--secondary">
+                <label class="ui-field__label" for="field-select">Choisir une option</label>
+                <select class="ui-field__control ui-field__control--select" id="field-select">
+                  <option value="" selected disabled>Choisir une option</option>
+                  <option value="1">Option 1</option>
+                  <option value="2">Option 2</option>
+                </select>
+                <svg class="ui-field__icon ui-field__icon--end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </div>
+            </div>
+            <div class="docs-field__example">
+              <span>Emerald Pulse</span>
+              <div class="ui-field ui-field--success">
+                <label class="ui-field__label" for="field-date">Date</label>
+                <input class="ui-field__control" id="field-date" type="date" />
+              </div>
+            </div>
+            <div class="docs-field__example">
+              <span>Solar Amber</span>
+              <div class="ui-field ui-field--warning">
+                <label class="ui-field__label" for="field-email-amber">Adresse e-mail</label>
+                <svg class="ui-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                <input class="ui-field__control ui-field__control--icon" id="field-email-amber" type="email" placeholder="Email" autocomplete="email" />
+              </div>
+            </div>
+          </div>
         </section>
 
         <section class="docs-section" id="input">

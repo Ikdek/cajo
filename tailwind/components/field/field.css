@@ -1,0 +1,138 @@
+@reference "tailwindcss";
+
+.ui-field {
+  --field-accent: #a78bfa;
+  --field-glow: rgb(139 92 246 / 28%);
+
+  @apply relative block w-full;
+
+  color: var(--field-accent);
+  font-family: Inter, sans-serif;
+}
+
+.ui-field__label {
+  @apply sr-only;
+}
+
+.ui-field__control {
+  @apply block w-full rounded-2xl border px-4 py-3;
+
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 3rem;
+  border-color: #3c3d66;
+  border-color: color-mix(in srgb, var(--field-accent) 35%, #282a48);
+  background: #1d1e39;
+  color: #f5f5ff;
+  font: inherit;
+  font-size: 0.875rem;
+  color-scheme: dark;
+}
+
+.ui-field__control::placeholder {
+  color: #a5aacb;
+  opacity: 1;
+}
+
+.ui-field__control:hover {
+  border-color: var(--field-accent);
+}
+
+.ui-field__control:focus-visible {
+  border-color: var(--field-accent);
+  outline: 2px solid var(--field-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 16px var(--field-glow);
+}
+
+.ui-field__control--icon {
+  padding-left: 3rem;
+}
+
+.ui-field__control--select {
+  @apply appearance-none;
+
+  padding-right: 3rem;
+}
+
+.ui-field__icon {
+  @apply pointer-events-none absolute top-1/2 left-4 -translate-y-1/2;
+
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.ui-field__icon--end {
+  right: 1rem;
+  left: auto;
+}
+
+.ui-field--primary {
+  --field-accent: #a78bfa;
+  --field-glow: rgb(139 92 246 / 28%);
+}
+
+.ui-field--secondary {
+  --field-accent: #22d3ee;
+  --field-glow: rgb(6 182 212 / 28%);
+}
+
+.ui-field--success {
+  --field-accent: #34d399;
+  --field-glow: rgb(16 185 129 / 28%);
+}
+
+.ui-field--warning {
+  --field-accent: #fbbf24;
+  --field-glow: rgb(245 158 11 / 28%);
+}
+
+.ui-field--sm .ui-field__control {
+  min-height: 2.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.ui-field--md .ui-field__control {
+  min-height: 3rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.ui-field--lg .ui-field__control {
+  min-height: 3.5rem;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+  font-size: 1rem;
+}
+
+.ui-field--sans {
+  font-family: Inter, sans-serif;
+}
+
+.ui-field--serif {
+  font-family: Lora, serif;
+}
+
+.docs-field__examples {
+  @apply grid gap-4 rounded-2xl p-6;
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  max-width: 64rem;
+  background: #101226;
+}
+
+.docs-field__example {
+  @apply grid gap-2;
+
+  min-width: 0;
+  color: #a5aacb;
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+}
+
+.docs-field__code {
+  @apply overflow-x-auto;
+}
