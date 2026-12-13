@@ -1,0 +1,134 @@
+@reference "tailwindcss";
+
+.ui-radio {
+  --radio-accent: #a855f7;
+  --radio-glow: rgb(168 85 247 / 35%);
+  --radio-size: 1.375rem;
+
+  @apply grid gap-3;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #e5e7ff;
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+}
+
+.ui-radio__legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  color: #a5aacb;
+}
+
+.ui-radio__option {
+  @apply inline-flex items-center gap-3;
+
+  cursor: pointer;
+}
+
+.ui-radio__input {
+  @apply sr-only;
+}
+
+.ui-radio__indicator {
+  @apply inline-flex shrink-0 items-center justify-center rounded-full border-2;
+
+  box-sizing: border-box;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  border-color: #555584;
+  background: #1d1e39;
+}
+
+.ui-radio__indicator::after {
+  @apply rounded-full;
+
+  width: 50%;
+  height: 50%;
+  background: #f5f5ff;
+  content: "";
+  transform: scale(0);
+}
+
+.ui-radio__input:checked + .ui-radio__indicator {
+  border-color: var(--radio-accent);
+  box-shadow: 0 0 10px var(--radio-glow);
+}
+
+.ui-radio__input:checked + .ui-radio__indicator::after {
+  transform: scale(1);
+}
+
+.ui-radio__input:focus-visible + .ui-radio__indicator {
+  outline: 2px solid var(--radio-accent);
+  outline-offset: 3px;
+}
+
+.ui-radio__input:disabled + .ui-radio__indicator,
+.ui-radio__input:disabled ~ .ui-radio__text {
+  opacity: 0.5;
+}
+
+.ui-radio__option:has(.ui-radio__input:disabled) {
+  cursor: not-allowed;
+}
+
+.ui-radio--primary {
+  --radio-accent: #a855f7;
+  --radio-glow: rgb(168 85 247 / 35%);
+}
+
+.ui-radio--secondary {
+  --radio-accent: #22d3ee;
+  --radio-glow: rgb(34 211 238 / 35%);
+}
+
+.ui-radio--success {
+  --radio-accent: #10b981;
+  --radio-glow: rgb(16 185 129 / 35%);
+}
+
+.ui-radio--warning {
+  --radio-accent: #f59e0b;
+  --radio-glow: rgb(245 158 11 / 35%);
+}
+
+.ui-radio--sm {
+  --radio-size: 1.125rem;
+
+  font-size: 0.75rem;
+}
+
+.ui-radio--md {
+  --radio-size: 1.375rem;
+
+  font-size: 0.875rem;
+}
+
+.ui-radio--lg {
+  --radio-size: 1.625rem;
+
+  font-size: 1rem;
+}
+
+.ui-radio--sans {
+  font-family: Inter, sans-serif;
+}
+
+.ui-radio--serif {
+  font-family: Lora, serif;
+}
+
+.docs-radio__examples {
+  @apply grid gap-6 rounded-2xl p-6;
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  max-width: 48rem;
+  background: #101226;
+}
+
+.docs-radio__code {
+  @apply overflow-x-auto;
+}
