@@ -7,7 +7,7 @@
   @apply relative block w-full;
 
   color: var(--field-accent);
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 .ui-field__label {
@@ -109,7 +109,11 @@
 }
 
 .ui-field--sans {
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.ui-field--mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .ui-field--serif {
@@ -129,10 +133,12 @@
 
   min-width: 0;
   color: #a5aacb;
-  font-family: Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
 }
 
 .docs-field__code {
   @apply overflow-x-auto;
+
+  max-width: 100%;
 }
