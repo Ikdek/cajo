@@ -1,0 +1,106 @@
+@reference "tailwindcss";
+
+.ui-loader {
+  --loader-start: #a855f7;
+  --loader-middle: #6366f1;
+  --loader-end: #67e8f9;
+  --loader-size: 3.5rem;
+  --loader-stroke: 0.375rem;
+
+  @apply inline-flex items-center gap-3;
+
+  color: #f5f5ff;
+  font-family: Inter, sans-serif;
+}
+
+.ui-loader__ring {
+  @apply inline-block shrink-0 rounded-full;
+
+  width: var(--loader-size);
+  height: var(--loader-size);
+  background:
+    radial-gradient(circle calc(var(--loader-stroke) / 2) at 50% calc(var(--loader-stroke) / 2), var(--loader-end) 99%, transparent 100%),
+    radial-gradient(circle calc(var(--loader-stroke) / 2) at calc(var(--loader-stroke) / 2) 50%, var(--loader-start) 99%, transparent 100%),
+    conic-gradient(var(--loader-end), var(--loader-middle), var(--loader-start) 75%, #393a62 75%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--loader-stroke)), #000 calc(100% - var(--loader-stroke)));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--loader-stroke)), #000 calc(100% - var(--loader-stroke)));
+  animation: ui-loader-spin 1200ms linear infinite;
+}
+
+.ui-loader--primary {
+  --loader-start: #a855f7;
+  --loader-middle: #6366f1;
+  --loader-end: #67e8f9;
+}
+
+.ui-loader--secondary {
+  --loader-start: #0284c7;
+  --loader-middle: #06b6d4;
+  --loader-end: #a5f3fc;
+}
+
+.ui-loader--success {
+  --loader-start: #059669;
+  --loader-middle: #10b981;
+  --loader-end: #a7f3d0;
+}
+
+.ui-loader--warning {
+  --loader-start: #f97316;
+  --loader-middle: #f59e0b;
+  --loader-end: #fde68a;
+}
+
+.ui-loader--sm {
+  --loader-size: 2rem;
+  --loader-stroke: 0.25rem;
+}
+
+.ui-loader--md {
+  --loader-size: 3.5rem;
+  --loader-stroke: 0.375rem;
+}
+
+.ui-loader--lg {
+  --loader-size: 5rem;
+  --loader-stroke: 0.5rem;
+}
+
+.ui-loader--sans {
+  font-family: Inter, sans-serif;
+}
+
+.ui-loader--serif {
+  font-family: Lora, serif;
+}
+
+@keyframes ui-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-loader__ring {
+    animation: none;
+  }
+}
+
+.docs-loader__examples {
+  @apply flex flex-wrap items-center gap-6 rounded-2xl p-6;
+
+  max-width: 32rem;
+  background: #101226;
+}
+
+.docs-loader__example {
+  @apply grid justify-items-center gap-3;
+
+  color: #a5aacb;
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+}
+
+.docs-loader__code {
+  @apply overflow-x-auto;
+}

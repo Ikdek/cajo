@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./components/loader/loader.css" />
   </head>
   <body>
     <header class="docs-header">
@@ -56,6 +57,34 @@
 
         <section class="docs-section" id="loader">
           <h2 class="docs-section__title">Indicateur de chargement</h2>
+          <p>Un indicateur circulaire animé, disponible en quatre couleurs.</p>
+          <div class="docs-loader__examples">
+            <div class="docs-loader__example">
+              <span>Violet Nebula</span>
+              <span class="ui-loader ui-loader--primary" role="status" aria-label="Chargement">
+                <span class="ui-loader__ring" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="docs-loader__example">
+              <span>Arctic Cyan</span>
+              <span class="ui-loader ui-loader--secondary" role="status" aria-label="Chargement">
+                <span class="ui-loader__ring" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="docs-loader__example">
+              <span>Emerald Pulse</span>
+              <span class="ui-loader ui-loader--success" role="status" aria-label="Chargement">
+                <span class="ui-loader__ring" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="docs-loader__example">
+              <span>Solar Amber</span>
+              <span class="ui-loader ui-loader--warning" role="status" aria-label="Chargement">
+                <span class="ui-loader__ring" aria-hidden="true"></span>
+              </span>
+            </div>
+          </div>
+       
         </section>
 
         <section class="docs-section" id="tooltip">
