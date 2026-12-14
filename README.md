@@ -7,10 +7,10 @@ Bibliothèque de composants graphiques proposée en **deux implémentations au r
 
 ## Équipe
 
-- _Prénom Nom_
-- _Prénom Nom_
-- _Prénom Nom_
-- _Prénom Nom_
+- Axel Casteloot
+- Corentin Lavarde
+- Jules Pauchet
+- Otmane
 
 ## Démarrage
 
