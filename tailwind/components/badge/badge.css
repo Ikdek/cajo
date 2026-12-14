@@ -109,30 +109,3 @@
   background: #0f0d24 radial-gradient(rgb(255 255 255 / 6%) 1px, transparent 1px);
   background-size: 1rem 1rem;
 }
-
-.docs-badge__code {
-  @apply overflow-x-auto;
-
-  margin: 0;
-  padding: 1rem 1.25rem 1.25rem;
-  border: 1px solid rgb(255 255 255 / 8%);
-  border-top: 0;
-  border-radius: 0 0 0.75rem 0.75rem;
-  background: #08071a;
-  color: #c7c9ec;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  tab-size: 2;
-}
-
-.docs-badge__code::before {
-  display: block;
-  margin-bottom: 0.625rem;
-  color: #a5a8c8;
-  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  content: "HTML";
-}
