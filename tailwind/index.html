@@ -50,53 +50,65 @@
         <section class="docs-section" id="progress">
           <h2 class="docs-section__title">Barre de progression</h2>
           <div class="docs-progress__examples">
-            <div class="docs-progress__example">
-              <span>Violet Nebula</span>
-              <div class="ui-progress ui-progress--primary ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Violet Nebula" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%">
-                <div class="ui-progress__track"><div class="ui-progress__bar"></div></div>
-                <span class="ui-progress__value" aria-hidden="true">72%</span>
+            <div class="ui-progress ui-progress--primary ui-progress--md ui-progress--sans">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-primary-label" for="progress-primary">Violet Nebula</label>
+                <span class="ui-progress__value" aria-hidden="true">72 %</span>
               </div>
+              <progress class="ui-progress__bar" id="progress-primary" aria-labelledby="progress-primary-label" value="72" max="100">72 %</progress>
             </div>
-            <div class="docs-progress__example">
-              <span>Arctic Cyan</span>
-              <div class="ui-progress ui-progress--secondary ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Arctic Cyan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%">
-                <div class="ui-progress__track"><div class="ui-progress__bar"></div></div>
-                <span class="ui-progress__value" aria-hidden="true">72%</span>
+            <div class="ui-progress ui-progress--secondary ui-progress--md ui-progress--sans">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-secondary-label" for="progress-secondary">Arctic Cyan</label>
+                <span class="ui-progress__value" aria-hidden="true">72 %</span>
               </div>
+              <progress class="ui-progress__bar" id="progress-secondary" aria-labelledby="progress-secondary-label" value="72" max="100">72 %</progress>
             </div>
-            <div class="docs-progress__example">
-              <span>Emerald Pulse</span>
-              <div class="ui-progress ui-progress--success ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Emerald Pulse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%">
-                <div class="ui-progress__track"><div class="ui-progress__bar"></div></div>
-                <span class="ui-progress__value" aria-hidden="true">72%</span>
+            <div class="ui-progress ui-progress--success ui-progress--md ui-progress--sans">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-success-label" for="progress-success">Emerald Pulse</label>
+                <span class="ui-progress__value" aria-hidden="true">72 %</span>
               </div>
+              <progress class="ui-progress__bar" id="progress-success" aria-labelledby="progress-success-label" value="72" max="100">72 %</progress>
             </div>
-            <div class="docs-progress__example">
-              <span>Solar Amber</span>
-              <div class="ui-progress ui-progress--warning ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Solar Amber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%">
-                <div class="ui-progress__track"><div class="ui-progress__bar"></div></div>
-                <span class="ui-progress__value" aria-hidden="true">72%</span>
+            <div class="ui-progress ui-progress--warning ui-progress--md ui-progress--sans">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-warning-label" for="progress-warning">Solar Amber</label>
+                <span class="ui-progress__value" aria-hidden="true">72 %</span>
               </div>
+              <progress class="ui-progress__bar" id="progress-warning" aria-labelledby="progress-warning-label" value="72" max="100">72 %</progress>
             </div>
           </div>
-          <p>Pour modifier la progression, indiquez la même valeur dans <code>--progress</code>, <code>aria-valuenow</code> et le texte affiché.</p>
+          <p>Pour modifier la progression, indiquez la même valeur dans l'attribut <code>value</code> et les textes affichés.</p>
           <details>
             <summary>Voir le code HTML</summary>
-            <pre class="docs-progress__code"><code>&lt;div class="ui-progress ui-progress--primary ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Violet Nebula" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%"&gt;
-  &lt;div class="ui-progress__track"&gt;&lt;div class="ui-progress__bar"&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;span class="ui-progress__value" aria-hidden="true"&gt;72%&lt;/span&gt;
+            <pre class="docs-progress__code"><code>&lt;div class="ui-progress ui-progress--primary ui-progress--md ui-progress--sans"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-primary-label" for="progress-primary"&gt;Violet Nebula&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;72 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-primary" aria-labelledby="progress-primary-label" value="72" max="100"&gt;72 %&lt;/progress&gt;
 &lt;/div&gt;
-&lt;div class="ui-progress ui-progress--secondary ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Arctic Cyan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%"&gt;
-  &lt;div class="ui-progress__track"&gt;&lt;div class="ui-progress__bar"&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;span class="ui-progress__value" aria-hidden="true"&gt;72%&lt;/span&gt;
+&lt;div class="ui-progress ui-progress--secondary ui-progress--md ui-progress--sans"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-secondary-label" for="progress-secondary"&gt;Arctic Cyan&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;72 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-secondary" aria-labelledby="progress-secondary-label" value="72" max="100"&gt;72 %&lt;/progress&gt;
 &lt;/div&gt;
-&lt;div class="ui-progress ui-progress--success ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Emerald Pulse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%"&gt;
-  &lt;div class="ui-progress__track"&gt;&lt;div class="ui-progress__bar"&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;span class="ui-progress__value" aria-hidden="true"&gt;72%&lt;/span&gt;
+&lt;div class="ui-progress ui-progress--success ui-progress--md ui-progress--sans"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-success-label" for="progress-success"&gt;Emerald Pulse&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;72 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-success" aria-labelledby="progress-success-label" value="72" max="100"&gt;72 %&lt;/progress&gt;
 &lt;/div&gt;
-&lt;div class="ui-progress ui-progress--warning ui-progress--md ui-progress--sans" role="progressbar" aria-label="Progression Solar Amber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--progress: 72%"&gt;
-  &lt;div class="ui-progress__track"&gt;&lt;div class="ui-progress__bar"&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;span class="ui-progress__value" aria-hidden="true"&gt;72%&lt;/span&gt;
+&lt;div class="ui-progress ui-progress--warning ui-progress--md ui-progress--sans"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-warning-label" for="progress-warning"&gt;Solar Amber&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;72 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-warning" aria-labelledby="progress-warning-label" value="72" max="100"&gt;72 %&lt;/progress&gt;
 &lt;/div&gt;</code></pre>
           </details>
         </section>
