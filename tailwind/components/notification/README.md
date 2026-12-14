@@ -7,7 +7,7 @@ Aucun JavaScript applicatif n'est nécessaire.
 
 ## Variantes
 
-- Couleurs : `--primary`, `--secondary`, `--success`, `--warning`, `--danger`, `--neutral`.
+- Couleurs : primary (Violet Nebula), secondary (Arctic Cyan), success (Emerald Pulse), warning (Solar Amber).
 - Tailles : `--sm`, `--md`, `--lg`.
 - Polices : `--sans` (Plus Jakarta Sans), `--mono` (JetBrains Mono).
 - Valeurs par défaut : primary, md, sans.
@@ -41,24 +41,19 @@ La référence Sass se trouve sur la branche `sc/feat/notification`, dans
 de même largeur, avec les mêmes polices et le même contenu ; la mise en page
 des deux documentations est différente.
 
-Avant intégration : compiler avec `npm run build`, comparer les 36 combinaisons
-(6 couleurs × 3 tailles × 2 polices), vérifier une largeur mobile, le texte long,
+Avant intégration : compiler avec `npm run build`, comparer les 24 combinaisons
+(4 couleurs × 3 tailles × 2 polices), vérifier une largeur mobile, le texte long,
 la fermeture souris/clavier, le focus et la réduction des animations.
 
 
-## Résultats de validation — 11 décembre 2026
+## État de validation
 
-- 36 combinaisons comparées avec la référence Sass à 448 px et 280 px :
-  72 comparaisons d'images, sans différence de pixels dans Edge (Chromium).
-- Même contenu long, même position et même fond pour les deux versions.
-- 16 démonstrations dans la page Tailwind, toutes accompagnées de leur HTML.
-- Fermeture souris et Tab/Espace, focus visible, fermeture limitée à la
-  notification ciblée et réduction des animations vérifiés.
-- Page vérifiée à 320 px et 375 px sans débordement horizontal.
-- Les valeurs et la notation des mélanges Sass sont conservées dans le CSS
-  Tailwind pour éviter les écarts de rendu dus aux arrondis et transparences.
+Le rapport de validation précédent portait sur six couleurs, dont danger et
+neutral. Ces variantes ont été retirées de cette version afin de respecter
+les quatre palettes imposées par la référence. Les anciens résultats ne
+valident donc pas le code actuel.
 
-Ce contrôle porte sur Edge/Chromium ; il ne constitue pas une garantie
-de comparaison pixel par pixel entre tous les moteurs de navigateur.
-La version Sass a été testée dans une copie séparée de sa branche : ses
-fichiers et sa nouvelle documentation ne sont pas importés par ce travail.
+Après cette correction, comparer les 24 combinaisons (4 couleurs × 3 tailles ×
+2 polices) avec la référence Sass, puis revérifier fermeture, focus clavier,
+contenu long, mise en page mobile et réduction des animations. Aucun résultat
+visuel n'est déclaré pour cette nouvelle version avant ces contrôles.

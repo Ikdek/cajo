@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./docs.css" />
     <link rel="stylesheet" href="./components/button/button.css" />
+    <link rel="stylesheet" href="./components/checkbox/checkbox.css" />
     <link rel="stylesheet" href="./components/notification/notification.css" />
-    <link rel="stylesheet" href="./components/tooltip/tooltip.css" />
   </head>
   <body>
     <header class="docs-header">
@@ -108,7 +108,7 @@
         <section class="docs-section" id="notification" aria-labelledby="notification-title">
           <div class="docs-button-heading">
             <h2 class="docs-button-title" id="notification-title">Les notifications.</h2>
-            <p class="docs-lead">Informez l’utilisateur d’un événement : succès, avertissement ou erreur. Six couleurs, trois tailles et deux polices composables, avec ou sans fermeture.</p>
+            <p class="docs-lead">Informe l'utilisateur d'un événement : succès, avertissement ou erreur. Icône, message et bouton de fermeture facultatifs.</p>
           </div>
           <article class="docs-card">
             <h3 class="docs-card__title">Couleurs</h3>
@@ -284,7 +284,7 @@
           </article>
           <article class="docs-card">
             <h3 class="docs-card__title">Fermeture et contenu minimal</h3>
-            <p class="docs-description">La croix masque uniquement sa notification, sans JavaScript. Au clavier, utilisez <kbd>Tab</kbd> pour atteindre la croix, puis <kbd>Espace</kbd> pour fermer. Rechargez la page pour réafficher les exemples fermés. Le message est facultatif.</p>
+            <p class="docs-description">La croix est une case à cocher stylée : cochée, elle masque la notification via <code>:has()</code>, sans JavaScript. Le message est facultatif.</p>
             <div class="docs-examples">
               <div class="ui-notification ui-notification--warning" role="status">
                 <span class="ui-notification__icon" aria-hidden="true">!</span>
@@ -316,54 +316,6 @@
     &lt;p class="ui-notification__title"&gt;Copié dans le presse-papiers&lt;/p&gt;
   &lt;/div&gt;
   &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
-&lt;/div&gt;</code></pre></details>
-          </article>
-          <article class="docs-card">
-            <h3 class="docs-card__title">Combiner les variantes</h3>
-            <p class="docs-description">Ajoutez une couleur, une taille et une police à <code>ui-notification</code>. Par défaut : <code>primary</code>, <code>md</code> et <code>sans</code>. Ces exemples montrent aussi un contenu long et une notification sans icône.</p>
-            <div class="docs-examples">
-<div class="ui-notification ui-notification--secondary ui-notification--sm ui-notification--mono" role="status">
-  <span class="ui-notification__icon" aria-hidden="true">i</span>
-  <div class="ui-notification__content">
-    <p class="ui-notification__title">Compilation terminée</p>
-    <p class="ui-notification__message">Les fichiers sont prêts.</p>
-  </div>
-</div>
-<div class="ui-notification ui-notification--warning ui-notification--lg ui-notification--sans" role="status">
-  <span class="ui-notification__icon" aria-hidden="true">!</span>
-  <div class="ui-notification__content">
-    <p class="ui-notification__title">Vérifiez votre sauvegarde</p>
-    <p class="ui-notification__message">Ce message volontairement long permet de vérifier que le texte revient à la ligne sur un petit écran, sans masquer le contenu ni la croix de fermeture.</p>
-  </div>
-  <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /><span aria-hidden="true">×</span></label>
-</div>
-<div class="ui-notification ui-notification--neutral ui-notification--md ui-notification--mono" role="status">
-  <div class="ui-notification__content">
-    <p class="ui-notification__title">Notification sans icône</p>
-    <p class="ui-notification__message">rapport_de_validation_des_composants_tailwind_et_sass_version_finale_2026.html</p>
-  </div>
-</div>
-            </div>
-            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;div class=&quot;ui-notification ui-notification--secondary ui-notification--sm ui-notification--mono&quot; role=&quot;status&quot;&gt;
-  &lt;span class=&quot;ui-notification__icon&quot; aria-hidden=&quot;true&quot;&gt;i&lt;/span&gt;
-  &lt;div class=&quot;ui-notification__content&quot;&gt;
-    &lt;p class=&quot;ui-notification__title&quot;&gt;Compilation terminée&lt;/p&gt;
-    &lt;p class=&quot;ui-notification__message&quot;&gt;Les fichiers sont prêts.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;ui-notification ui-notification--warning ui-notification--lg ui-notification--sans&quot; role=&quot;status&quot;&gt;
-  &lt;span class=&quot;ui-notification__icon&quot; aria-hidden=&quot;true&quot;&gt;!&lt;/span&gt;
-  &lt;div class=&quot;ui-notification__content&quot;&gt;
-    &lt;p class=&quot;ui-notification__title&quot;&gt;Vérifiez votre sauvegarde&lt;/p&gt;
-    &lt;p class=&quot;ui-notification__message&quot;&gt;Ce message volontairement long permet de vérifier que le texte revient à la ligne sur un petit écran, sans masquer le contenu ni la croix de fermeture.&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;label class=&quot;ui-notification__close&quot;&gt;&lt;input class=&quot;ui-notification__dismiss&quot; type=&quot;checkbox&quot; aria-label=&quot;Fermer la notification&quot; /&gt;&lt;span aria-hidden=&quot;true&quot;&gt;×&lt;/span&gt;&lt;/label&gt;
-&lt;/div&gt;
-&lt;div class=&quot;ui-notification ui-notification--neutral ui-notification--md ui-notification--mono&quot; role=&quot;status&quot;&gt;
-  &lt;div class=&quot;ui-notification__content&quot;&gt;
-    &lt;p class=&quot;ui-notification__title&quot;&gt;Notification sans icône&lt;/p&gt;
-    &lt;p class=&quot;ui-notification__message&quot;&gt;rapport_de_validation_des_composants_tailwind_et_sass_version_finale_2026.html&lt;/p&gt;
-  &lt;/div&gt;
 &lt;/div&gt;</code></pre></details>
           </article>
         </section>
@@ -562,8 +514,88 @@
           <h2 class="docs-section__title">Zone de texte</h2>
         </section>
 
-        <section class="docs-section" id="checkbox">
-          <h2 class="docs-section__title">Case à cocher</h2>
+        <section class="docs-section" id="checkbox" aria-labelledby="checkbox-title">
+          <div class="docs-button-heading">
+            <h2 class="docs-button-title" id="checkbox-title">La case à cocher.</h2>
+            <p class="docs-lead">Activez ou désactivez une option avec un contrôle natif, stylé pour Nova UI et utilisable sans JavaScript.</p>
+          </div>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Démonstration principale</h3>
+            <p class="docs-description">La case cochée et la case décochée restent de vrais contrôles accessibles au clavier.</p>
+            <div class="docs-checkbox-demo">
+              <div class="docs-checkbox-sample">
+                <span>Préférences</span>
+                <label class="ui-checkbox ui-checkbox--primary">
+                  <input class="ui-checkbox__control" type="checkbox" id="checkbox-terms" checked />
+                  <span class="ui-checkbox__label">Accepter les conditions</span>
+                </label>
+                <label class="ui-checkbox ui-checkbox--primary">
+                  <input class="ui-checkbox__control" type="checkbox" id="checkbox-remember" />
+                  <span class="ui-checkbox__label">Se souvenir de moi</span>
+                </label>
+              </div>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary"&gt;
+  &lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-terms" checked /&gt;
+  &lt;span class="ui-checkbox__label"&gt;Accepter les conditions&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--primary"&gt;
+  &lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-remember" /&gt;
+  &lt;span class="ui-checkbox__label"&gt;Se souvenir de moi&lt;/span&gt;
+&lt;/label&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Quatre couleurs</h3>
+            <p class="docs-description">Primaire, secondaire, succès et avertissement reprennent les quatre palettes du projet.</p>
+            <div class="docs-checkbox-demo">
+              <label class="ui-checkbox ui-checkbox--primary"><input class="ui-checkbox__control" type="checkbox" id="checkbox-primary" checked /><span class="ui-checkbox__label">Violet Nebula</span></label>
+              <label class="ui-checkbox ui-checkbox--secondary"><input class="ui-checkbox__control" type="checkbox" id="checkbox-secondary" checked /><span class="ui-checkbox__label">Arctic Cyan</span></label>
+              <label class="ui-checkbox ui-checkbox--success"><input class="ui-checkbox__control" type="checkbox" id="checkbox-success" checked /><span class="ui-checkbox__label">Emerald Pulse</span></label>
+              <label class="ui-checkbox ui-checkbox--warning"><input class="ui-checkbox__control" type="checkbox" id="checkbox-warning" checked /><span class="ui-checkbox__label">Solar Amber</span></label>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-primary" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Violet Nebula&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--secondary"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-secondary" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Arctic Cyan&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--success"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-success" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Emerald Pulse&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--warning"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-warning" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Solar Amber&lt;/span&gt;&lt;/label&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Trois tailles</h3>
+            <p class="docs-description">Petite : 16 px ; moyenne : 20 px ; grande : 24 px.</p>
+            <div class="docs-checkbox-demo">
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--sm"><input class="ui-checkbox__control" type="checkbox" id="checkbox-sm" checked /><span class="ui-checkbox__label">Petit</span></label>
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--md"><input class="ui-checkbox__control" type="checkbox" id="checkbox-md" checked /><span class="ui-checkbox__label">Moyen</span></label>
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--lg"><input class="ui-checkbox__control" type="checkbox" id="checkbox-lg" checked /><span class="ui-checkbox__label">Grand</span></label>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--sm"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-sm" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Petit&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--md"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-md" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Moyen&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--lg"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-lg" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Grand&lt;/span&gt;&lt;/label&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">Deux polices</h3>
+            <p class="docs-description">Plus Jakarta Sans pour le texte courant et JetBrains Mono pour le texte technique.</p>
+            <div class="docs-checkbox-demo">
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--sans"><input class="ui-checkbox__control" type="checkbox" id="checkbox-sans" checked /><span class="ui-checkbox__label">Plus Jakarta Sans</span></label>
+              <label class="ui-checkbox ui-checkbox--primary ui-checkbox--mono"><input class="ui-checkbox__control" type="checkbox" id="checkbox-mono" checked /><span class="ui-checkbox__label">JetBrains Mono</span></label>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--sans"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-sans" checked /&gt;&lt;span class="ui-checkbox__label"&gt;Plus Jakarta Sans&lt;/span&gt;&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--primary ui-checkbox--mono"&gt;&lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-mono" checked /&gt;&lt;span class="ui-checkbox__label"&gt;JetBrains Mono&lt;/span&gt;&lt;/label&gt;</code></pre></details>
+          </article>
+          <article class="docs-card">
+            <h3 class="docs-card__title">État désactivé et combinaison</h3>
+            <p class="docs-description">Le navigateur gère l’état coché. L’état désactivé n’est pas interactif. Les variantes se combinent sans script.</p>
+            <div class="docs-checkbox-demo">
+              <label class="ui-checkbox ui-checkbox--primary"><input class="ui-checkbox__control" type="checkbox" id="checkbox-disabled" disabled /><span class="ui-checkbox__label">Option indisponible</span></label>
+              <label class="ui-checkbox ui-checkbox--warning ui-checkbox--lg ui-checkbox--mono"><input class="ui-checkbox__control" type="checkbox" id="checkbox-combined" checked /><span class="ui-checkbox__label">Confirmer la suppression</span></label>
+            </div>
+            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;label class="ui-checkbox ui-checkbox--primary"&gt;
+  &lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-disabled" disabled /&gt;
+  &lt;span class="ui-checkbox__label"&gt;Option indisponible&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--warning ui-checkbox--lg ui-checkbox--mono"&gt;
+  &lt;input class="ui-checkbox__control" type="checkbox" id="checkbox-combined" checked /&gt;
+  &lt;span class="ui-checkbox__label"&gt;Confirmer la suppression&lt;/span&gt;
+&lt;/label&gt;</code></pre></details>
+          </article>
         </section>
 
         <section class="docs-section" id="radio">
