@@ -10,7 +10,7 @@ Bibliothèque de composants graphiques proposée en **deux implémentations au r
 - Axel Casteloot
 - Corentin Lavarde
 - Jules Pauchet
-- Otmane
+- Otmane Mabrouk
 
 ## Démarrage
 
