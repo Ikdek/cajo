@@ -7,6 +7,9 @@ const root = import.meta.dirname;
 export default defineConfig({
   base: './',
   plugins: [tailwindcss()],
+  server: {
+    open: '/sass/index.html',
+  },
   build: {
     rolldownOptions: {
       input: {

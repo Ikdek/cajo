@@ -2,15 +2,15 @@
 
 Bibliothèque de composants graphiques proposée en **deux implémentations au rendu identique** : l'une en Sass, l'autre en Tailwind CSS. Aucun JavaScript.
 
-- Documentation en ligne : _à compléter_
-- Dépôt : _à compléter_
+- Documentation en ligne : https://ikdek.github.io/cajo/sass/
+- Dépôt : https://github.com/Ikdek/cajo/
 
 ## Équipe
 
-- _Prénom Nom_
-- _Prénom Nom_
-- _Prénom Nom_
-- _Prénom Nom_
+- Axel Casteloot
+- Corentin Lavarde
+- Jules Pauchet
+- Otmane Mabrouk
 
 ## Démarrage
 
