@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./docs.css" />
     <link rel="stylesheet" href="./components/button/button.css" />
+    <link rel="stylesheet" href="./components/badge/badge.css" />
     <link rel="stylesheet" href="./components/notification/notification.css" />
     <link rel="stylesheet" href="./components/tooltip/tooltip.css" />
     <link rel="stylesheet" href="./components/input/input.css" />
@@ -50,7 +51,7 @@
             <p class="docs-nav__title">Composants</p>
             <ul class="docs-nav__list">
               <li><a class="docs-nav__link" href="#button">Bouton</a></li>
-              <li><a class="docs-nav__link docs-nav__link--soon" href="#badge">Badge</a></li>
+              <li><a class="docs-nav__link" href="#badge">Badge</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#progress">Barre de progression</a></li>
               <li><a class="docs-nav__link" href="#notification">Notification</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#loader">Indicateur de chargement</a></li>
@@ -184,8 +185,45 @@
           </article>
         </section>
         <section class="docs-section" id="badge">
-          <div class="docs-section__header"><h2 class="docs-section__title">Badge</h2><span class="docs-status"><span class="docs-status__dot" aria-hidden="true"></span>À venir</span></div>
-          <p class="docs-section__description">Étiquette courte pour signaler un statut ou une catégorie. Module en cours de réalisation.</p>
+          <div class="docs-badge__header">
+            <h2 class="docs-section__title">Badge</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p>Étiquette courte pour signaler un statut ou une catégorie. Le point lumineux est facultatif.</p>
+
+          <h3 class="docs-badge__subtitle">Couleurs</h3>
+          <div class="docs-badge__demo">
+            <span class="ui-badge ui-badge--primary"><span class="ui-badge__dot" aria-hidden="true"></span>Nouveau</span>
+            <span class="ui-badge ui-badge--secondary"><span class="ui-badge__dot" aria-hidden="true"></span>Pro</span>
+            <span class="ui-badge ui-badge--success"><span class="ui-badge__dot" aria-hidden="true"></span>En ligne</span>
+            <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot" aria-hidden="true"></span>En attente</span>
+            <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot" aria-hidden="true"></span>Hors ligne</span>
+            <span class="ui-badge ui-badge--neutral"><span class="ui-badge__dot" aria-hidden="true"></span>Bêta</span>
+          </div>
+          <pre class="docs-badge__code"><code>&lt;span class="ui-badge ui-badge--primary"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Nouveau&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--secondary"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Pro&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--success"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;En ligne&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--warning"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;En attente&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--danger"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Hors ligne&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--neutral"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Bêta&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-badge__subtitle">Tailles</h3>
+          <div class="docs-badge__demo">
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Petit</span>
+            <span class="ui-badge ui-badge--success ui-badge--md"><span class="ui-badge__dot" aria-hidden="true"></span>Moyen</span>
+            <span class="ui-badge ui-badge--success ui-badge--lg"><span class="ui-badge__dot" aria-hidden="true"></span>Grand</span>
+          </div>
+          <pre class="docs-badge__code"><code>&lt;span class="ui-badge ui-badge--success ui-badge--sm"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Petit&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--success ui-badge--md"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Moyen&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--success ui-badge--lg"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Grand&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-badge__subtitle">Polices</h3>
+          <div class="docs-badge__demo">
+            <span class="ui-badge ui-badge--primary ui-badge--sans">Plus Jakarta Sans</span>
+            <span class="ui-badge ui-badge--primary ui-badge--mono">JetBrains Mono</span>
+          </div>
+          <pre class="docs-badge__code"><code>&lt;span class="ui-badge ui-badge--primary ui-badge--sans"&gt;Plus Jakarta Sans&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--primary ui-badge--mono"&gt;JetBrains Mono&lt;/span&gt;</code></pre>
         </section>
         <section class="docs-section" id="progress">
           <div class="docs-section__header"><h2 class="docs-section__title">Barre de progression</h2><span class="docs-status"><span class="docs-status__dot" aria-hidden="true"></span>À venir</span></div>
