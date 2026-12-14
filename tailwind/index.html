@@ -81,51 +81,209 @@
 
         <section class="docs-section" id="radio">
           <h2 class="docs-section__title">Bouton radio</h2>
+          <p class="docs-section__description">Choix unique parmi plusieurs options d'un même groupe (attribut <code>name</code> commun). Le bouton natif reste dans le HTML, masqué visuellement : Tab pour atteindre le groupe, flèches pour changer d'option.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">La couleur s'applique au point lumineux, à la bordure et au halo du bouton sélectionné.</p>
           <div class="docs-radio__examples">
-            <fieldset class="ui-radio ui-radio--primary">
-              <legend class="ui-radio__legend">Violet Nebula</legend>
-              <label class="ui-radio__option"><input class="ui-radio__input" type="radio" name="radio-violet" value="1" checked /><span class="ui-radio__indicator" aria-hidden="true"></span><span class="ui-radio__text">Option 1</span></label>
-              <label class="ui-radio__option"><input class="ui-radio__input" type="radio" name="radio-violet" value="2" /><span class="ui-radio__indicator" aria-hidden="true"></span><span class="ui-radio__text">Option 2</span></label>
+            <label class="ui-radio ui-radio--primary">
+              <input class="ui-radio__input" type="radio" name="radio-color-primary" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Primaire</span>
+            </label>
+            <label class="ui-radio ui-radio--secondary">
+              <input class="ui-radio__input" type="radio" name="radio-color-secondary" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Secondaire</span>
+            </label>
+            <label class="ui-radio ui-radio--success">
+              <input class="ui-radio__input" type="radio" name="radio-color-success" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Succès</span>
+            </label>
+            <label class="ui-radio ui-radio--warning">
+              <input class="ui-radio__input" type="radio" name="radio-color-warning" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Avertissement</span>
+            </label>
+            <label class="ui-radio ui-radio--danger">
+              <input class="ui-radio__input" type="radio" name="radio-color-danger" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Erreur</span>
+            </label>
+            <label class="ui-radio ui-radio--neutral">
+              <input class="ui-radio__input" type="radio" name="radio-color-neutral" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Neutre</span>
+            </label>
+          </div>
+          <pre class="docs-radio__code"><code>&lt;label class="ui-radio ui-radio--primary"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-primary" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Primaire&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--secondary"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-secondary" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Secondaire&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--success"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-success" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Succès&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--warning"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-warning" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Avertissement&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--danger"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-danger" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Erreur&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--neutral"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-neutral" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Neutre&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Bouton de 16 px, 20 px (par défaut) ou 24 px.</p>
+          <div class="docs-radio__examples">
+            <label class="ui-radio ui-radio--sm">
+              <input class="ui-radio__input" type="radio" name="radio-size" />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Petit</span>
+            </label>
+            <label class="ui-radio ui-radio--md">
+              <input class="ui-radio__input" type="radio" name="radio-size" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Moyen</span>
+            </label>
+            <label class="ui-radio ui-radio--lg">
+              <input class="ui-radio__input" type="radio" name="radio-size" />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Grand</span>
+            </label>
+          </div>
+          <pre class="docs-radio__code"><code>&lt;label class="ui-radio ui-radio--sm"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-size" /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Petit&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--md"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-size" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Moyen&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--lg"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-size" /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Grand&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-radio__examples">
+            <label class="ui-radio ui-radio--sans">
+              <input class="ui-radio__input" type="radio" name="radio-font" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Plus Jakarta Sans</span>
+            </label>
+            <label class="ui-radio ui-radio--mono">
+              <input class="ui-radio__input" type="radio" name="radio-font" />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">JetBrains Mono</span>
+            </label>
+          </div>
+          <pre class="docs-radio__code"><code>&lt;label class="ui-radio ui-radio--sans"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-font" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Plus Jakarta Sans&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--mono"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-font" /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;JetBrains Mono&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Groupe et états</h3>
+          <p class="docs-section__description">Regroupez les options dans un <code>&lt;fieldset&gt;</code> <code>ui-radio-group</code> avec sa légende ; <code>--inline</code> les aligne horizontalement. L'attribut <code>disabled</code> est pris en charge.</p>
+          <div class="docs-radio__examples">
+            <fieldset class="ui-radio-group">
+              <legend class="ui-radio-group__legend">Formule</legend>
+              <label class="ui-radio ui-radio--secondary">
+                <input class="ui-radio__input" type="radio" name="radio-plan" checked />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Mensuelle</span>
+              </label>
+              <label class="ui-radio ui-radio--secondary">
+                <input class="ui-radio__input" type="radio" name="radio-plan" />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Annuelle</span>
+              </label>
+              <label class="ui-radio ui-radio--secondary">
+                <input class="ui-radio__input" type="radio" name="radio-plan" disabled />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Entreprise (bientôt)</span>
+              </label>
             </fieldset>
-            <fieldset class="ui-radio ui-radio--secondary">
-              <legend class="ui-radio__legend">Arctic Cyan</legend>
-              <label class="ui-radio__option"><input class="ui-radio__input" type="radio" name="radio-cyan" value="1" checked /><span class="ui-radio__indicator" aria-hidden="true"></span><span class="ui-radio__text">Option 1</span></label>
-              <label class="ui-radio__option"><input class="ui-radio__input" type="radio" name="radio-cyan" value="2" /><span class="ui-radio__indicator" aria-hidden="true"></span><span class="ui-radio__text">Option 2</span></label>
-            </fieldset>
-            <fieldset class="ui-radio ui-radio--success">
-              <legend class="ui-radio__legend">Emerald Pulse</legend>
-              <label class="ui-radio__option"><input class="ui-radio__input" type="radio" name="radio-emerald" value="1" checked /><span class="ui-radio__indicator" aria-hidden="true"></span><span class="ui-radio__text">Option 1</span></label>
-              <label class="ui-radio__option"><input class="ui-radio__input" type="radio" name="radio-emerald" value="2" /><span class="ui-radio__indicator" aria-hidden="true"></span><span class="ui-radio__text">Option 2</span></label>
-            </fieldset>
-            <fieldset class="ui-radio ui-radio--warning">
-              <legend class="ui-radio__legend">Solar Amber</legend>
-              <label class="ui-radio__option"><input class="ui-radio__input" type="radio" name="radio-amber" value="1" checked /><span class="ui-radio__indicator" aria-hidden="true"></span><span class="ui-radio__text">Option 1</span></label>
-              <label class="ui-radio__option"><input class="ui-radio__input" type="radio" name="radio-amber" value="2" /><span class="ui-radio__indicator" aria-hidden="true"></span><span class="ui-radio__text">Option 2</span></label>
+            <fieldset class="ui-radio-group ui-radio-group--inline">
+              <legend class="ui-radio-group__legend">Livraison</legend>
+              <label class="ui-radio">
+                <input class="ui-radio__input" type="radio" name="radio-delivery" checked />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Standard</span>
+              </label>
+              <label class="ui-radio">
+                <input class="ui-radio__input" type="radio" name="radio-delivery" />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Express</span>
+              </label>
+              <label class="ui-radio">
+                <input class="ui-radio__input" type="radio" name="radio-delivery" disabled />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Retrait</span>
+              </label>
             </fieldset>
           </div>
-          <details>
-            <summary>Voir le code HTML</summary>
-            <pre class="docs-radio__code"><code>&lt;fieldset class="ui-radio ui-radio--primary"&gt;
-  &lt;legend class="ui-radio__legend"&gt;Violet Nebula&lt;/legend&gt;
-  &lt;label class="ui-radio__option"&gt;&lt;input class="ui-radio__input" type="radio" name="radio-violet" value="1" checked /&gt;&lt;span class="ui-radio__indicator" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-radio__text"&gt;Option 1&lt;/span&gt;&lt;/label&gt;
-  &lt;label class="ui-radio__option"&gt;&lt;input class="ui-radio__input" type="radio" name="radio-violet" value="2" /&gt;&lt;span class="ui-radio__indicator" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-radio__text"&gt;Option 2&lt;/span&gt;&lt;/label&gt;
+          <pre class="docs-radio__code"><code>&lt;fieldset class="ui-radio-group"&gt;
+  &lt;legend class="ui-radio-group__legend"&gt;Formule&lt;/legend&gt;
+  &lt;label class="ui-radio ui-radio--secondary"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-plan" checked /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Mensuelle&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="ui-radio ui-radio--secondary"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-plan" /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Annuelle&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="ui-radio ui-radio--secondary"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-plan" disabled /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Entreprise (bientôt)&lt;/span&gt;
+  &lt;/label&gt;
 &lt;/fieldset&gt;
-&lt;fieldset class="ui-radio ui-radio--secondary"&gt;
-  &lt;legend class="ui-radio__legend"&gt;Arctic Cyan&lt;/legend&gt;
-  &lt;label class="ui-radio__option"&gt;&lt;input class="ui-radio__input" type="radio" name="radio-cyan" value="1" checked /&gt;&lt;span class="ui-radio__indicator" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-radio__text"&gt;Option 1&lt;/span&gt;&lt;/label&gt;
-  &lt;label class="ui-radio__option"&gt;&lt;input class="ui-radio__input" type="radio" name="radio-cyan" value="2" /&gt;&lt;span class="ui-radio__indicator" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-radio__text"&gt;Option 2&lt;/span&gt;&lt;/label&gt;
-&lt;/fieldset&gt;
-&lt;fieldset class="ui-radio ui-radio--success"&gt;
-  &lt;legend class="ui-radio__legend"&gt;Emerald Pulse&lt;/legend&gt;
-  &lt;label class="ui-radio__option"&gt;&lt;input class="ui-radio__input" type="radio" name="radio-emerald" value="1" checked /&gt;&lt;span class="ui-radio__indicator" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-radio__text"&gt;Option 1&lt;/span&gt;&lt;/label&gt;
-  &lt;label class="ui-radio__option"&gt;&lt;input class="ui-radio__input" type="radio" name="radio-emerald" value="2" /&gt;&lt;span class="ui-radio__indicator" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-radio__text"&gt;Option 2&lt;/span&gt;&lt;/label&gt;
-&lt;/fieldset&gt;
-&lt;fieldset class="ui-radio ui-radio--warning"&gt;
-  &lt;legend class="ui-radio__legend"&gt;Solar Amber&lt;/legend&gt;
-  &lt;label class="ui-radio__option"&gt;&lt;input class="ui-radio__input" type="radio" name="radio-amber" value="1" checked /&gt;&lt;span class="ui-radio__indicator" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-radio__text"&gt;Option 1&lt;/span&gt;&lt;/label&gt;
-  &lt;label class="ui-radio__option"&gt;&lt;input class="ui-radio__input" type="radio" name="radio-amber" value="2" /&gt;&lt;span class="ui-radio__indicator" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-radio__text"&gt;Option 2&lt;/span&gt;&lt;/label&gt;
+&lt;fieldset class="ui-radio-group ui-radio-group--inline"&gt;
+  &lt;legend class="ui-radio-group__legend"&gt;Livraison&lt;/legend&gt;
+  &lt;label class="ui-radio"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-delivery" checked /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Standard&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="ui-radio"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-delivery" /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Express&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="ui-radio"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-delivery" disabled /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Retrait&lt;/span&gt;
+  &lt;/label&gt;
 &lt;/fieldset&gt;</code></pre>
-          </details>
         </section>
 
       </main>
