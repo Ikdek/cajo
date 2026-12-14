@@ -1,0 +1,119 @@
+@use 'sass:color';
+@use 'sass:map';
+@use '../../abstracts/variables' as *;
+
+$danger: map.get($colors, danger);
+
+$sizes: (
+  sm: (height: 2rem, padding: 0.25rem 0.625rem, font-size: 0.8125rem, radius: 0.375rem),
+  md: (height: 2.5rem, padding: 0.375rem 0.875rem, font-size: 0.875rem, radius: $radius-sm),
+  lg: (height: 3rem, padding: 0.5rem 1rem, font-size: 1rem, radius: 0.75rem),
+);
+
+@mixin input-color($color) {
+  --input-bg: #{color.mix($color, $surface, 6%)};
+  --input-border: #{color.change($color, $alpha: 0.3)};
+  --input-border-hover: #{color.change($color, $alpha: 0.55)};
+  --input-accent: #{$color};
+  --input-ring: #{color.change($color, $alpha: 0.25)};
+}
+
+@mixin input-size($size) {
+  min-height: map.get($sizes, $size, height);
+  padding: map.get($sizes, $size, padding);
+  border-radius: map.get($sizes, $size, radius);
+  font-size: map.get($sizes, $size, font-size);
+}
+
+.ui-input {
+  @include input-color(map.get($colors, primary));
+  @include input-size(md);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: $text;
+  font-family: map.get($fonts, sans);
+  line-height: 1.5;
+  caret-color: var(--input-accent);
+  appearance: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+
+  &::placeholder {
+    color: $text-subtle;
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled, :focus) {
+    border-color: var(--input-border-hover);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    border-color: var(--input-accent);
+    box-shadow: 0 0 0 3px var(--input-ring), 0 0 1rem var(--input-ring);
+  }
+
+  // Erreur : après saisie (:user-invalid) ou signalée par aria-invalid.
+  // Spécificité supérieure aux variantes : l'erreur prime sur la couleur.
+  &:user-invalid,
+  &[aria-invalid='true'] {
+    @include input-color($danger);
+  }
+
+  &:read-only:not(:disabled) {
+    border-style: dashed;
+    background-color: $surface;
+  }
+
+  &:disabled {
+    border-color: $border;
+    background-color: $surface;
+    color: $text-subtle;
+    cursor: not-allowed;
+  }
+
+  @each $name, $color in $colors {
+    &--#{$name} {
+      @include input-color($color);
+    }
+  }
+
+  @each $size, $values in $sizes {
+    &--#{$size} {
+      @include input-size($size);
+    }
+  }
+
+  @each $name, $family in $fonts {
+    &--#{$name} {
+      font-family: $family;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-input {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-input {
+    border-color: FieldText;
+  }
+
+  .ui-input:focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .ui-input:disabled {
+    border-color: GrayText;
+  }
+}

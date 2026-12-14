@@ -1,0 +1,134 @@
+@use 'sass:list';
+@use 'sass:map';
+@use '../../abstracts/variables' as *;
+
+$ink: #03040a;
+$disabled-bg: #34385b;
+$disabled-text: #a5aacb;
+$focus: #f5f5ff;
+
+$gradients: (
+  primary: (#8b5cf6, #6366f1),
+  secondary: (#06b6d4, #0ea5e9),
+  success: (#10b981, #059669),
+  warning: (#f59e0b, #f97316),
+  danger: (#ef4444, #f87171),
+  neutral: (#94a3b8, #cbd5e1),
+);
+
+$sizes: (
+  sm: (height: 36px, padding: 4px 16px, radius: 8px, font-size: 12px),
+  md: (height: 44px, padding: 8px 24px, radius: 14px, font-size: 14px),
+  lg: (height: 52px, padding: 12px 32px, radius: 20px, font-size: 16px),
+);
+
+@mixin button-color($name) {
+  $from: list.nth(map.get($gradients, $name), 1);
+  --button-from: #{$from};
+  --button-to: #{list.nth(map.get($gradients, $name), 2)};
+  --button-glow: #{$from};
+}
+
+@mixin button-size($size) {
+  min-height: map.get($sizes, $size, height);
+  padding: map.get($sizes, $size, padding);
+  border-radius: map.get($sizes, $size, radius);
+  font-size: map.get($sizes, $size, font-size);
+}
+
+.ui-button {
+  @include button-color(primary);
+  @include button-size(md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--button-from), var(--button-to));
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--button-glow) 16%, transparent);
+  color: $ink;
+  font-family: map.get($fonts, sans);
+  font-weight: 600;
+  line-height: 1.5rem;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  transition: filter 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      filter: brightness(1.1);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--button-glow) 35%, transparent);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: 4px;
+    box-shadow: 0 0 24px color-mix(in srgb, var(--button-glow) 35%, transparent);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+    filter: brightness(1.05);
+  }
+
+  &:disabled {
+    background: $disabled-bg;
+    box-shadow: none;
+    color: $disabled-text;
+    cursor: not-allowed;
+  }
+
+  @each $name, $values in $gradients {
+    &--#{$name} {
+      @include button-color($name);
+    }
+  }
+
+  @each $size, $values in $sizes {
+    &--#{$size} {
+      @include button-size($size);
+    }
+  }
+
+  @each $name, $family in $fonts {
+    &--#{$name} {
+      font-family: $family;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button {
+    transition: none;
+  }
+
+  .ui-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-button {
+    border-color: ButtonText;
+    background: ButtonFace;
+    box-shadow: none;
+    color: ButtonText;
+  }
+
+  .ui-button:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .ui-button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
