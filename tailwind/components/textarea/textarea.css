@@ -19,6 +19,7 @@
   font-family: var(--textarea-font);
   font-size: var(--textarea-font-size);
   line-height: 1.5;
+  caret-color: var(--textarea-accent);
   resize: vertical;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }

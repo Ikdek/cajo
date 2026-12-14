@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="./components/tooltip/tooltip.css" />
     <link rel="stylesheet" href="./components/input/input.css" />
     <link rel="stylesheet" href="./components/textarea/textarea.css" />
+    <link rel="stylesheet" href="./components/field/field.css" />
     <link rel="stylesheet" href="./components/checkbox/checkbox.css" />
     <link rel="stylesheet" href="./components/progress/progress.css" />
   </head>
@@ -58,7 +59,7 @@
               <li><a class="docs-nav__link" href="#notification">Notification</a></li>
               <li><a class="docs-nav__link" href="#loader">Indicateur de chargement</a></li>
               <li><a class="docs-nav__link" href="#tooltip">Infobulle</a></li>
-              <li><a class="docs-nav__link docs-nav__link--soon" href="#field">Champ de formulaire</a></li>
+              <li><a class="docs-nav__link" href="#field">Champ de formulaire</a></li>
               <li><a class="docs-nav__link" href="#input">Champ de texte</a></li>
               <li><a class="docs-nav__link" href="#textarea">Zone de texte</a></li>
               <li><a class="docs-nav__link" href="#checkbox">Case à cocher</a></li>
@@ -872,8 +873,164 @@
           </article>
         </section>
         <section class="docs-section" id="field">
-          <div class="docs-section__header"><h2 class="docs-section__title">Champ de formulaire</h2><span class="docs-status"><span class="docs-status__dot" aria-hidden="true"></span>À venir</span></div>
-          <p class="docs-section__description">Regroupe un libellé, un contrôle et un message d'aide. Module en cours de réalisation.</p>
+          <h2 class="docs-section__title">Champ de formulaire</h2>
+          <p class="docs-section__description">Regroupe un libellé, un contrôle (<code>ui-input</code>, <code>ui-textarea</code>…) et un message d'aide. Le libellé s'illumine au focus ; le message d'erreur n'apparaît que lorsque le contrôle est invalide, sans JavaScript (<code>:has()</code>).</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">La couleur du champ s'applique au point du libellé ; associez-la à la même variante du contrôle.</p>
+          <div class="docs-field__examples">
+            <div class="ui-field ui-field--primary">
+              <label class="ui-field__label" for="field-primary">Primaire</label>
+              <input class="ui-input ui-input--primary" id="field-primary" type="text" placeholder="Primaire" aria-describedby="field-primary-hint" />
+              <p class="ui-field__hint" id="field-primary-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--secondary">
+              <label class="ui-field__label" for="field-secondary">Secondaire</label>
+              <input class="ui-input ui-input--secondary" id="field-secondary" type="text" placeholder="Secondaire" aria-describedby="field-secondary-hint" />
+              <p class="ui-field__hint" id="field-secondary-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--success">
+              <label class="ui-field__label" for="field-success">Succès</label>
+              <input class="ui-input ui-input--success" id="field-success" type="text" placeholder="Succès" aria-describedby="field-success-hint" />
+              <p class="ui-field__hint" id="field-success-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--warning">
+              <label class="ui-field__label" for="field-warning">Avertissement</label>
+              <input class="ui-input ui-input--warning" id="field-warning" type="text" placeholder="Avertissement" aria-describedby="field-warning-hint" />
+              <p class="ui-field__hint" id="field-warning-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--danger">
+              <label class="ui-field__label" for="field-danger">Erreur</label>
+              <input class="ui-input ui-input--danger" id="field-danger" type="text" placeholder="Erreur" aria-describedby="field-danger-hint" />
+              <p class="ui-field__hint" id="field-danger-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--neutral">
+              <label class="ui-field__label" for="field-neutral">Neutre</label>
+              <input class="ui-input ui-input--neutral" id="field-neutral" type="text" placeholder="Neutre" aria-describedby="field-neutral-hint" />
+              <p class="ui-field__hint" id="field-neutral-hint">Message d'aide.</p>
+            </div>
+          </div>
+          <pre class="docs-field__code"><code>&lt;div class="ui-field ui-field--primary"&gt;
+  &lt;label class="ui-field__label" for="field-primary"&gt;Primaire&lt;/label&gt;
+  &lt;input class="ui-input ui-input--primary" id="field-primary" type="text" placeholder="Primaire" aria-describedby="field-primary-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-primary-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--secondary"&gt;
+  &lt;label class="ui-field__label" for="field-secondary"&gt;Secondaire&lt;/label&gt;
+  &lt;input class="ui-input ui-input--secondary" id="field-secondary" type="text" placeholder="Secondaire" aria-describedby="field-secondary-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-secondary-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--success"&gt;
+  &lt;label class="ui-field__label" for="field-success"&gt;Succès&lt;/label&gt;
+  &lt;input class="ui-input ui-input--success" id="field-success" type="text" placeholder="Succès" aria-describedby="field-success-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-success-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--warning"&gt;
+  &lt;label class="ui-field__label" for="field-warning"&gt;Avertissement&lt;/label&gt;
+  &lt;input class="ui-input ui-input--warning" id="field-warning" type="text" placeholder="Avertissement" aria-describedby="field-warning-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-warning-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--danger"&gt;
+  &lt;label class="ui-field__label" for="field-danger"&gt;Erreur&lt;/label&gt;
+  &lt;input class="ui-input ui-input--danger" id="field-danger" type="text" placeholder="Erreur" aria-describedby="field-danger-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-danger-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--neutral"&gt;
+  &lt;label class="ui-field__label" for="field-neutral"&gt;Neutre&lt;/label&gt;
+  &lt;input class="ui-input ui-input--neutral" id="field-neutral" type="text" placeholder="Neutre" aria-describedby="field-neutral-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-neutral-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">La taille du champ règle le libellé et l'aide ; associez-la à la taille du contrôle.</p>
+          <div class="docs-field__examples">
+            <div class="ui-field ui-field--sm">
+              <label class="ui-field__label" for="field-sm">Petit</label>
+              <input class="ui-input ui-input--sm" id="field-sm" type="text" placeholder="Taille sm" aria-describedby="field-sm-hint" />
+              <p class="ui-field__hint" id="field-sm-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--md">
+              <label class="ui-field__label" for="field-md">Moyen</label>
+              <input class="ui-input ui-input--md" id="field-md" type="text" placeholder="Taille md" aria-describedby="field-md-hint" />
+              <p class="ui-field__hint" id="field-md-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--lg">
+              <label class="ui-field__label" for="field-lg">Grand</label>
+              <input class="ui-input ui-input--lg" id="field-lg" type="text" placeholder="Taille lg" aria-describedby="field-lg-hint" />
+              <p class="ui-field__hint" id="field-lg-hint">Message d'aide.</p>
+            </div>
+          </div>
+          <pre class="docs-field__code"><code>&lt;div class="ui-field ui-field--sm"&gt;
+  &lt;label class="ui-field__label" for="field-sm"&gt;Petit&lt;/label&gt;
+  &lt;input class="ui-input ui-input--sm" id="field-sm" type="text" placeholder="Taille sm" aria-describedby="field-sm-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-sm-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--md"&gt;
+  &lt;label class="ui-field__label" for="field-md"&gt;Moyen&lt;/label&gt;
+  &lt;input class="ui-input ui-input--md" id="field-md" type="text" placeholder="Taille md" aria-describedby="field-md-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-md-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--lg"&gt;
+  &lt;label class="ui-field__label" for="field-lg"&gt;Grand&lt;/label&gt;
+  &lt;input class="ui-input ui-input--lg" id="field-lg" type="text" placeholder="Taille lg" aria-describedby="field-lg-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-lg-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-field__examples">
+            <div class="ui-field ui-field--sans">
+              <label class="ui-field__label" for="field-sans">Nom complet</label>
+              <input class="ui-input ui-input--sans" id="field-sans" type="text" placeholder="Ada Lovelace" />
+            </div>
+            <div class="ui-field ui-field--mono">
+              <label class="ui-field__label" for="field-mono">Clé d'API</label>
+              <input class="ui-input ui-input--mono" id="field-mono" type="text" placeholder="sk-cajo-0000" />
+            </div>
+          </div>
+          <pre class="docs-field__code"><code>&lt;div class="ui-field ui-field--sans"&gt;
+  &lt;label class="ui-field__label" for="field-sans"&gt;Nom complet&lt;/label&gt;
+  &lt;input class="ui-input ui-input--sans" id="field-sans" type="text" placeholder="Ada Lovelace" /&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--mono"&gt;
+  &lt;label class="ui-field__label" for="field-mono"&gt;Clé d'API&lt;/label&gt;
+  &lt;input class="ui-input ui-input--mono" id="field-mono" type="text" placeholder="sk-cajo-0000" /&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Validation et états</h3>
+          <p class="docs-section__description">Saisissez une adresse invalide puis quittez le champ : l'aide est remplacée par le message d'erreur. Le libellé indique obligatoire ou facultatif ; un champ désactivé grise son libellé.</p>
+          <div class="docs-field__examples">
+            <div class="ui-field">
+              <label class="ui-field__label" for="field-email">Adresse e-mail <span class="ui-field__required" aria-hidden="true">*</span></label>
+              <input class="ui-input" id="field-email" type="email" placeholder="vous@exemple.fr" required aria-describedby="field-email-hint field-email-error" />
+              <p class="ui-field__hint" id="field-email-hint">Nous ne la partagerons jamais.</p>
+              <p class="ui-field__error" id="field-email-error">Saisissez une adresse e-mail valide.</p>
+            </div>
+            <div class="ui-field">
+              <label class="ui-field__label" for="field-bio">Biographie <span class="ui-field__optional">(facultatif)</span></label>
+              <textarea class="ui-textarea ui-textarea--sm" id="field-bio" rows="2" placeholder="Quelques mots sur vous" aria-describedby="field-bio-hint"></textarea>
+              <p class="ui-field__hint" id="field-bio-hint">200 caractères maximum.</p>
+            </div>
+            <div class="ui-field">
+              <label class="ui-field__label" for="field-disabled">Identifiant</label>
+              <input class="ui-input" id="field-disabled" type="text" value="cajo-admin" disabled />
+            </div>
+          </div>
+          <pre class="docs-field__code"><code>&lt;div class="ui-field"&gt;
+  &lt;label class="ui-field__label" for="field-email"&gt;Adresse e-mail &lt;span class="ui-field__required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+  &lt;input class="ui-input" id="field-email" type="email" placeholder="vous@exemple.fr" required aria-describedby="field-email-hint field-email-error" /&gt;
+  &lt;p class="ui-field__hint" id="field-email-hint"&gt;Nous ne la partagerons jamais.&lt;/p&gt;
+  &lt;p class="ui-field__error" id="field-email-error"&gt;Saisissez une adresse e-mail valide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field"&gt;
+  &lt;label class="ui-field__label" for="field-bio"&gt;Biographie &lt;span class="ui-field__optional"&gt;(facultatif)&lt;/span&gt;&lt;/label&gt;
+  &lt;textarea class="ui-textarea ui-textarea--sm" id="field-bio" rows="2" placeholder="Quelques mots sur vous" aria-describedby="field-bio-hint"&gt;&lt;/textarea&gt;
+  &lt;p class="ui-field__hint" id="field-bio-hint"&gt;200 caractères maximum.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field"&gt;
+  &lt;label class="ui-field__label" for="field-disabled"&gt;Identifiant&lt;/label&gt;
+  &lt;input class="ui-input" id="field-disabled" type="text" value="cajo-admin" disabled /&gt;
+&lt;/div&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="input" aria-labelledby="input-title">
