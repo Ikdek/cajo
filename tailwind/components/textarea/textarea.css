@@ -73,6 +73,20 @@
   --textarea-ring: rgba(245, 158, 11, 0.25);
   --textarea-glow: rgba(245, 158, 11, 0.2);
 }
+.ui-textarea--danger {
+  --textarea-bg: #24141b;
+  --textarea-border: rgba(239, 68, 68, 0.35);
+  --textarea-accent: #ef4444;
+  --textarea-ring: rgba(239, 68, 68, 0.25);
+  --textarea-glow: rgba(239, 68, 68, 0.2);
+}
+.ui-textarea--neutral {
+  --textarea-bg: #171a26;
+  --textarea-border: rgba(148, 163, 184, 0.35);
+  --textarea-accent: #94a3b8;
+  --textarea-ring: rgba(148, 163, 184, 0.25);
+  --textarea-glow: rgba(148, 163, 184, 0.2);
+}
 .ui-textarea--sm {
   --textarea-min-height: 5rem;
   --textarea-font-size: 0.8125rem;

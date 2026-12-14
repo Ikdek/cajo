@@ -1,23 +1,21 @@
 # Infobulles Tailwind
 
-Référence : module Sass de la branche sc/feat/infobulle (8481dbe).
 Le module utilise Tailwind via @reference et @apply, sans JavaScript applicatif.
-Les noms de classes BEM reprennent la convention Sass. Le déclencheur
-circulaire i suit la référence visuelle Nova UI.
+Les noms de classes BEM et le déclencheur textuel reprennent la version Sass.
 
 ## Variantes
 
-- Couleurs : primary (Violet Nebula), secondary (Arctic Cyan), success (Emerald Pulse), warning (Solar Amber).
+- Couleurs : primary, secondary, success, warning, danger, neutral.
 - Tailles : sm, md, lg.
 - Polices de la bulle : sans (Plus Jakarta Sans), mono (JetBrains Mono).
 - Positions : au-dessus par défaut, bottom, left, right.
 - Préfixe de chaque modificateur : ui-tooltip--.
 - Défauts : primary, md, sans, au-dessus.
 
-Chaque déclencheur est une icône i dans un vrai bouton type="button".
-Son aria-label décrit le sujet et son aria-describedby
-pointe vers l’identifiant unique de la bulle role="tooltip". L’identifiant
-doit rester unique lorsqu’un exemple est recopié plusieurs fois.
+Chaque déclencheur est un bouton type="button" dont le texte décrit le sujet.
+Son aria-describedby pointe vers l’identifiant unique de la bulle
+role="tooltip". L’identifiant doit rester unique lorsqu’un exemple est
+recopié plusieurs fois.
 
 ## Interactions et limites héritées de Sass
 
@@ -38,10 +36,6 @@ doit rester unique lorsqu’un exemple est recopié plusieurs fois.
 ## Essai manuel
 
 À la racine : npm run dev, puis ouvrir /tailwind/#tooltip.
-Tester les quatre couleurs, trois tailles, deux polices et quatre positions,
-puis le passage du
-pointeur dans la bulle, puis Tab/Maj+Tab. Les démonstrations incluent
-leur HTML exact. Vérifier également l’affichage à 320 et 375 px.
-
-La référence Sass est testée dans une copie séparée de sa branche ;
-les fichiers Sass et les autres composants ne sont pas importés ici.
+Tester les six couleurs, trois tailles, deux polices et quatre positions,
+puis le passage du pointeur dans la bulle et Tab/Maj+Tab. Les démonstrations
+incluent leur HTML exact. Vérifier également l’affichage à 320 et 375 px.

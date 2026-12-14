@@ -5,8 +5,7 @@ via @reference et @apply et ne requiert aucun JavaScript.
 
 ## Variantes
 
-- Couleurs : exactement primary (Violet Nebula), secondary (Arctic Cyan),
-  success (Emerald Pulse) et warning (Solar Amber).
+- Couleurs : primary, secondary, success, warning, danger et neutral.
 - Tailles : sm, md, lg.
 - Polices : sans (Plus Jakarta Sans) et mono (JetBrains Mono).
 - Valeurs par défaut : primary, md, sans.
@@ -20,14 +19,11 @@ la couleur.
 
 ## Démonstration
 
-La page Tailwind /tailwind/#textarea montre les quatre couleurs, trois tailles,
-deux polices, les états accessibles et une combinaison. Chaque exemple inclut
-son code HTML. La démonstration principale reprend le champ de message de la
-référence Nova UI.
+La page Tailwind /tailwind/#textarea montre les six couleurs, trois tailles,
+deux polices et les états accessibles. Chaque exemple inclut son code HTML.
 
 ## Vérification manuelle
 
 Vérifier le rendu à 320 px et 375 px, la saisie longue, le redimensionnement,
-le focus clavier, les quatre couleurs, les trois tailles, les deux polices,
-l’état désactivé et l’état d’erreur. Comparer les 24 combinaisons avec Sass
-lorsque le composant Sass est disponible.
+le focus clavier, les six couleurs, les trois tailles, les deux polices,
+l’état désactivé et l’état d’erreur.

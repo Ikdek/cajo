@@ -5,12 +5,10 @@ La configuration Vite/Tailwind existante compile les `@apply`. Aucun JavaScript
 n'est ajouté aux pages. `tailwind/docs.css` charge Tailwind une seule fois et
 ne définit que la présentation de la documentation.
 
-## Contrat à reproduire côté Sass
+## Variantes
 
-La capture Nova UI et le choix du propriétaire de ce ticket priment sur les
-anciennes couleurs du README général. Les noms BEM et la police mono suivent
-les conventions actualisées du dépôt.
-Source des valeurs exécutables : `button.css`.
+Les valeurs correspondent au module Sass. Source des valeurs exécutables :
+`button.css`.
 
 | Classe | Dégradé à 135° |
 | --- | --- |
@@ -31,8 +29,7 @@ de lisibilité : du blanc n'aurait pas un contraste suffisant sur ces dégradés
 | `--md` | 44 px | 8 / 24 px | 14 px | 14 px |
 | `--lg` | 52 px | 12 / 32 px | 16 px | 20 px |
 
-Les dimensions des boutons, absentes de la capture, sont des choix proposés
-sur sa grille de 4 px, à reprendre à l'identique dans Sass.
+Les dimensions des boutons suivent une grille de 4 px.
 Police `--sans` : Plus Jakarta Sans. Police `--mono` : JetBrains Mono, conformément
 aux conventions partagées actualisées. Défauts : primary, md, sans.
 
@@ -44,13 +41,13 @@ Les animations sont supprimées avec prefers-reduced-motion.
 ## Vérification manuelle
 
 1. À la racine : `npm run dev`, puis ouvrir `/tailwind/#button`.
-2. Vérifier les 4 couleurs, les 3 tailles, les 2 polices et les combinaisons.
+2. Vérifier les 6 couleurs, les 3 tailles et les 2 polices.
 3. Tester survol, clic maintenu, Tab / Maj+Tab et activation au clavier.
 4. Vérifier que disabled ne reçoit pas le focus et ne s'active pas.
-5. Ouvrir les exemples HTML avec Entrée sur « Voir le code HTML ».
+5. Vérifier les exemples HTML affichés sous les démonstrations.
 6. Vérifier à 375 px de large, puis à 200 % de zoom.
 7. Compiler avec `npm run build`, puis vérifier avec `npm run preview`.
-8. Comparer à Sass lorsque son module bouton sera disponible.
+8. Comparer avec les exemples du module Sass.
 
 Les boutons sont des exemples de présentation sans action métier.
 Les autres composants sont laissés aux membres responsables.

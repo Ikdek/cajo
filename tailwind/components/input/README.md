@@ -1,14 +1,12 @@
 # Champ texte Tailwind
 
-Référence : Sass sc/feat/champTexte, commit 7fa43e6. Module lié dans
-tailwind/index.html.
+Module lié dans tailwind/index.html et aligné sur la version Sass.
 
-Variantes : exactement quatre couleurs (primary, secondary, success, warning),
+Variantes : six couleurs (primary, secondary, success, warning, danger, neutral),
 trois tailles (sm, md, lg) et deux polices (sans, mono). Les classes BEM
 correspondent à celles de Sass.
 
-Danger est réservé à l’état d’erreur et prend le dessus sur la couleur choisie.
-Neutre n’est pas une variante du champ texte. Les labels sont visibles et les
+L’état d’erreur prend le dessus sur la couleur choisie. Les labels sont visibles et les
 messages d’aide ou d’erreur sont reliés au champ avec aria-describedby.
 
 Le navigateur expose :user-invalid après saisie ; aria-invalid="true" permet

@@ -5,27 +5,26 @@ Tailwind via @reference et @apply ; son état fonctionne sans JavaScript.
 
 ## Variantes
 
-- Couleurs : exactement primary (Violet Nebula), secondary (Arctic Cyan),
-  success (Emerald Pulse) et warning (Solar Amber).
+- Couleurs : primary, secondary, success, warning, danger et neutral.
 - Tailles : sm, md, lg.
 - Polices : sans (Plus Jakarta Sans), mono (JetBrains Mono).
 - Valeurs par défaut : primary, md, sans.
 - Préfixe : ui-checkbox--.
 
-La case est associée à son libellé par un label englobant. Les états coché,
-décoché et désactivé utilisent les états natifs du navigateur. Le focus
-clavier reste visible. En mode de contraste forcé, le contrôle natif est
-restauré pour conserver les couleurs système.
+La case est associée à son libellé par un label englobant. Comme en Sass,
+utiliser `ui-checkbox__input` suivi de `ui-checkbox__box` avec
+`aria-hidden="true"`. L'ancien contrôle `ui-checkbox__control` reste pris en
+charge. Les états natifs, le focus clavier et les couleurs système restent
+accessibles.
 
 ## Démonstration
 
-La page Tailwind /tailwind/#checkbox présente les quatre couleurs, trois
-tailles, deux polices, les états coché et désactivé, et une combinaison.
+La page Tailwind /tailwind/#checkbox présente les six couleurs, trois
+tailles, deux polices et les états coché et désactivé.
 Chaque démonstration est accompagnée de son HTML.
 
 ## Vérification manuelle
 
 Vérifier le clic sur le libellé, la navigation et l’activation avec Tab/Espace,
-le focus visible, les quatre couleurs, trois tailles, deux polices et l’état
-désactivé. Comparer les 24 combinaisons avec Sass lorsque le composant Sass
-sera disponible.
+le focus visible, les six couleurs, trois tailles, deux polices et l’état
+désactivé. Vérifier également l'ancien contrôle `ui-checkbox__control`.

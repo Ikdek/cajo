@@ -12,7 +12,7 @@
   min-height: 44px;
   padding: 8px 24px;
   border-radius: 14px;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 14px;
   color: var(--button-ink);
   background: linear-gradient(135deg, var(--button-from), var(--button-to));
@@ -33,8 +33,8 @@
 .ui-button--sm { min-height: 36px; padding: 4px 16px; border-radius: 8px; font-size: 12px; }
 .ui-button--md { min-height: 44px; padding: 8px 24px; border-radius: 14px; font-size: 14px; }
 .ui-button--lg { min-height: 52px; padding: 12px 32px; border-radius: 20px; font-size: 16px; }
-.ui-button--sans { font-family: "Plus Jakarta Sans", sans-serif; }
-.ui-button--mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.ui-button--sans { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+.ui-button--mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
 
 .ui-button:not(:disabled) { @apply cursor-pointer; }
 @media (hover: hover) {

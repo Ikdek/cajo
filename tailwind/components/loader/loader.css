@@ -26,7 +26,7 @@
   border: var(--loader-stroke) solid var(--loader-track);
   border-top-color: var(--loader-accent);
   filter: drop-shadow(0 0 0.25rem var(--loader-glow));
-  animation: ui-loader-spin 1200ms linear infinite;
+  animation: ui-loader-spin 0.8s linear infinite;
 }
 
 .ui-loader__dots {
@@ -151,13 +151,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ui-loader__spinner,
-  .ui-loader__dot {
-    animation: none;
+  .ui-loader__spinner {
+    animation-duration: 2.4s;
   }
 
   .ui-loader__dot {
     opacity: 1;
+    animation: none;
   }
 }
 

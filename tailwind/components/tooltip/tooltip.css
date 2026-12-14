@@ -1,8 +1,5 @@
 @reference "tailwindcss";
 
-/* Référence Sass : sc/feat/infobulle, commit 8481dbe.
-   Les valeurs et la notation des couleurs Sass sont conservées pour éviter
-   les écarts de pixels. Le positionnement et les transitions sont identiques. */
 .ui-tooltip {
   --tooltip-bg: rgb(14.3529411765%, 13.9607843137%, 33.3333333333%);
   --tooltip-border: rgba(99, 102, 241, 0.45);
@@ -19,19 +16,16 @@
   outline-offset: 2px;
 }
 .ui-tooltip__trigger {
-  @apply inline-flex items-center justify-center rounded-full;
-  box-sizing: border-box;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--tooltip-border);
-  background-color: rgb(255 255 255 / 0.04);
-  color: var(--tooltip-accent);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
   @apply cursor-help;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  color: #f1f2fb;
+  font: inherit;
+  text-decoration: underline dotted var(--tooltip-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 .ui-tooltip__trigger:focus-visible {
   outline-color: var(--tooltip-accent);
@@ -159,6 +153,18 @@
   --tooltip-border: rgba(245, 158, 11, 0.45);
   --tooltip-glow: rgba(245, 158, 11, 0.25);
   --tooltip-accent: #f59e0b;
+}
+.ui-tooltip--danger {
+  --tooltip-bg: rgb(25.3333333333%, 11.2941176471%, 19.7647058824%);
+  --tooltip-border: rgba(239, 68, 68, 0.45);
+  --tooltip-glow: rgba(239, 68, 68, 0.25);
+  --tooltip-accent: #ef4444;
+}
+.ui-tooltip--neutral {
+  --tooltip-bg: rgb(18.1960784314%, 18.7450980392%, 28.862745098%);
+  --tooltip-border: rgba(148, 163, 184, 0.45);
+  --tooltip-glow: rgba(148, 163, 184, 0.25);
+  --tooltip-accent: #94a3b8;
 }
 
 .ui-tooltip--sm {
