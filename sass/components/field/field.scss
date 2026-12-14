@@ -21,7 +21,6 @@ $sizes: (
   gap: map.get($sizes, $size, gap);
 }
 
-// Regroupe un libellé, un contrôle (ui-input, ui-textarea…) et un message d'aide.
 .ui-field {
   @include field-color(map.get($colors, primary));
   @include field-size(md);
@@ -43,7 +42,6 @@ $sizes: (
     font-weight: 600;
     cursor: pointer;
 
-    // Point lumineux de la couleur du champ.
     &::before {
       content: '';
       flex-shrink: 0;
@@ -74,7 +72,6 @@ $sizes: (
     color: $text-muted;
   }
 
-  // Message d'erreur : affiché seulement quand le contrôle est invalide.
   &__error {
     display: none;
     color: color.mix($white, $danger, 25%);
@@ -85,7 +82,6 @@ $sizes: (
     }
   }
 
-  // Le libellé prend la couleur du focus du contrôle.
   &:focus-within &__label {
     color: var(--field-accent-text);
   }
@@ -111,7 +107,6 @@ $sizes: (
     }
   }
 
-  // Le contrôle occupe toute la largeur du champ.
   > .ui-input,
   > .ui-textarea {
     max-width: none;

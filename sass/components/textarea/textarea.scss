@@ -2,12 +2,10 @@
 @use 'sass:map';
 @use '../../abstracts/variables' as *;
 
-// Valeurs alignées sur tailwind/components/textarea/textarea.css (rendu identique).
 $text-color: #f5f5ff;
 $placeholder: #9298ba;
 $disabled-bg: #0f1120;
 
-// Fond teinté propre à chaque couleur.
 $backgrounds: (
   primary: #15182b,
   secondary: #101c2a,
@@ -82,7 +80,6 @@ $sizes: (
     resize: none;
   }
 
-  // Spécificité supérieure aux variantes : l'erreur prime sur la couleur.
   &[aria-invalid='true'] {
     --textarea-border: #{color.change(map.get($colors, danger), $alpha: 0.55)};
     --textarea-accent: #{map.get($colors, danger)};
