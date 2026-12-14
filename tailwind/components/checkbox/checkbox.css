@@ -1,0 +1,73 @@
+@reference "tailwindcss";
+
+/* Case à cocher native, habillée en CSS et utilisable sans JavaScript. */
+.ui-checkbox {
+  --checkbox-accent: #6366f1;
+  --checkbox-ring: rgba(99, 102, 241, 0.28);
+  --checkbox-size: 1.25rem;
+  --checkbox-font-size: 0.875rem;
+  --checkbox-font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  @apply inline-flex items-center gap-3;
+  color: #f5f5ff;
+  cursor: pointer;
+  font-family: var(--checkbox-font);
+  font-size: var(--checkbox-font-size);
+  line-height: 1.5;
+}
+.ui-checkbox__control {
+  @apply m-0 shrink-0 appearance-none rounded;
+  display: grid;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  place-content: center;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  background-color: #111326;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 78% 78%;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.ui-checkbox__control:hover:not(:disabled) {
+  border-color: var(--checkbox-accent);
+}
+.ui-checkbox__control:checked {
+  border-color: var(--checkbox-accent);
+  background-color: var(--checkbox-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+.ui-checkbox__control:focus-visible {
+  outline: 2px solid var(--checkbox-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--checkbox-ring);
+}
+.ui-checkbox:has(.ui-checkbox__control:disabled) { cursor: not-allowed; }
+.ui-checkbox__control:disabled {
+  border-color: rgba(148, 163, 184, 0.2);
+  background-color: #17192a;
+  cursor: not-allowed;
+}
+.ui-checkbox__control:disabled:checked {
+  border-color: rgba(148, 163, 184, 0.2);
+  background-color: #17192a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22m3 8 3 3 7-7%22 fill=%22none%22 stroke=%23777c98 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222.4%22/%3E%3C/svg%3E");
+}
+.ui-checkbox__control:disabled ~ .ui-checkbox__label {
+  color: #777c98;
+}
+.ui-checkbox--primary { --checkbox-accent: #6366f1; --checkbox-ring: rgba(99, 102, 241, 0.28); }
+.ui-checkbox--secondary { --checkbox-accent: #06b6d4; --checkbox-ring: rgba(6, 182, 212, 0.28); }
+.ui-checkbox--success { --checkbox-accent: #10b981; --checkbox-ring: rgba(16, 185, 129, 0.28); }
+.ui-checkbox--warning { --checkbox-accent: #f59e0b; --checkbox-ring: rgba(245, 158, 11, 0.28); }
+.ui-checkbox--sm { --checkbox-size: 1rem; --checkbox-font-size: 0.8125rem; @apply gap-2; }
+.ui-checkbox--md { --checkbox-size: 1.25rem; --checkbox-font-size: 0.875rem; @apply gap-3; }
+.ui-checkbox--lg { --checkbox-size: 1.5rem; --checkbox-font-size: 1rem; @apply gap-3; }
+.ui-checkbox--sans { --checkbox-font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+.ui-checkbox--mono { --checkbox-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-checkbox__control { transition: none; }
+}
+@media (forced-colors: active) {
+  .ui-checkbox__control { appearance: auto; accent-color: Highlight; }
+  .ui-checkbox__control:focus-visible { outline: 2px solid Highlight; box-shadow: none; }
+}
