@@ -57,47 +57,64 @@
 
         <section class="docs-section" id="loader">
           <h2 class="docs-section__title">Indicateur de chargement</h2>
-          <p>Un indicateur circulaire animé, disponible en quatre couleurs.</p>
+          <p>Signale un traitement en cours. Le libellé peut être masqué visuellement avec <code>ui-loader__sr-only</code>.</p>
+          <h3>Couleurs</h3>
           <div class="docs-loader__examples">
-            <div class="docs-loader__example">
-              <span>Violet Nebula</span>
-              <span class="ui-loader ui-loader--primary" role="status" aria-label="Chargement">
-                <span class="ui-loader__ring" aria-hidden="true"></span>
-              </span>
-            </div>
-            <div class="docs-loader__example">
-              <span>Arctic Cyan</span>
-              <span class="ui-loader ui-loader--secondary" role="status" aria-label="Chargement">
-                <span class="ui-loader__ring" aria-hidden="true"></span>
-              </span>
-            </div>
-            <div class="docs-loader__example">
-              <span>Emerald Pulse</span>
-              <span class="ui-loader ui-loader--success" role="status" aria-label="Chargement">
-                <span class="ui-loader__ring" aria-hidden="true"></span>
-              </span>
-            </div>
-            <div class="docs-loader__example">
-              <span>Solar Amber</span>
-              <span class="ui-loader ui-loader--warning" role="status" aria-label="Chargement">
-                <span class="ui-loader__ring" aria-hidden="true"></span>
-              </span>
-            </div>
+            <span class="ui-loader ui-loader--primary" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Primaire</span></span>
+            <span class="ui-loader ui-loader--secondary" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Secondaire</span></span>
+            <span class="ui-loader ui-loader--success" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Succès</span></span>
+            <span class="ui-loader ui-loader--warning" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Avertissement</span></span>
+            <span class="ui-loader ui-loader--danger" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Erreur</span></span>
+            <span class="ui-loader ui-loader--neutral" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Neutre</span></span>
           </div>
           <details>
             <summary>Voir le code HTML</summary>
-            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--primary" role="status" aria-label="Chargement"&gt;
-  &lt;span class="ui-loader__ring" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;/span&gt;
-&lt;span class="ui-loader ui-loader--secondary" role="status" aria-label="Chargement"&gt;
-  &lt;span class="ui-loader__ring" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;/span&gt;
-&lt;span class="ui-loader ui-loader--success" role="status" aria-label="Chargement"&gt;
-  &lt;span class="ui-loader__ring" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;/span&gt;
-&lt;span class="ui-loader ui-loader--warning" role="status" aria-label="Chargement"&gt;
-  &lt;span class="ui-loader__ring" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;/span&gt;</code></pre>
+            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--primary" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Primaire&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--secondary" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Secondaire&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--success" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Succès&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--warning" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Avertissement&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--danger" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Erreur&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--neutral" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Neutre&lt;/span&gt;&lt;/span&gt;</code></pre>
+          </details>
+
+          <h3>Tailles</h3>
+          <p>Anneau de 16 px, 24 px (par défaut) ou 36 px.</p>
+          <div class="docs-loader__examples">
+            <span class="ui-loader ui-loader--sm" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Petit</span></span>
+            <span class="ui-loader ui-loader--md" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Moyen</span></span>
+            <span class="ui-loader ui-loader--lg" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Grand</span></span>
+          </div>
+          <details>
+            <summary>Voir le code HTML</summary>
+            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--sm" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Petit&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--md" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Moyen&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Grand&lt;/span&gt;&lt;/span&gt;</code></pre>
+          </details>
+
+          <h3>Polices</h3>
+          <p>Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-loader__examples">
+            <span class="ui-loader ui-loader--sans" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Chargement…</span></span>
+            <span class="ui-loader ui-loader--mono" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">npm install</span></span>
+          </div>
+          <details>
+            <summary>Voir le code HTML</summary>
+            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--sans" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Chargement…&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--mono" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;npm install&lt;/span&gt;&lt;/span&gt;</code></pre>
+          </details>
+
+          <h3>Points lumineux et libellé masqué</h3>
+          <p>Une variante en trois points et un anneau dont le libellé reste accessible aux lecteurs d'écran. Les animations sont désactivées si la réduction des animations est demandée.</p>
+          <div class="docs-loader__examples">
+            <span class="ui-loader ui-loader--secondary" role="status"><span class="ui-loader__dots" aria-hidden="true"><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span></span><span class="ui-loader__label">Envoi en cours</span></span>
+            <span class="ui-loader ui-loader--success ui-loader--lg" role="status"><span class="ui-loader__dots" aria-hidden="true"><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span></span><span class="ui-loader__label">Analyse</span></span>
+            <span class="ui-loader ui-loader--warning ui-loader--lg" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__sr-only">Chargement</span></span>
+          </div>
+          <details>
+            <summary>Voir le code HTML</summary>
+            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--secondary" role="status"&gt;&lt;span class="ui-loader__dots" aria-hidden="true"&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Envoi en cours&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--success ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__dots" aria-hidden="true"&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Analyse&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--warning ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__sr-only"&gt;Chargement&lt;/span&gt;&lt;/span&gt;</code></pre>
           </details>
         </section>
 
