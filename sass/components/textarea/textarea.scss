@@ -1,0 +1,127 @@
+@use 'sass:color';
+@use 'sass:map';
+@use '../../abstracts/variables' as *;
+
+$text-color: #f5f5ff;
+$placeholder: #9298ba;
+$disabled-bg: #0f1120;
+
+$backgrounds: (
+  primary: #15182b,
+  secondary: #101c2a,
+  success: #0f1e2a,
+  warning: #241d18,
+  danger: #24141b,
+  neutral: #171a26,
+);
+
+$sizes: (
+  sm: (min-height: 5rem, font-size: 0.8125rem, padding: 0.5rem 0.75rem, radius: 0.5rem),
+  md: (min-height: 8rem, font-size: 0.875rem, padding: 1rem, radius: 0.75rem),
+  lg: (min-height: 12rem, font-size: 1rem, padding: 1.25rem, radius: 1rem),
+);
+
+@mixin textarea-color($name) {
+  $color: map.get($colors, $name);
+  --textarea-bg: #{map.get($backgrounds, $name)};
+  --textarea-border: #{color.change($color, $alpha: 0.35)};
+  --textarea-accent: #{$color};
+  --textarea-ring: #{color.change($color, $alpha: 0.25)};
+  --textarea-glow: #{color.change($color, $alpha: 0.2)};
+}
+
+@mixin textarea-size($size) {
+  min-height: map.get($sizes, $size, min-height);
+  padding: map.get($sizes, $size, padding);
+  border-radius: map.get($sizes, $size, radius);
+  font-size: map.get($sizes, $size, font-size);
+}
+
+.ui-textarea {
+  @include textarea-color(primary);
+  @include textarea-size(md);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--textarea-border);
+  background-color: var(--textarea-bg);
+  background-image: radial-gradient(ellipse 5rem 1.5rem at 0 100%, var(--textarea-glow), transparent);
+  color: $text-color;
+  font-family: map.get($fonts, sans);
+  line-height: 1.5;
+  caret-color: var(--textarea-accent);
+  resize: vertical;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+
+  &::placeholder {
+    color: $placeholder;
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled, :focus) {
+    border-color: color-mix(in srgb, var(--textarea-accent) 65%, transparent);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    border-color: var(--textarea-accent);
+    box-shadow: 0 0 0 3px var(--textarea-ring), 0 0 1rem var(--textarea-ring);
+  }
+
+  &:disabled {
+    border-color: $border;
+    background-color: $disabled-bg;
+    color: $text-subtle;
+    cursor: not-allowed;
+    resize: none;
+  }
+
+  &[aria-invalid='true'] {
+    --textarea-border: #{color.change(map.get($colors, danger), $alpha: 0.55)};
+    --textarea-accent: #{map.get($colors, danger)};
+    --textarea-ring: #{color.change(map.get($colors, danger), $alpha: 0.25)};
+    --textarea-glow: #{color.change(map.get($colors, danger), $alpha: 0.16)};
+  }
+
+  @each $name, $color in $colors {
+    &--#{$name} {
+      @include textarea-color($name);
+    }
+  }
+
+  @each $size, $values in $sizes {
+    &--#{$size} {
+      @include textarea-size($size);
+    }
+  }
+
+  @each $name, $family in $fonts {
+    &--#{$name} {
+      font-family: $family;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-textarea {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-textarea {
+    border-color: FieldText;
+  }
+
+  .ui-textarea:focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .ui-textarea:disabled {
+    border-color: GrayText;
+  }
+}
