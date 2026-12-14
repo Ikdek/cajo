@@ -107,11 +107,11 @@
         <section class="docs-section" id="notification" aria-labelledby="notification-title">
           <div class="docs-button-heading">
             <h2 class="docs-button-title" id="notification-title">Les notifications.</h2>
-            <p class="docs-lead">Informez l’utilisateur d’un événement : succès, avertissement ou erreur. Quatre couleurs, trois tailles et deux polices composables, avec ou sans fermeture.</p>
+            <p class="docs-lead">Informe l'utilisateur d'un événement : succès, avertissement ou erreur. Icône, message et bouton de fermeture facultatifs.</p>
           </div>
           <article class="docs-card">
             <h3 class="docs-card__title">Couleurs</h3>
-            <p class="docs-description">Les quatre palettes du projet : Violet Nebula, Arctic Cyan, Emerald Pulse et Solar Amber.</p>
+            <p class="docs-description">Six intentions, du message informatif à l'erreur critique. Utilisez <code>role="alert"</code> pour les messages urgents.</p>
             <div class="docs-examples">
               <div class="ui-notification ui-notification--primary" role="status">
                 <span class="ui-notification__icon" aria-hidden="true">i</span>
@@ -121,14 +121,11 @@
                 </div>
               </div>
               <div class="ui-notification ui-notification--secondary" role="status">
-                <span class="ui-notification__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
-                </span>
+                <span class="ui-notification__icon" aria-hidden="true">★</span>
                 <div class="ui-notification__content">
-                  <p class="ui-notification__title">Nouvelle mise à jour</p>
-                  <p class="ui-notification__message">Une version améliorée est disponible.</p>
+                  <p class="ui-notification__title">Astuce</p>
+                  <p class="ui-notification__message">Glissez-déposez vos fichiers pour les importer.</p>
                 </div>
-                <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification de mise à jour" /><span aria-hidden="true">×</span></label>
               </div>
               <div class="ui-notification ui-notification--success" role="status">
                 <span class="ui-notification__icon" aria-hidden="true">✓</span>
@@ -144,6 +141,20 @@
                   <p class="ui-notification__message">Il vous reste 5 % de stockage.</p>
                 </div>
               </div>
+              <div class="ui-notification ui-notification--danger" role="alert">
+                <span class="ui-notification__icon" aria-hidden="true">×</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Échec de l'envoi</p>
+                  <p class="ui-notification__message">Vérifiez votre connexion puis réessayez.</p>
+                </div>
+              </div>
+              <div class="ui-notification ui-notification--neutral" role="status">
+                <span class="ui-notification__icon" aria-hidden="true">•</span>
+                <div class="ui-notification__content">
+                  <p class="ui-notification__title">Maintenance prévue</p>
+                  <p class="ui-notification__message">Le service sera indisponible dimanche à 2 h.</p>
+                </div>
+              </div>
             </div>
             <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;div class="ui-notification ui-notification--primary" role="status"&gt;
   &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
@@ -153,14 +164,11 @@
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="ui-notification ui-notification--secondary" role="status"&gt;
-  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;
-    &lt;svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/&gt;&lt;path d="M10 21h4"/&gt;&lt;/svg&gt;
-  &lt;/span&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;★&lt;/span&gt;
   &lt;div class="ui-notification__content"&gt;
-    &lt;p class="ui-notification__title"&gt;Nouvelle mise à jour&lt;/p&gt;
-    &lt;p class="ui-notification__message"&gt;Une version améliorée est disponible.&lt;/p&gt;
+    &lt;p class="ui-notification__title"&gt;Astuce&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Glissez-déposez vos fichiers pour les importer.&lt;/p&gt;
   &lt;/div&gt;
-  &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification de mise à jour" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
 &lt;/div&gt;
 &lt;div class="ui-notification ui-notification--success" role="status"&gt;
   &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
@@ -174,6 +182,20 @@
   &lt;div class="ui-notification__content"&gt;
     &lt;p class="ui-notification__title"&gt;Espace presque plein&lt;/p&gt;
     &lt;p class="ui-notification__message"&gt;Il vous reste 5 % de stockage.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--danger" role="alert"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;×&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Échec de l'envoi&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Vérifiez votre connexion puis réessayez.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--neutral" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;•&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Maintenance prévue&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Le service sera indisponible dimanche à 2 h.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></details>
           </article>
@@ -261,7 +283,7 @@
           </article>
           <article class="docs-card">
             <h3 class="docs-card__title">Fermeture et contenu minimal</h3>
-            <p class="docs-description">La croix masque uniquement sa notification, sans JavaScript. Au clavier, utilisez <kbd>Tab</kbd> pour atteindre la croix, puis <kbd>Espace</kbd> pour fermer. Rechargez la page pour réafficher les exemples fermés. Le message est facultatif.</p>
+            <p class="docs-description">La croix est une case à cocher stylée : cochée, elle masque la notification via <code>:has()</code>, sans JavaScript. Le message est facultatif.</p>
             <div class="docs-examples">
               <div class="ui-notification ui-notification--warning" role="status">
                 <span class="ui-notification__icon" aria-hidden="true">!</span>
@@ -293,54 +315,6 @@
     &lt;p class="ui-notification__title"&gt;Copié dans le presse-papiers&lt;/p&gt;
   &lt;/div&gt;
   &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
-&lt;/div&gt;</code></pre></details>
-          </article>
-          <article class="docs-card">
-            <h3 class="docs-card__title">Combiner les variantes</h3>
-            <p class="docs-description">Ajoutez une couleur, une taille et une police à <code>ui-notification</code>. Par défaut : <code>primary</code>, <code>md</code> et <code>sans</code>. Ces exemples montrent aussi un contenu long et une notification sans icône.</p>
-            <div class="docs-examples">
-<div class="ui-notification ui-notification--secondary ui-notification--sm ui-notification--mono" role="status">
-  <span class="ui-notification__icon" aria-hidden="true">i</span>
-  <div class="ui-notification__content">
-    <p class="ui-notification__title">Compilation terminée</p>
-    <p class="ui-notification__message">Les fichiers sont prêts.</p>
-  </div>
-</div>
-<div class="ui-notification ui-notification--warning ui-notification--lg ui-notification--sans" role="status">
-  <span class="ui-notification__icon" aria-hidden="true">!</span>
-  <div class="ui-notification__content">
-    <p class="ui-notification__title">Vérifiez votre sauvegarde</p>
-    <p class="ui-notification__message">Ce message volontairement long permet de vérifier que le texte revient à la ligne sur un petit écran, sans masquer le contenu ni la croix de fermeture.</p>
-  </div>
-  <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /><span aria-hidden="true">×</span></label>
-</div>
-<div class="ui-notification ui-notification--secondary ui-notification--md ui-notification--mono" role="status">
-  <div class="ui-notification__content">
-    <p class="ui-notification__title">Notification sans icône</p>
-    <p class="ui-notification__message">Une mise à jour de sécurité est disponible. Enregistrez votre travail puis redémarrez pour installer la mise à jour.</p>
-  </div>
-</div>
-            </div>
-            <details class="docs-code"><summary>Voir le code HTML</summary><pre><code>&lt;div class=&quot;ui-notification ui-notification--secondary ui-notification--sm ui-notification--mono&quot; role=&quot;status&quot;&gt;
-  &lt;span class=&quot;ui-notification__icon&quot; aria-hidden=&quot;true&quot;&gt;i&lt;/span&gt;
-  &lt;div class=&quot;ui-notification__content&quot;&gt;
-    &lt;p class=&quot;ui-notification__title&quot;&gt;Compilation terminée&lt;/p&gt;
-    &lt;p class=&quot;ui-notification__message&quot;&gt;Les fichiers sont prêts.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;ui-notification ui-notification--warning ui-notification--lg ui-notification--sans&quot; role=&quot;status&quot;&gt;
-  &lt;span class=&quot;ui-notification__icon&quot; aria-hidden=&quot;true&quot;&gt;!&lt;/span&gt;
-  &lt;div class=&quot;ui-notification__content&quot;&gt;
-    &lt;p class=&quot;ui-notification__title&quot;&gt;Vérifiez votre sauvegarde&lt;/p&gt;
-    &lt;p class=&quot;ui-notification__message&quot;&gt;Ce message volontairement long permet de vérifier que le texte revient à la ligne sur un petit écran, sans masquer le contenu ni la croix de fermeture.&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;label class=&quot;ui-notification__close&quot;&gt;&lt;input class=&quot;ui-notification__dismiss&quot; type=&quot;checkbox&quot; aria-label=&quot;Fermer la notification&quot; /&gt;&lt;span aria-hidden=&quot;true&quot;&gt;×&lt;/span&gt;&lt;/label&gt;
-&lt;/div&gt;
-&lt;div class=&quot;ui-notification ui-notification--secondary ui-notification--md ui-notification--mono&quot; role=&quot;status&quot;&gt;
-  &lt;div class=&quot;ui-notification__content&quot;&gt;
-    &lt;p class=&quot;ui-notification__title&quot;&gt;Notification sans icône&lt;/p&gt;
-    &lt;p class=&quot;ui-notification__message&quot;&gt;Une mise à jour de sécurité est disponible. Enregistrez votre travail puis redémarrez pour installer la mise à jour.&lt;/p&gt;
-  &lt;/div&gt;
 &lt;/div&gt;</code></pre></details>
           </article>
         </section>
