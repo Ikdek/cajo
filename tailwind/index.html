@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="./components/input/input.css" />
     <link rel="stylesheet" href="./components/textarea/textarea.css" />
     <link rel="stylesheet" href="./components/checkbox/checkbox.css" />
+    <link rel="stylesheet" href="./components/progress/progress.css" />
   </head>
   <body>
     <div class="docs-layout">
@@ -52,7 +53,7 @@
             <ul class="docs-nav__list">
               <li><a class="docs-nav__link" href="#button">Bouton</a></li>
               <li><a class="docs-nav__link" href="#badge">Badge</a></li>
-              <li><a class="docs-nav__link docs-nav__link--soon" href="#progress">Barre de progression</a></li>
+              <li><a class="docs-nav__link" href="#progress">Barre de progression</a></li>
               <li><a class="docs-nav__link" href="#notification">Notification</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#loader">Indicateur de chargement</a></li>
               <li><a class="docs-nav__link" href="#tooltip">Infobulle</a></li>
@@ -226,8 +227,193 @@
 &lt;span class="ui-badge ui-badge--primary ui-badge--mono"&gt;JetBrains Mono&lt;/span&gt;</code></pre>
         </section>
         <section class="docs-section" id="progress">
-          <div class="docs-section__header"><h2 class="docs-section__title">Barre de progression</h2><span class="docs-status"><span class="docs-status__dot" aria-hidden="true"></span>À venir</span></div>
-          <p class="docs-section__description">Indique l'avancement d'une tâche. Module en cours de réalisation.</p>
+          <h2 class="docs-section__title">Barre de progression</h2>
+          <p class="docs-section__description">Indique l'avancement d'une tâche. Repose sur l'élément natif <code>&lt;progress&gt;</code>, relié à son libellé : la valeur est annoncée par les lecteurs d'écran.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <div class="docs-progress__examples">
+            <div class="ui-progress ui-progress--primary">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-primary-label" for="progress-primary">Primaire</label>
+                <span class="ui-progress__value" aria-hidden="true">72 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-primary" aria-labelledby="progress-primary-label" value="72" max="100">72 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--secondary">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-secondary-label" for="progress-secondary">Secondaire</label>
+                <span class="ui-progress__value" aria-hidden="true">45 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-secondary" aria-labelledby="progress-secondary-label" value="45" max="100">45 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--success">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-success-label" for="progress-success">Succès</label>
+                <span class="ui-progress__value" aria-hidden="true">100 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-success" aria-labelledby="progress-success-label" value="100" max="100">100 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--warning">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-warning-label" for="progress-warning">Avertissement</label>
+                <span class="ui-progress__value" aria-hidden="true">85 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-warning" aria-labelledby="progress-warning-label" value="85" max="100">85 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--danger">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-danger-label" for="progress-danger">Erreur</label>
+                <span class="ui-progress__value" aria-hidden="true">18 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-danger" aria-labelledby="progress-danger-label" value="18" max="100">18 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--neutral">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-neutral-label" for="progress-neutral">Neutre</label>
+                <span class="ui-progress__value" aria-hidden="true">60 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-neutral" aria-labelledby="progress-neutral-label" value="60" max="100">60 %</progress>
+            </div>
+          </div>
+          <pre class="docs-progress__code"><code>&lt;div class="ui-progress ui-progress--primary"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-primary-label" for="progress-primary"&gt;Primaire&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;72 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-primary" aria-labelledby="progress-primary-label" value="72" max="100"&gt;72 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--secondary"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-secondary-label" for="progress-secondary"&gt;Secondaire&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;45 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-secondary" aria-labelledby="progress-secondary-label" value="45" max="100"&gt;45 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--success"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-success-label" for="progress-success"&gt;Succès&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;100 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-success" aria-labelledby="progress-success-label" value="100" max="100"&gt;100 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--warning"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-warning-label" for="progress-warning"&gt;Avertissement&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;85 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-warning" aria-labelledby="progress-warning-label" value="85" max="100"&gt;85 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--danger"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-danger-label" for="progress-danger"&gt;Erreur&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;18 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-danger" aria-labelledby="progress-danger-label" value="18" max="100"&gt;18 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--neutral"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-neutral-label" for="progress-neutral"&gt;Neutre&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;60 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-neutral" aria-labelledby="progress-neutral-label" value="60" max="100"&gt;60 %&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Piste de 6 px, 10 px (par défaut) ou 14 px.</p>
+          <div class="docs-progress__examples">
+            <div class="ui-progress ui-progress--sm">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-sm-label" for="progress-sm">Petit</label>
+                <span class="ui-progress__value" aria-hidden="true">64 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-sm" aria-labelledby="progress-sm-label" value="64" max="100">64 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--md">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-md-label" for="progress-md">Moyen</label>
+                <span class="ui-progress__value" aria-hidden="true">64 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-md" aria-labelledby="progress-md-label" value="64" max="100">64 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--lg">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-lg-label" for="progress-lg">Grand</label>
+                <span class="ui-progress__value" aria-hidden="true">64 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-lg" aria-labelledby="progress-lg-label" value="64" max="100">64 %</progress>
+            </div>
+          </div>
+          <pre class="docs-progress__code"><code>&lt;div class="ui-progress ui-progress--sm"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-sm-label" for="progress-sm"&gt;Petit&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;64 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-sm" aria-labelledby="progress-sm-label" value="64" max="100"&gt;64 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--md"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-md-label" for="progress-md"&gt;Moyen&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;64 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-md" aria-labelledby="progress-md-label" value="64" max="100"&gt;64 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--lg"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-lg-label" for="progress-lg"&gt;Grand&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;64 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-lg" aria-labelledby="progress-lg-label" value="64" max="100"&gt;64 %&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-progress__examples">
+            <div class="ui-progress ui-progress--sans">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-sans-label" for="progress-sans">Plus Jakarta Sans</label>
+                <span class="ui-progress__value" aria-hidden="true">40 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-sans" aria-labelledby="progress-sans-label" value="40" max="100">40 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--mono">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-mono-label" for="progress-mono">build.js</label>
+                <span class="ui-progress__value" aria-hidden="true">76 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-mono" aria-labelledby="progress-mono-label" value="76" max="100">76 %</progress>
+            </div>
+          </div>
+          <pre class="docs-progress__code"><code>&lt;div class="ui-progress ui-progress--sans"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-sans-label" for="progress-sans"&gt;Plus Jakarta Sans&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;40 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-sans" aria-labelledby="progress-sans-label" value="40" max="100"&gt;40 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--mono"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-mono-label" for="progress-mono"&gt;build.js&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;76 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-mono" aria-labelledby="progress-mono-label" value="76" max="100"&gt;76 %&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Indéterminée</h3>
+          <p class="docs-section__description">Sans attribut <code>value</code>, la barre signale une durée inconnue (<code>:indeterminate</code>). L'animation s'arrête si la réduction des animations est demandée.</p>
+          <div class="docs-progress__examples">
+            <div class="ui-progress ui-progress--secondary">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" id="progress-indeterminate-label" for="progress-indeterminate">Synchronisation…</label>
+              </div>
+              <progress class="ui-progress__bar" id="progress-indeterminate" aria-labelledby="progress-indeterminate-label"></progress>
+            </div>
+          </div>
+          <pre class="docs-progress__code"><code>&lt;div class="ui-progress ui-progress--secondary"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" id="progress-indeterminate-label" for="progress-indeterminate"&gt;Synchronisation…&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-indeterminate" aria-labelledby="progress-indeterminate-label"&gt;&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="notification" aria-labelledby="notification-title">
