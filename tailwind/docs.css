@@ -53,7 +53,7 @@ ul {
 }
 
 code {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .docs-layout {
@@ -113,7 +113,7 @@ code {
   color: #a5a8c8;
   font-size: 0.875rem;
   font-weight: 600;
-  transition: color 150ms, background-color 150ms;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .docs-switch__link:hover {
@@ -150,7 +150,7 @@ code {
   border-radius: 0.5rem;
   color: #a5a8c8;
   font-size: 0.875rem;
-  transition: color 150ms, background-color 150ms;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .docs-nav__link:hover {
@@ -193,9 +193,14 @@ code {
 }
 
 .docs-status--version {
-  border-color: rgb(168 85 247 / 40%);
-  background: rgb(168 85 247 / 14%);
-  color: #e9d5ff;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-color: rgb(99 102 241 / 35%);
+  background: rgb(11.8117647059% 11.3803921569% 28.5882352941%);
+  color: rgb(60.2352941176% 61% 96.431372549%);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .docs-status__dot {
@@ -207,8 +212,8 @@ code {
 }
 
 .docs-status--version .docs-status__dot {
-  background: #a855f7;
-  box-shadow: 0 0 0.5rem #a855f7;
+  background: #6366f1;
+  box-shadow: 0 0 0.5rem #6366f1;
 }
 
 .docs-hero__title {
@@ -367,7 +372,7 @@ code {
 }
 
 .docs-font--mono .docs-font__sample {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .docs-scale {
@@ -389,7 +394,7 @@ code {
 }
 
 .docs-scale__value {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .docs-spacings {
@@ -446,7 +451,7 @@ code {
 
 .docs-footer {
   padding: 1rem 0.5rem 0.5rem;
-  color: #9296b9;
+  color: #6e7194;
   font-size: 0.875rem;
   text-align: center;
 }
