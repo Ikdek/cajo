@@ -7,7 +7,8 @@
     <meta name="description" content="Documentation de la version Tailwind CSS de la bibliothèque de composants CAJO." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./components/loader/loader.css" />
     <link rel="stylesheet" href="./docs.css" />
     <link rel="stylesheet" href="./components/button/button.css" />
     <link rel="stylesheet" href="./components/badge/badge.css" />
@@ -55,7 +56,7 @@
               <li><a class="docs-nav__link" href="#badge">Badge</a></li>
               <li><a class="docs-nav__link" href="#progress">Barre de progression</a></li>
               <li><a class="docs-nav__link" href="#notification">Notification</a></li>
-              <li><a class="docs-nav__link docs-nav__link--soon" href="#loader">Indicateur de chargement</a></li>
+              <li><a class="docs-nav__link" href="#loader">Indicateur de chargement</a></li>
               <li><a class="docs-nav__link" href="#tooltip">Infobulle</a></li>
               <li><a class="docs-nav__link docs-nav__link--soon" href="#field">Champ de formulaire</a></li>
               <li><a class="docs-nav__link" href="#input">Champ de texte</a></li>
@@ -631,8 +632,66 @@
           </article>
         </section>
         <section class="docs-section" id="loader">
-          <div class="docs-section__header"><h2 class="docs-section__title">Indicateur de chargement</h2><span class="docs-status"><span class="docs-status__dot" aria-hidden="true"></span>À venir</span></div>
-          <p class="docs-section__description">Signale un traitement en cours. Module en cours de réalisation.</p>
+          <h2 class="docs-section__title">Indicateur de chargement</h2>
+          <p class="docs-section__description">Signale un traitement en cours. Le libellé peut être masqué visuellement avec <code>ui-loader__sr-only</code>.</p>
+          <h3>Couleurs</h3>
+          <div class="docs-loader__examples">
+            <span class="ui-loader ui-loader--primary" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Primaire</span></span>
+            <span class="ui-loader ui-loader--secondary" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Secondaire</span></span>
+            <span class="ui-loader ui-loader--success" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Succès</span></span>
+            <span class="ui-loader ui-loader--warning" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Avertissement</span></span>
+            <span class="ui-loader ui-loader--danger" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Erreur</span></span>
+            <span class="ui-loader ui-loader--neutral" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Neutre</span></span>
+          </div>
+          <details class="docs-code">
+            <summary>Voir le code HTML</summary>
+            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--primary" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Primaire&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--secondary" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Secondaire&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--success" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Succès&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--warning" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Avertissement&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--danger" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Erreur&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--neutral" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Neutre&lt;/span&gt;&lt;/span&gt;</code></pre>
+          </details>
+
+          <h3>Tailles</h3>
+          <p>Anneau de 16 px, 24 px (par défaut) ou 36 px.</p>
+          <div class="docs-loader__examples">
+            <span class="ui-loader ui-loader--sm" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Petit</span></span>
+            <span class="ui-loader ui-loader--md" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Moyen</span></span>
+            <span class="ui-loader ui-loader--lg" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Grand</span></span>
+          </div>
+          <details class="docs-code">
+            <summary>Voir le code HTML</summary>
+            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--sm" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Petit&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--md" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Moyen&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Grand&lt;/span&gt;&lt;/span&gt;</code></pre>
+          </details>
+
+          <h3>Polices</h3>
+          <p>Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-loader__examples">
+            <span class="ui-loader ui-loader--sans" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Chargement…</span></span>
+            <span class="ui-loader ui-loader--mono" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">npm install</span></span>
+          </div>
+          <details class="docs-code">
+            <summary>Voir le code HTML</summary>
+            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--sans" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Chargement…&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--mono" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;npm install&lt;/span&gt;&lt;/span&gt;</code></pre>
+          </details>
+
+          <h3>Points lumineux et libellé masqué</h3>
+          <p>Une variante en trois points et un anneau dont le libellé reste accessible aux lecteurs d'écran. Les animations sont désactivées si la réduction des animations est demandée.</p>
+          <div class="docs-loader__examples">
+            <span class="ui-loader ui-loader--secondary" role="status"><span class="ui-loader__dots" aria-hidden="true"><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span></span><span class="ui-loader__label">Envoi en cours</span></span>
+            <span class="ui-loader ui-loader--success ui-loader--lg" role="status"><span class="ui-loader__dots" aria-hidden="true"><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span></span><span class="ui-loader__label">Analyse</span></span>
+            <span class="ui-loader ui-loader--warning ui-loader--lg" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__sr-only">Chargement</span></span>
+          </div>
+          <details class="docs-code">
+            <summary>Voir le code HTML</summary>
+            <pre class="docs-loader__code"><code>&lt;span class="ui-loader ui-loader--secondary" role="status"&gt;&lt;span class="ui-loader__dots" aria-hidden="true"&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Envoi en cours&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--success ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__dots" aria-hidden="true"&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Analyse&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--warning ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__sr-only"&gt;Chargement&lt;/span&gt;&lt;/span&gt;</code></pre>
+          </details>
         </section>
 
         <section class="docs-section" id="tooltip" aria-labelledby="tooltip-title">
