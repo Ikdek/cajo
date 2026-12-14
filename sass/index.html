@@ -3,89 +3,1552 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Documentation — Version Sass</title>
+    <title>CAJO — Documentation Sass</title>
+    <meta name="description" content="Documentation de la version Sass de la bibliothèque de composants CAJO." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./docs/docs.scss" />
+    <link rel="stylesheet" href="./components/badge/badge.scss" />
+    <link rel="stylesheet" href="./components/notification/notification.scss" />
+    <link rel="stylesheet" href="./components/tooltip/tooltip.scss" />
+    <link rel="stylesheet" href="./components/input/input.scss" />
+    <link rel="stylesheet" href="./components/checkbox/checkbox.scss" />
+    <link rel="stylesheet" href="./components/button/button.scss" />
+    <link rel="stylesheet" href="./components/progress/progress.scss" />
+    <link rel="stylesheet" href="./components/loader/loader.scss" />
+    <link rel="stylesheet" href="./components/field/field.scss" />
+    <link rel="stylesheet" href="./components/textarea/textarea.scss" />
+    <link rel="stylesheet" href="./components/radio/radio.scss" />
   </head>
   <body>
-    <header class="docs-header">
-      <a class="docs-header__brand" href="../">Bibliothèque de composants</a>
-      <nav class="docs-header__nav" aria-label="Versions">
-        <a class="docs-header__link docs-header__link--active" aria-current="page" href="../sass/">Sass</a>
-        <a class="docs-header__link" href="../tailwind/">Tailwind CSS</a>
-      </nav>
-    </header>
-
     <div class="docs-layout">
       <aside class="docs-sidebar">
-        <nav aria-label="Composants">
-          <p class="docs-sidebar__title">Composants</p>
-          <ul class="docs-sidebar__list">
-            <li><a class="docs-sidebar__link" href="#button">Bouton</a></li>
-            <li><a class="docs-sidebar__link" href="#badge">Badge</a></li>
-            <li><a class="docs-sidebar__link" href="#progress">Barre de progression</a></li>
-            <li><a class="docs-sidebar__link" href="#notification">Notification</a></li>
-            <li><a class="docs-sidebar__link" href="#loader">Indicateur de chargement</a></li>
-            <li><a class="docs-sidebar__link" href="#tooltip">Infobulle</a></li>
-            <li><a class="docs-sidebar__link" href="#field">Champ de formulaire</a></li>
-            <li><a class="docs-sidebar__link" href="#input">Champ de texte</a></li>
-            <li><a class="docs-sidebar__link" href="#textarea">Zone de texte</a></li>
-            <li><a class="docs-sidebar__link" href="#checkbox">Case à cocher</a></li>
-            <li><a class="docs-sidebar__link" href="#radio">Bouton radio</a></li>
-          </ul>
+        <a class="docs-brand" href="../">
+          <svg class="docs-brand__logo" viewBox="0 0 64 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="cajo-logo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a855f7" />
+                <stop offset="1" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+            <path d="M4 40 22 8h14L18 40Z" fill="url(#cajo-logo)" />
+            <path d="M26 40 44 8h14L40 40Z" fill="url(#cajo-logo)" opacity="0.7" />
+          </svg>
+          <span class="docs-brand__name">CAJO</span>
+          <span class="docs-brand__tagline">Design System</span>
+        </a>
+
+        <nav class="docs-switch" aria-label="Versions">
+          <a class="docs-switch__link docs-switch__link--active" aria-current="page" href="../sass/">Sass</a>
+          <a class="docs-switch__link" href="../tailwind/">Tailwind</a>
+        </nav>
+
+        <nav class="docs-nav" aria-label="Sommaire">
+          <div>
+            <p class="docs-nav__title">Fondations</p>
+            <ul class="docs-nav__list">
+              <li><a class="docs-nav__link" href="#fondations">Couleurs et typographie</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="docs-nav__title">Composants</p>
+            <ul class="docs-nav__list">
+              <li><a class="docs-nav__link" href="#button">Bouton</a></li>
+              <li><a class="docs-nav__link" href="#badge">Badge</a></li>
+              <li><a class="docs-nav__link" href="#progress">Barre de progression</a></li>
+              <li><a class="docs-nav__link" href="#notification">Notification</a></li>
+              <li><a class="docs-nav__link" href="#loader">Indicateur de chargement</a></li>
+              <li><a class="docs-nav__link" href="#tooltip">Infobulle</a></li>
+              <li><a class="docs-nav__link" href="#field">Champ de formulaire</a></li>
+              <li><a class="docs-nav__link" href="#input">Champ de texte</a></li>
+              <li><a class="docs-nav__link" href="#textarea">Zone de texte</a></li>
+              <li><a class="docs-nav__link" href="#checkbox">Case à cocher</a></li>
+              <li><a class="docs-nav__link" href="#radio">Bouton radio</a></li>
+            </ul>
+          </div>
         </nav>
       </aside>
 
       <main class="docs-main">
+        <header class="docs-hero">
+          <span class="ui-badge ui-badge--primary"><span class="ui-badge__dot" aria-hidden="true"></span>Version Sass</span>
+          <h1 class="docs-hero__title">Composants</h1>
+          <p class="docs-hero__lead">Une collection de composants modernes et élégants, pour une expérience fluide et immersive. Entièrement en CSS, sans une ligne de JavaScript.</p>
+          <dl class="docs-stats">
+            <div class="docs-stats__item">
+              <dt class="docs-stats__label">Composants</dt>
+              <dd class="docs-stats__value">11</dd>
+            </div>
+            <div class="docs-stats__item">
+              <dt class="docs-stats__label">Couleurs</dt>
+              <dd class="docs-stats__value">6</dd>
+            </div>
+            <div class="docs-stats__item">
+              <dt class="docs-stats__label">Tailles</dt>
+              <dd class="docs-stats__value">3</dd>
+            </div>
+            <div class="docs-stats__item">
+              <dt class="docs-stats__label">Polices</dt>
+              <dd class="docs-stats__value">2</dd>
+            </div>
+            <div class="docs-stats__item">
+              <dt class="docs-stats__label">JavaScript</dt>
+              <dd class="docs-stats__value">0</dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="docs-section" id="fondations">
+          <h2 class="docs-section__title">Fondations</h2>
+          <p class="docs-section__description">Les valeurs partagées par tous les composants : couleurs, typographie, espacements et rayons.</p>
+
+          <div class="docs-foundations">
+            <div class="docs-panel">
+              <h3 class="docs-panel__title">Couleurs</h3>
+              <ul class="docs-swatches">
+                <li class="docs-swatch docs-swatch--primary"><span class="docs-swatch__chip"></span>Primaire<code class="docs-swatch__value">#6366f1</code></li>
+                <li class="docs-swatch docs-swatch--secondary"><span class="docs-swatch__chip"></span>Secondaire<code class="docs-swatch__value">#06b6d4</code></li>
+                <li class="docs-swatch docs-swatch--success"><span class="docs-swatch__chip"></span>Succès<code class="docs-swatch__value">#10b981</code></li>
+                <li class="docs-swatch docs-swatch--warning"><span class="docs-swatch__chip"></span>Avertissement<code class="docs-swatch__value">#f59e0b</code></li>
+                <li class="docs-swatch docs-swatch--danger"><span class="docs-swatch__chip"></span>Erreur<code class="docs-swatch__value">#ef4444</code></li>
+                <li class="docs-swatch docs-swatch--neutral"><span class="docs-swatch__chip"></span>Neutre<code class="docs-swatch__value">#94a3b8</code></li>
+              </ul>
+            </div>
+
+            <div class="docs-panel">
+              <h3 class="docs-panel__title">Typographie</h3>
+              <div class="docs-fonts">
+                <div class="docs-font">
+                  <p class="docs-font__sample">Aa</p>
+                  <p class="docs-font__name">Plus Jakarta Sans</p>
+                </div>
+                <div class="docs-font docs-font--mono">
+                  <p class="docs-font__sample">Aa</p>
+                  <p class="docs-font__name">JetBrains Mono</p>
+                </div>
+              </div>
+              <dl class="docs-scale">
+                <div class="docs-scale__row"><dt>Titre 1</dt><dd class="docs-scale__value">36px / 700</dd></div>
+                <div class="docs-scale__row"><dt>Titre 2</dt><dd class="docs-scale__value">28px / 600</dd></div>
+                <div class="docs-scale__row"><dt>Titre 3</dt><dd class="docs-scale__value">20px / 600</dd></div>
+                <div class="docs-scale__row"><dt>Texte courant</dt><dd class="docs-scale__value">16px / 400</dd></div>
+                <div class="docs-scale__row"><dt>Texte secondaire</dt><dd class="docs-scale__value">14px / 400</dd></div>
+                <div class="docs-scale__row"><dt>Légende</dt><dd class="docs-scale__value">12px / 400</dd></div>
+              </dl>
+            </div>
+
+            <div class="docs-panel">
+              <h3 class="docs-panel__title">Espacements</h3>
+              <ul class="docs-spacings">
+                <li class="docs-spacing docs-spacing--xs"><span class="docs-spacing__label">XS</span><span class="docs-spacing__bar"></span><code class="docs-spacing__value">4px</code></li>
+                <li class="docs-spacing docs-spacing--s"><span class="docs-spacing__label">S</span><span class="docs-spacing__bar"></span><code class="docs-spacing__value">8px</code></li>
+                <li class="docs-spacing docs-spacing--m"><span class="docs-spacing__label">M</span><span class="docs-spacing__bar"></span><code class="docs-spacing__value">16px</code></li>
+                <li class="docs-spacing docs-spacing--l"><span class="docs-spacing__label">L</span><span class="docs-spacing__bar"></span><code class="docs-spacing__value">24px</code></li>
+                <li class="docs-spacing docs-spacing--xl"><span class="docs-spacing__label">XL</span><span class="docs-spacing__bar"></span><code class="docs-spacing__value">32px</code></li>
+              </ul>
+            </div>
+
+            <div class="docs-panel">
+              <h3 class="docs-panel__title">Rayons</h3>
+              <ul class="docs-radii">
+                <li class="docs-radius docs-radius--sm"><span class="docs-radius__shape"></span><code class="docs-radius__value">8px</code></li>
+                <li class="docs-radius docs-radius--lg"><span class="docs-radius__shape"></span><code class="docs-radius__value">18px</code></li>
+                <li class="docs-radius docs-radius--full"><span class="docs-radius__shape"></span><code class="docs-radius__value">Complet</code></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section class="docs-section" id="button">
-          <h2 class="docs-section__title">Bouton</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Bouton</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Déclenche une action. Dégradé à 135°, texte sombre pour un contraste lisible. Utilisez <code>type="button"</code> pour une action, <code>type="submit"</code> dans un formulaire ; un lien de navigation reste un élément <code>&lt;a&gt;</code>.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">Six dégradés, du violet primaire au neutre.</p>
+          <div class="docs-demo">
+            <button type="button" class="ui-button ui-button--primary">Primaire</button>
+            <button type="button" class="ui-button ui-button--secondary">Secondaire</button>
+            <button type="button" class="ui-button ui-button--success">Succès</button>
+            <button type="button" class="ui-button ui-button--warning">Avertissement</button>
+            <button type="button" class="ui-button ui-button--danger">Erreur</button>
+            <button type="button" class="ui-button ui-button--neutral">Neutre</button>
+          </div>
+          <pre class="docs-code"><code>&lt;button type="button" class="ui-button ui-button--primary"&gt;Primaire&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--secondary"&gt;Secondaire&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--success"&gt;Succès&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--warning"&gt;Avertissement&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--danger"&gt;Erreur&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--neutral"&gt;Neutre&lt;/button&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Petit : 36 px · Moyen : 44 px (par défaut) · Grand : 52 px.</p>
+          <div class="docs-demo">
+            <button type="button" class="ui-button ui-button--primary ui-button--sm">Petit bouton</button>
+            <button type="button" class="ui-button ui-button--primary ui-button--md">Bouton moyen</button>
+            <button type="button" class="ui-button ui-button--primary ui-button--lg">Grand bouton</button>
+          </div>
+          <pre class="docs-code"><code>&lt;button type="button" class="ui-button ui-button--primary ui-button--sm"&gt;Petit bouton&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--primary ui-button--md"&gt;Bouton moyen&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--primary ui-button--lg"&gt;Grand bouton&lt;/button&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <button type="button" class="ui-button ui-button--primary ui-button--sans">Plus Jakarta Sans</button>
+            <button type="button" class="ui-button ui-button--primary ui-button--mono">JetBrains Mono</button>
+          </div>
+          <pre class="docs-code"><code>&lt;button type="button" class="ui-button ui-button--primary ui-button--sans"&gt;Plus Jakarta Sans&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--primary ui-button--mono"&gt;JetBrains Mono&lt;/button&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">États</h3>
+          <p class="docs-section__description">Survolez, maintenez le clic ou atteignez un bouton avec Tab. Le dernier utilise l'attribut natif <code>disabled</code>.</p>
+          <div class="docs-demo">
+            <button type="button" class="ui-button ui-button--primary">Survolez-moi</button>
+            <button type="button" class="ui-button ui-button--secondary">Focus avec Tab</button>
+            <button type="button" class="ui-button ui-button--success">Maintenez le clic</button>
+            <button type="button" class="ui-button ui-button--primary" disabled>Indisponible</button>
+          </div>
+          <pre class="docs-code"><code>&lt;button type="button" class="ui-button ui-button--primary"&gt;Survolez-moi&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--secondary"&gt;Focus avec Tab&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--success"&gt;Maintenez le clic&lt;/button&gt;
+&lt;button type="button" class="ui-button ui-button--primary" disabled&gt;Indisponible&lt;/button&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="badge">
-          <h2 class="docs-section__title">Badge</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Badge</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Étiquette courte pour signaler un statut ou une catégorie. Le point lumineux est facultatif.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <div class="docs-demo">
+            <span class="ui-badge ui-badge--primary"><span class="ui-badge__dot" aria-hidden="true"></span>Nouveau</span>
+            <span class="ui-badge ui-badge--secondary"><span class="ui-badge__dot" aria-hidden="true"></span>Pro</span>
+            <span class="ui-badge ui-badge--success"><span class="ui-badge__dot" aria-hidden="true"></span>En ligne</span>
+            <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot" aria-hidden="true"></span>En attente</span>
+            <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot" aria-hidden="true"></span>Hors ligne</span>
+            <span class="ui-badge ui-badge--neutral"><span class="ui-badge__dot" aria-hidden="true"></span>Bêta</span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-badge ui-badge--primary"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Nouveau&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--secondary"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Pro&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--success"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;En ligne&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--warning"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;En attente&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--danger"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Hors ligne&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--neutral"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Bêta&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <div class="docs-demo">
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Petit</span>
+            <span class="ui-badge ui-badge--success ui-badge--md"><span class="ui-badge__dot" aria-hidden="true"></span>Moyen</span>
+            <span class="ui-badge ui-badge--success ui-badge--lg"><span class="ui-badge__dot" aria-hidden="true"></span>Grand</span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-badge ui-badge--success ui-badge--sm"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Petit&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--success ui-badge--md"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Moyen&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--success ui-badge--lg"&gt;&lt;span class="ui-badge__dot" aria-hidden="true"&gt;&lt;/span&gt;Grand&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <div class="docs-demo">
+            <span class="ui-badge ui-badge--primary ui-badge--sans">Plus Jakarta Sans</span>
+            <span class="ui-badge ui-badge--primary ui-badge--mono">JetBrains Mono</span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-badge ui-badge--primary ui-badge--sans"&gt;Plus Jakarta Sans&lt;/span&gt;
+&lt;span class="ui-badge ui-badge--primary ui-badge--mono"&gt;JetBrains Mono&lt;/span&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="progress">
-          <h2 class="docs-section__title">Barre de progression</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Barre de progression</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Indique l'avancement d'une tâche. Repose sur l'élément natif <code>&lt;progress&gt;</code>, relié à son libellé : la valeur est annoncée par les lecteurs d'écran.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <div class="docs-demo">
+            <div class="ui-progress ui-progress--primary">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-primary">Primaire</label>
+                <span class="ui-progress__value" aria-hidden="true">72 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-primary" value="72" max="100">72 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--secondary">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-secondary">Secondaire</label>
+                <span class="ui-progress__value" aria-hidden="true">45 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-secondary" value="45" max="100">45 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--success">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-success">Succès</label>
+                <span class="ui-progress__value" aria-hidden="true">100 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-success" value="100" max="100">100 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--warning">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-warning">Avertissement</label>
+                <span class="ui-progress__value" aria-hidden="true">85 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-warning" value="85" max="100">85 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--danger">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-danger">Erreur</label>
+                <span class="ui-progress__value" aria-hidden="true">18 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-danger" value="18" max="100">18 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--neutral">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-neutral">Neutre</label>
+                <span class="ui-progress__value" aria-hidden="true">60 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-neutral" value="60" max="100">60 %</progress>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-progress ui-progress--primary"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-primary"&gt;Primaire&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;72 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-primary" value="72" max="100"&gt;72 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--secondary"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-secondary"&gt;Secondaire&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;45 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-secondary" value="45" max="100"&gt;45 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--success"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-success"&gt;Succès&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;100 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-success" value="100" max="100"&gt;100 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--warning"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-warning"&gt;Avertissement&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;85 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-warning" value="85" max="100"&gt;85 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--danger"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-danger"&gt;Erreur&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;18 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-danger" value="18" max="100"&gt;18 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--neutral"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-neutral"&gt;Neutre&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;60 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-neutral" value="60" max="100"&gt;60 %&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Piste de 6 px, 10 px (par défaut) ou 14 px.</p>
+          <div class="docs-demo">
+            <div class="ui-progress ui-progress--sm">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-sm">Petit</label>
+                <span class="ui-progress__value" aria-hidden="true">64 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-sm" value="64" max="100">64 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--md">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-md">Moyen</label>
+                <span class="ui-progress__value" aria-hidden="true">64 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-md" value="64" max="100">64 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--lg">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-lg">Grand</label>
+                <span class="ui-progress__value" aria-hidden="true">64 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-lg" value="64" max="100">64 %</progress>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-progress ui-progress--sm"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-sm"&gt;Petit&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;64 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-sm" value="64" max="100"&gt;64 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--md"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-md"&gt;Moyen&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;64 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-md" value="64" max="100"&gt;64 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--lg"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-lg"&gt;Grand&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;64 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-lg" value="64" max="100"&gt;64 %&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <div class="ui-progress ui-progress--sans">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-sans">Plus Jakarta Sans</label>
+                <span class="ui-progress__value" aria-hidden="true">40 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-sans" value="40" max="100">40 %</progress>
+            </div>
+            <div class="ui-progress ui-progress--mono">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-mono">build.js</label>
+                <span class="ui-progress__value" aria-hidden="true">76 %</span>
+              </div>
+              <progress class="ui-progress__bar" id="progress-mono" value="76" max="100">76 %</progress>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-progress ui-progress--sans"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-sans"&gt;Plus Jakarta Sans&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;40 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-sans" value="40" max="100"&gt;40 %&lt;/progress&gt;
+&lt;/div&gt;
+&lt;div class="ui-progress ui-progress--mono"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-mono"&gt;build.js&lt;/label&gt;
+    &lt;span class="ui-progress__value" aria-hidden="true"&gt;76 %&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-mono" value="76" max="100"&gt;76 %&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Indéterminée</h3>
+          <p class="docs-section__description">Sans attribut <code>value</code>, la barre signale une durée inconnue (<code>:indeterminate</code>). L'animation s'arrête si la réduction des animations est demandée.</p>
+          <div class="docs-demo">
+            <div class="ui-progress ui-progress--secondary">
+              <div class="ui-progress__header">
+                <label class="ui-progress__label" for="progress-indeterminate">Synchronisation…</label>
+              </div>
+              <progress class="ui-progress__bar" id="progress-indeterminate"></progress>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-progress ui-progress--secondary"&gt;
+  &lt;div class="ui-progress__header"&gt;
+    &lt;label class="ui-progress__label" for="progress-indeterminate"&gt;Synchronisation…&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;progress class="ui-progress__bar" id="progress-indeterminate"&gt;&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="notification">
-          <h2 class="docs-section__title">Notification</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Notification</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Informe l'utilisateur d'un événement : succès, avertissement ou erreur. Icône, message et bouton de fermeture facultatifs.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">Six intentions, du message informatif à l'erreur critique. Utilisez <code>role="alert"</code> pour les messages urgents.</p>
+          <div class="docs-demo">
+            <div class="ui-notification ui-notification--primary" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">i</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Nouvelle version</p>
+                <p class="ui-notification__message">CAJO 1.2 est disponible.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--secondary" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">★</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Astuce</p>
+                <p class="ui-notification__message">Glissez-déposez vos fichiers pour les importer.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--success" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">✓</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Modifications enregistrées</p>
+                <p class="ui-notification__message">Votre profil a bien été mis à jour.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--warning" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">!</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Espace presque plein</p>
+                <p class="ui-notification__message">Il vous reste 5 % de stockage.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--danger" role="alert">
+              <span class="ui-notification__icon" aria-hidden="true">×</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Échec de l'envoi</p>
+                <p class="ui-notification__message">Vérifiez votre connexion puis réessayez.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--neutral" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">•</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Maintenance prévue</p>
+                <p class="ui-notification__message">Le service sera indisponible dimanche à 2 h.</p>
+              </div>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-notification ui-notification--primary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Nouvelle version&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;CAJO 1.2 est disponible.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--secondary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;★&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Astuce&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Glissez-déposez vos fichiers pour les importer.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Modifications enregistrées&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Votre profil a bien été mis à jour.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--warning" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;!&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Espace presque plein&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Il vous reste 5 % de stockage.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--danger" role="alert"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;×&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Échec de l'envoi&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Vérifiez votre connexion puis réessayez.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--neutral" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;•&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Maintenance prévue&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Le service sera indisponible dimanche à 2 h.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Petit, moyen (par défaut) et grand.</p>
+          <div class="docs-demo">
+            <div class="ui-notification ui-notification--success ui-notification--sm" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">✓</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Petite notification</p>
+                <p class="ui-notification__message">Message court.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--success ui-notification--md" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">✓</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Notification moyenne</p>
+                <p class="ui-notification__message">Message court.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--success ui-notification--lg" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">✓</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Grande notification</p>
+                <p class="ui-notification__message">Message court.</p>
+              </div>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-notification ui-notification--success ui-notification--sm" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Petite notification&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success ui-notification--md" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Notification moyenne&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--success ui-notification--lg" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;✓&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Grande notification&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Message court.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <div class="ui-notification ui-notification--primary ui-notification--sans" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">i</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Plus Jakarta Sans</p>
+                <p class="ui-notification__message">Police par défaut.</p>
+              </div>
+            </div>
+            <div class="ui-notification ui-notification--primary ui-notification--mono" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">i</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">JetBrains Mono</p>
+                <p class="ui-notification__message">Build terminé en 1,2 s.</p>
+              </div>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-notification ui-notification--primary ui-notification--sans" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Plus Jakarta Sans&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Police par défaut.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--primary ui-notification--mono" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;JetBrains Mono&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Build terminé en 1,2 s.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Fermeture et contenu minimal</h3>
+          <p class="docs-section__description">La croix est une case à cocher stylée : cochée, elle masque la notification via <code>:has()</code>, sans JavaScript. Le message est facultatif.</p>
+          <div class="docs-demo">
+            <div class="ui-notification ui-notification--warning" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">!</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Session bientôt expirée</p>
+                <p class="ui-notification__message">Enregistrez votre travail.</p>
+              </div>
+              <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /><span aria-hidden="true">×</span></label>
+            </div>
+            <div class="ui-notification ui-notification--secondary" role="status">
+              <span class="ui-notification__icon" aria-hidden="true">i</span>
+              <div class="ui-notification__content">
+                <p class="ui-notification__title">Copié dans le presse-papiers</p>
+              </div>
+              <label class="ui-notification__close"><input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /><span aria-hidden="true">×</span></label>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-notification ui-notification--warning" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;!&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Session bientôt expirée&lt;/p&gt;
+    &lt;p class="ui-notification__message"&gt;Enregistrez votre travail.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="ui-notification ui-notification--secondary" role="status"&gt;
+  &lt;span class="ui-notification__icon" aria-hidden="true"&gt;i&lt;/span&gt;
+  &lt;div class="ui-notification__content"&gt;
+    &lt;p class="ui-notification__title"&gt;Copié dans le presse-papiers&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="ui-notification__close"&gt;&lt;input class="ui-notification__dismiss" type="checkbox" aria-label="Fermer la notification" /&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="loader">
-          <h2 class="docs-section__title">Indicateur de chargement</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Indicateur de chargement</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Signale un traitement en cours. <code>role="status"</code> annonce le libellé ; s'il ne doit pas être visible, placez-le dans <code>ui-loader__sr-only</code>.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <div class="docs-demo">
+            <span class="ui-loader ui-loader--primary" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Primaire</span></span>
+            <span class="ui-loader ui-loader--secondary" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Secondaire</span></span>
+            <span class="ui-loader ui-loader--success" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Succès</span></span>
+            <span class="ui-loader ui-loader--warning" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Avertissement</span></span>
+            <span class="ui-loader ui-loader--danger" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Erreur</span></span>
+            <span class="ui-loader ui-loader--neutral" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Neutre</span></span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-loader ui-loader--primary" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Primaire&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--secondary" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Secondaire&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--success" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Succès&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--warning" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Avertissement&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--danger" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Erreur&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--neutral" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Neutre&lt;/span&gt;&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Anneau de 16 px, 24 px (par défaut) ou 36 px.</p>
+          <div class="docs-demo">
+            <span class="ui-loader ui-loader--sm" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Petit</span></span>
+            <span class="ui-loader ui-loader--md" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Moyen</span></span>
+            <span class="ui-loader ui-loader--lg" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Grand</span></span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-loader ui-loader--sm" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Petit&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--md" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Moyen&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Grand&lt;/span&gt;&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <span class="ui-loader ui-loader--sans" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">Chargement…</span></span>
+            <span class="ui-loader ui-loader--mono" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__label">npm install</span></span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-loader ui-loader--sans" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Chargement…&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--mono" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;npm install&lt;/span&gt;&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Points lumineux et libellé masqué</h3>
+          <p class="docs-section__description">Variante en trois points, et anneau seul dont le libellé reste lu par les lecteurs d'écran. Animation ralentie ou figée si la réduction des animations est demandée.</p>
+          <div class="docs-demo">
+            <span class="ui-loader ui-loader--secondary" role="status"><span class="ui-loader__dots" aria-hidden="true"><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span></span><span class="ui-loader__label">Envoi en cours</span></span>
+            <span class="ui-loader ui-loader--success ui-loader--lg" role="status"><span class="ui-loader__dots" aria-hidden="true"><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span><span class="ui-loader__dot"></span></span><span class="ui-loader__label">Analyse</span></span>
+            <span class="ui-loader ui-loader--warning ui-loader--lg" role="status"><span class="ui-loader__spinner" aria-hidden="true"></span><span class="ui-loader__sr-only">Chargement</span></span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-loader ui-loader--secondary" role="status"&gt;&lt;span class="ui-loader__dots" aria-hidden="true"&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Envoi en cours&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--success ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__dots" aria-hidden="true"&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;span class="ui-loader__dot"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="ui-loader__label"&gt;Analyse&lt;/span&gt;&lt;/span&gt;
+&lt;span class="ui-loader ui-loader--warning ui-loader--lg" role="status"&gt;&lt;span class="ui-loader__spinner" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ui-loader__sr-only"&gt;Chargement&lt;/span&gt;&lt;/span&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="tooltip">
-          <h2 class="docs-section__title">Infobulle</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Infobulle</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Affiche une information courte au survol ou au focus d'un élément. La bulle est reliée au déclencheur par <code>aria-describedby</code>.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">Survolez ou atteignez chaque déclencheur avec Tab : la bulle apparaît au survol comme au focus clavier.</p>
+          <div class="docs-demo">
+            <span class="ui-tooltip ui-tooltip--primary">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-primary">Primaire</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-primary">Information générale</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--secondary">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-secondary">Secondaire</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-secondary">Astuce ou raccourci</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--success">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-success">Succès</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-success">Action réussie</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--warning">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-warning">Avertissement</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-warning">À vérifier avant de continuer</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--danger">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-danger">Erreur</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-danger">Action irréversible</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--neutral">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-neutral">Neutre</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-neutral">Détail secondaire</span>
+            </span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-tooltip ui-tooltip--primary"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-primary"&gt;Primaire&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-primary"&gt;Information générale&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--secondary"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-secondary"&gt;Secondaire&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-secondary"&gt;Astuce ou raccourci&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--success"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-success"&gt;Succès&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-success"&gt;Action réussie&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--warning"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-warning"&gt;Avertissement&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-warning"&gt;À vérifier avant de continuer&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--danger"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-danger"&gt;Erreur&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-danger"&gt;Action irréversible&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--neutral"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-neutral"&gt;Neutre&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-neutral"&gt;Détail secondaire&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Positions</h3>
+          <p class="docs-section__description">En haut par défaut, ou <code>--bottom</code>, <code>--left</code> et <code>--right</code>.</p>
+          <div class="docs-demo">
+            <span class="ui-tooltip ui-tooltip--top">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-top">En haut</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-top">Position par défaut</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--bottom">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-bottom">En bas</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-bottom">Sous le déclencheur</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--left">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-left">À gauche</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-left">À gauche</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--right">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-right">À droite</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-right">À droite</span>
+            </span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-tooltip ui-tooltip--top"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-top"&gt;En haut&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-top"&gt;Position par défaut&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--bottom"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-bottom"&gt;En bas&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-bottom"&gt;Sous le déclencheur&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--left"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-left"&gt;À gauche&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-left"&gt;À gauche&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--right"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-right"&gt;À droite&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-right"&gt;À droite&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Petit, moyen (par défaut) et grand.</p>
+          <div class="docs-demo">
+            <span class="ui-tooltip ui-tooltip--sm">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-sm">Petite</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-sm">Petite infobulle</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--md">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-md">Moyenne</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-md">Infobulle moyenne</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--lg">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-lg">Grande</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-lg">Grande infobulle</span>
+            </span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-tooltip ui-tooltip--sm"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-sm"&gt;Petite&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-sm"&gt;Petite infobulle&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--md"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-md"&gt;Moyenne&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-md"&gt;Infobulle moyenne&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--lg"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-lg"&gt;Grande&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-lg"&gt;Grande infobulle&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <span class="ui-tooltip ui-tooltip--sans">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-sans">Plus Jakarta Sans</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-sans">Police par défaut</span>
+            </span>
+            <span class="ui-tooltip ui-tooltip--mono">
+              <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-mono">JetBrains Mono</button>
+              <span class="ui-tooltip__bubble" role="tooltip" id="tooltip-mono">Ctrl + Maj + P</span>
+            </span>
+          </div>
+          <pre class="docs-code"><code>&lt;span class="ui-tooltip ui-tooltip--sans"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-sans"&gt;Plus Jakarta Sans&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-sans"&gt;Police par défaut&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="ui-tooltip ui-tooltip--mono"&gt;
+  &lt;button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-mono"&gt;JetBrains Mono&lt;/button&gt;
+  &lt;span class="ui-tooltip__bubble" role="tooltip" id="tooltip-mono"&gt;Ctrl + Maj + P&lt;/span&gt;
+&lt;/span&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="field">
-          <h2 class="docs-section__title">Champ de formulaire</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Champ de formulaire</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Regroupe un libellé, un contrôle (<code>ui-input</code>, <code>ui-textarea</code>…) et un message d'aide. Le libellé s'illumine au focus ; le message d'erreur n'apparaît que lorsque le contrôle est invalide, sans JavaScript (<code>:has()</code>).</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">La couleur du champ s'applique au point du libellé ; associez-la à la même variante du contrôle.</p>
+          <div class="docs-demo">
+            <div class="ui-field ui-field--primary">
+              <label class="ui-field__label" for="field-primary">Primaire</label>
+              <input class="ui-input ui-input--primary" id="field-primary" type="text" placeholder="Primaire" aria-describedby="field-primary-hint" />
+              <p class="ui-field__hint" id="field-primary-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--secondary">
+              <label class="ui-field__label" for="field-secondary">Secondaire</label>
+              <input class="ui-input ui-input--secondary" id="field-secondary" type="text" placeholder="Secondaire" aria-describedby="field-secondary-hint" />
+              <p class="ui-field__hint" id="field-secondary-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--success">
+              <label class="ui-field__label" for="field-success">Succès</label>
+              <input class="ui-input ui-input--success" id="field-success" type="text" placeholder="Succès" aria-describedby="field-success-hint" />
+              <p class="ui-field__hint" id="field-success-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--warning">
+              <label class="ui-field__label" for="field-warning">Avertissement</label>
+              <input class="ui-input ui-input--warning" id="field-warning" type="text" placeholder="Avertissement" aria-describedby="field-warning-hint" />
+              <p class="ui-field__hint" id="field-warning-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--danger">
+              <label class="ui-field__label" for="field-danger">Erreur</label>
+              <input class="ui-input ui-input--danger" id="field-danger" type="text" placeholder="Erreur" aria-describedby="field-danger-hint" />
+              <p class="ui-field__hint" id="field-danger-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--neutral">
+              <label class="ui-field__label" for="field-neutral">Neutre</label>
+              <input class="ui-input ui-input--neutral" id="field-neutral" type="text" placeholder="Neutre" aria-describedby="field-neutral-hint" />
+              <p class="ui-field__hint" id="field-neutral-hint">Message d'aide.</p>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-field ui-field--primary"&gt;
+  &lt;label class="ui-field__label" for="field-primary"&gt;Primaire&lt;/label&gt;
+  &lt;input class="ui-input ui-input--primary" id="field-primary" type="text" placeholder="Primaire" aria-describedby="field-primary-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-primary-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--secondary"&gt;
+  &lt;label class="ui-field__label" for="field-secondary"&gt;Secondaire&lt;/label&gt;
+  &lt;input class="ui-input ui-input--secondary" id="field-secondary" type="text" placeholder="Secondaire" aria-describedby="field-secondary-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-secondary-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--success"&gt;
+  &lt;label class="ui-field__label" for="field-success"&gt;Succès&lt;/label&gt;
+  &lt;input class="ui-input ui-input--success" id="field-success" type="text" placeholder="Succès" aria-describedby="field-success-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-success-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--warning"&gt;
+  &lt;label class="ui-field__label" for="field-warning"&gt;Avertissement&lt;/label&gt;
+  &lt;input class="ui-input ui-input--warning" id="field-warning" type="text" placeholder="Avertissement" aria-describedby="field-warning-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-warning-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--danger"&gt;
+  &lt;label class="ui-field__label" for="field-danger"&gt;Erreur&lt;/label&gt;
+  &lt;input class="ui-input ui-input--danger" id="field-danger" type="text" placeholder="Erreur" aria-describedby="field-danger-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-danger-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--neutral"&gt;
+  &lt;label class="ui-field__label" for="field-neutral"&gt;Neutre&lt;/label&gt;
+  &lt;input class="ui-input ui-input--neutral" id="field-neutral" type="text" placeholder="Neutre" aria-describedby="field-neutral-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-neutral-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">La taille du champ règle le libellé et l'aide ; associez-la à la taille du contrôle.</p>
+          <div class="docs-demo">
+            <div class="ui-field ui-field--sm">
+              <label class="ui-field__label" for="field-sm">Petit</label>
+              <input class="ui-input ui-input--sm" id="field-sm" type="text" placeholder="Taille sm" aria-describedby="field-sm-hint" />
+              <p class="ui-field__hint" id="field-sm-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--md">
+              <label class="ui-field__label" for="field-md">Moyen</label>
+              <input class="ui-input ui-input--md" id="field-md" type="text" placeholder="Taille md" aria-describedby="field-md-hint" />
+              <p class="ui-field__hint" id="field-md-hint">Message d'aide.</p>
+            </div>
+            <div class="ui-field ui-field--lg">
+              <label class="ui-field__label" for="field-lg">Grand</label>
+              <input class="ui-input ui-input--lg" id="field-lg" type="text" placeholder="Taille lg" aria-describedby="field-lg-hint" />
+              <p class="ui-field__hint" id="field-lg-hint">Message d'aide.</p>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-field ui-field--sm"&gt;
+  &lt;label class="ui-field__label" for="field-sm"&gt;Petit&lt;/label&gt;
+  &lt;input class="ui-input ui-input--sm" id="field-sm" type="text" placeholder="Taille sm" aria-describedby="field-sm-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-sm-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--md"&gt;
+  &lt;label class="ui-field__label" for="field-md"&gt;Moyen&lt;/label&gt;
+  &lt;input class="ui-input ui-input--md" id="field-md" type="text" placeholder="Taille md" aria-describedby="field-md-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-md-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--lg"&gt;
+  &lt;label class="ui-field__label" for="field-lg"&gt;Grand&lt;/label&gt;
+  &lt;input class="ui-input ui-input--lg" id="field-lg" type="text" placeholder="Taille lg" aria-describedby="field-lg-hint" /&gt;
+  &lt;p class="ui-field__hint" id="field-lg-hint"&gt;Message d'aide.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <div class="ui-field ui-field--sans">
+              <label class="ui-field__label" for="field-sans">Nom complet</label>
+              <input class="ui-input ui-input--sans" id="field-sans" type="text" placeholder="Ada Lovelace" />
+            </div>
+            <div class="ui-field ui-field--mono">
+              <label class="ui-field__label" for="field-mono">Clé d'API</label>
+              <input class="ui-input ui-input--mono" id="field-mono" type="text" placeholder="sk-cajo-0000" />
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-field ui-field--sans"&gt;
+  &lt;label class="ui-field__label" for="field-sans"&gt;Nom complet&lt;/label&gt;
+  &lt;input class="ui-input ui-input--sans" id="field-sans" type="text" placeholder="Ada Lovelace" /&gt;
+&lt;/div&gt;
+&lt;div class="ui-field ui-field--mono"&gt;
+  &lt;label class="ui-field__label" for="field-mono"&gt;Clé d'API&lt;/label&gt;
+  &lt;input class="ui-input ui-input--mono" id="field-mono" type="text" placeholder="sk-cajo-0000" /&gt;
+&lt;/div&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Validation et états</h3>
+          <p class="docs-section__description">Saisissez une adresse invalide puis quittez le champ : l'aide est remplacée par le message d'erreur. Le libellé indique obligatoire ou facultatif ; un champ désactivé grise son libellé.</p>
+          <div class="docs-demo">
+            <div class="ui-field">
+              <label class="ui-field__label" for="field-email">Adresse e-mail <span class="ui-field__required" aria-hidden="true">*</span></label>
+              <input class="ui-input" id="field-email" type="email" placeholder="vous@exemple.fr" required aria-describedby="field-email-hint field-email-error" />
+              <p class="ui-field__hint" id="field-email-hint">Nous ne la partagerons jamais.</p>
+              <p class="ui-field__error" id="field-email-error">Saisissez une adresse e-mail valide.</p>
+            </div>
+            <div class="ui-field">
+              <label class="ui-field__label" for="field-bio">Biographie <span class="ui-field__optional">(facultatif)</span></label>
+              <textarea class="ui-textarea ui-textarea--sm" id="field-bio" rows="2" placeholder="Quelques mots sur vous" aria-describedby="field-bio-hint"></textarea>
+              <p class="ui-field__hint" id="field-bio-hint">200 caractères maximum.</p>
+            </div>
+            <div class="ui-field">
+              <label class="ui-field__label" for="field-disabled">Identifiant</label>
+              <input class="ui-input" id="field-disabled" type="text" value="cajo-admin" disabled />
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-field"&gt;
+  &lt;label class="ui-field__label" for="field-email"&gt;Adresse e-mail &lt;span class="ui-field__required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+  &lt;input class="ui-input" id="field-email" type="email" placeholder="vous@exemple.fr" required aria-describedby="field-email-hint field-email-error" /&gt;
+  &lt;p class="ui-field__hint" id="field-email-hint"&gt;Nous ne la partagerons jamais.&lt;/p&gt;
+  &lt;p class="ui-field__error" id="field-email-error"&gt;Saisissez une adresse e-mail valide.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field"&gt;
+  &lt;label class="ui-field__label" for="field-bio"&gt;Biographie &lt;span class="ui-field__optional"&gt;(facultatif)&lt;/span&gt;&lt;/label&gt;
+  &lt;textarea class="ui-textarea ui-textarea--sm" id="field-bio" rows="2" placeholder="Quelques mots sur vous" aria-describedby="field-bio-hint"&gt;&lt;/textarea&gt;
+  &lt;p class="ui-field__hint" id="field-bio-hint"&gt;200 caractères maximum.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field"&gt;
+  &lt;label class="ui-field__label" for="field-disabled"&gt;Identifiant&lt;/label&gt;
+  &lt;input class="ui-input" id="field-disabled" type="text" value="cajo-admin" disabled /&gt;
+&lt;/div&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="input">
-          <h2 class="docs-section__title">Champ de texte</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Champ de texte</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Saisie d'un texte court. La classe s'applique directement à l'élément <code>&lt;input&gt;</code> ; associez-lui toujours un libellé (<code>&lt;label&gt;</code> ou <code>aria-label</code>).</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">La couleur s'applique à la bordure, au curseur et au halo de focus. Cliquez dans un champ ou atteignez-le avec Tab.</p>
+          <div class="docs-demo">
+            <input class="ui-input ui-input--primary" id="input-primary" type="text" aria-label="Primaire" placeholder="Primaire" />
+            <input class="ui-input ui-input--secondary" id="input-secondary" type="text" aria-label="Secondaire" placeholder="Secondaire" />
+            <input class="ui-input ui-input--success" id="input-success" type="text" aria-label="Succès" placeholder="Succès" />
+            <input class="ui-input ui-input--warning" id="input-warning" type="text" aria-label="Avertissement" placeholder="Avertissement" />
+            <input class="ui-input ui-input--danger" id="input-danger" type="text" aria-label="Erreur" placeholder="Erreur" />
+            <input class="ui-input ui-input--neutral" id="input-neutral" type="text" aria-label="Neutre" placeholder="Neutre" />
+          </div>
+          <pre class="docs-code"><code>&lt;input class="ui-input ui-input--primary" id="input-primary" type="text" aria-label="Primaire" placeholder="Primaire" /&gt;
+&lt;input class="ui-input ui-input--secondary" id="input-secondary" type="text" aria-label="Secondaire" placeholder="Secondaire" /&gt;
+&lt;input class="ui-input ui-input--success" id="input-success" type="text" aria-label="Succès" placeholder="Succès" /&gt;
+&lt;input class="ui-input ui-input--warning" id="input-warning" type="text" aria-label="Avertissement" placeholder="Avertissement" /&gt;
+&lt;input class="ui-input ui-input--danger" id="input-danger" type="text" aria-label="Erreur" placeholder="Erreur" /&gt;
+&lt;input class="ui-input ui-input--neutral" id="input-neutral" type="text" aria-label="Neutre" placeholder="Neutre" /&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Petit : 32 px · Moyen : 40 px (par défaut) · Grand : 48 px.</p>
+          <div class="docs-demo">
+            <input class="ui-input ui-input--sm" id="input-sm" type="text" aria-label="Petit champ" placeholder="Petit" />
+            <input class="ui-input ui-input--md" id="input-md" type="text" aria-label="Champ moyen" placeholder="Moyen" />
+            <input class="ui-input ui-input--lg" id="input-lg" type="text" aria-label="Grand champ" placeholder="Grand" />
+          </div>
+          <pre class="docs-code"><code>&lt;input class="ui-input ui-input--sm" id="input-sm" type="text" aria-label="Petit champ" placeholder="Petit" /&gt;
+&lt;input class="ui-input ui-input--md" id="input-md" type="text" aria-label="Champ moyen" placeholder="Moyen" /&gt;
+&lt;input class="ui-input ui-input--lg" id="input-lg" type="text" aria-label="Grand champ" placeholder="Grand" /&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour les codes et identifiants.</p>
+          <div class="docs-demo">
+            <input class="ui-input ui-input--sans" id="input-sans" type="text" aria-label="Nom complet" placeholder="Plus Jakarta Sans" />
+            <input class="ui-input ui-input--mono" id="input-mono" type="text" aria-label="Clé d'API" placeholder="sk-cajo-0000" />
+          </div>
+          <pre class="docs-code"><code>&lt;input class="ui-input ui-input--sans" id="input-sans" type="text" aria-label="Nom complet" placeholder="Plus Jakarta Sans" /&gt;
+&lt;input class="ui-input ui-input--mono" id="input-mono" type="text" aria-label="Clé d'API" placeholder="sk-cajo-0000" /&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">États</h3>
+          <p class="docs-section__description">Une adresse invalide passe en erreur après la saisie (<code>:user-invalid</code>) ; <code>aria-invalid="true"</code> force cet état. Les attributs natifs <code>readonly</code> et <code>disabled</code> sont pris en charge.</p>
+          <div class="docs-demo">
+            <input class="ui-input" id="input-email" type="email" aria-label="Adresse e-mail" placeholder="vous@exemple.fr" required />
+            <input class="ui-input" id="input-invalid" type="text" aria-label="Identifiant" value="ab" aria-invalid="true" />
+            <input class="ui-input" id="input-readonly" type="text" aria-label="Référence" value="CAJO-2026-001" readonly />
+            <input class="ui-input" id="input-disabled" type="text" aria-label="Champ désactivé" placeholder="Indisponible" disabled />
+          </div>
+          <pre class="docs-code"><code>&lt;input class="ui-input" id="input-email" type="email" aria-label="Adresse e-mail" placeholder="vous@exemple.fr" required /&gt;
+&lt;input class="ui-input" id="input-invalid" type="text" aria-label="Identifiant" value="ab" aria-invalid="true" /&gt;
+&lt;input class="ui-input" id="input-readonly" type="text" aria-label="Référence" value="CAJO-2026-001" readonly /&gt;
+&lt;input class="ui-input" id="input-disabled" type="text" aria-label="Champ désactivé" placeholder="Indisponible" disabled /&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="textarea">
-          <h2 class="docs-section__title">Zone de texte</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Zone de texte</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Saisie d'un texte long sur plusieurs lignes, redimensionnable verticalement. La classe s'applique directement à l'élément <code>&lt;textarea&gt;</code> ; associez-lui toujours un libellé.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <div class="docs-demo">
+            <textarea class="ui-textarea ui-textarea--primary" id="textarea-primary" rows="3" aria-label="Primaire" placeholder="Violet Nebula"></textarea>
+            <textarea class="ui-textarea ui-textarea--secondary" id="textarea-secondary" rows="3" aria-label="Secondaire" placeholder="Arctic Cyan"></textarea>
+            <textarea class="ui-textarea ui-textarea--success" id="textarea-success" rows="3" aria-label="Succès" placeholder="Emerald Pulse"></textarea>
+            <textarea class="ui-textarea ui-textarea--warning" id="textarea-warning" rows="3" aria-label="Avertissement" placeholder="Solar Amber"></textarea>
+            <textarea class="ui-textarea ui-textarea--danger" id="textarea-danger" rows="3" aria-label="Erreur" placeholder="Erreur"></textarea>
+            <textarea class="ui-textarea ui-textarea--neutral" id="textarea-neutral" rows="3" aria-label="Neutre" placeholder="Neutre"></textarea>
+          </div>
+          <pre class="docs-code"><code>&lt;textarea class="ui-textarea ui-textarea--primary" id="textarea-primary" rows="3" aria-label="Primaire" placeholder="Violet Nebula"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--secondary" id="textarea-secondary" rows="3" aria-label="Secondaire" placeholder="Arctic Cyan"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--success" id="textarea-success" rows="3" aria-label="Succès" placeholder="Emerald Pulse"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--warning" id="textarea-warning" rows="3" aria-label="Avertissement" placeholder="Solar Amber"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--danger" id="textarea-danger" rows="3" aria-label="Erreur" placeholder="Erreur"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--neutral" id="textarea-neutral" rows="3" aria-label="Neutre" placeholder="Neutre"&gt;&lt;/textarea&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Hauteur minimale : 80 px, 128 px (par défaut) ou 192 px.</p>
+          <div class="docs-demo">
+            <textarea class="ui-textarea ui-textarea--sm" id="textarea-sm" aria-label="Petit" placeholder="Taille sm"></textarea>
+            <textarea class="ui-textarea ui-textarea--md" id="textarea-md" aria-label="Moyen" placeholder="Taille md"></textarea>
+            <textarea class="ui-textarea ui-textarea--lg" id="textarea-lg" aria-label="Grand" placeholder="Taille lg"></textarea>
+          </div>
+          <pre class="docs-code"><code>&lt;textarea class="ui-textarea ui-textarea--sm" id="textarea-sm" aria-label="Petit" placeholder="Taille sm"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--md" id="textarea-md" aria-label="Moyen" placeholder="Taille md"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--lg" id="textarea-lg" aria-label="Grand" placeholder="Taille lg"&gt;&lt;/textarea&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans pour le texte courant, JetBrains Mono pour le texte technique.</p>
+          <div class="docs-demo">
+            <textarea class="ui-textarea ui-textarea--sans" id="textarea-sans" rows="3" aria-label="Message" placeholder="Un message lisible"></textarea>
+            <textarea class="ui-textarea ui-textarea--mono" id="textarea-mono" rows="3" aria-label="Journal" placeholder="build_output_2026"></textarea>
+          </div>
+          <pre class="docs-code"><code>&lt;textarea class="ui-textarea ui-textarea--sans" id="textarea-sans" rows="3" aria-label="Message" placeholder="Un message lisible"&gt;&lt;/textarea&gt;
+&lt;textarea class="ui-textarea ui-textarea--mono" id="textarea-mono" rows="3" aria-label="Journal" placeholder="build_output_2026"&gt;&lt;/textarea&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">États</h3>
+          <p class="docs-section__description"><code>aria-invalid="true"</code> signale une erreur, à accompagner d'un message explicite relié par <code>aria-describedby</code>. L'attribut natif <code>disabled</code> bloque aussi le redimensionnement.</p>
+          <div class="docs-demo">
+            <div class="ui-field">
+              <label class="ui-field__label" for="textarea-error">Message</label>
+              <textarea class="ui-textarea" id="textarea-error" rows="3" aria-invalid="true" aria-describedby="textarea-error-error">Texte trop court</textarea>
+              <p class="ui-field__error" id="textarea-error-error">Saisissez au moins 20 caractères.</p>
+            </div>
+            <div class="ui-field">
+              <label class="ui-field__label" for="textarea-disabled">Désactivée</label>
+              <textarea class="ui-textarea" id="textarea-disabled" rows="3" placeholder="Indisponible" disabled></textarea>
+            </div>
+          </div>
+          <pre class="docs-code"><code>&lt;div class="ui-field"&gt;
+  &lt;label class="ui-field__label" for="textarea-error"&gt;Message&lt;/label&gt;
+  &lt;textarea class="ui-textarea" id="textarea-error" rows="3" aria-invalid="true" aria-describedby="textarea-error-error"&gt;Texte trop court&lt;/textarea&gt;
+  &lt;p class="ui-field__error" id="textarea-error-error"&gt;Saisissez au moins 20 caractères.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="ui-field"&gt;
+  &lt;label class="ui-field__label" for="textarea-disabled"&gt;Désactivée&lt;/label&gt;
+  &lt;textarea class="ui-textarea" id="textarea-disabled" rows="3" placeholder="Indisponible" disabled&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="checkbox">
-          <h2 class="docs-section__title">Case à cocher</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Case à cocher</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Active ou désactive une option. La case native reste dans le HTML, masquée visuellement : clic sur le libellé, clavier (Tab puis Espace) et lecteurs d'écran fonctionnent sans JavaScript.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">La couleur s'applique au remplissage, à la bordure et au halo de la case cochée.</p>
+          <div class="docs-demo">
+            <label class="ui-checkbox ui-checkbox--primary">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Primaire</span>
+            </label>
+            <label class="ui-checkbox ui-checkbox--secondary">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Secondaire</span>
+            </label>
+            <label class="ui-checkbox ui-checkbox--success">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Succès</span>
+            </label>
+            <label class="ui-checkbox ui-checkbox--warning">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Avertissement</span>
+            </label>
+            <label class="ui-checkbox ui-checkbox--danger">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Erreur</span>
+            </label>
+            <label class="ui-checkbox ui-checkbox--neutral">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Neutre</span>
+            </label>
+          </div>
+          <pre class="docs-code"><code>&lt;label class="ui-checkbox ui-checkbox--primary"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Primaire&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--secondary"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Secondaire&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--success"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Succès&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--warning"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Avertissement&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--danger"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Erreur&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--neutral"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Neutre&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Case de 16 px, 20 px (par défaut) ou 24 px.</p>
+          <div class="docs-demo">
+            <label class="ui-checkbox ui-checkbox--sm">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Petite</span>
+            </label>
+            <label class="ui-checkbox ui-checkbox--md">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Moyenne</span>
+            </label>
+            <label class="ui-checkbox ui-checkbox--lg">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Grande</span>
+            </label>
+          </div>
+          <pre class="docs-code"><code>&lt;label class="ui-checkbox ui-checkbox--sm"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Petite&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--md"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Moyenne&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--lg"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Grande&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <label class="ui-checkbox ui-checkbox--sans">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Plus Jakarta Sans</span>
+            </label>
+            <label class="ui-checkbox ui-checkbox--mono">
+              <input class="ui-checkbox__input" type="checkbox" checked />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">JetBrains Mono</span>
+            </label>
+          </div>
+          <pre class="docs-code"><code>&lt;label class="ui-checkbox ui-checkbox--sans"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Plus Jakarta Sans&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox ui-checkbox--mono"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;JetBrains Mono&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">États</h3>
+          <p class="docs-section__description">Cochez puis décochez la case obligatoire : elle passe en erreur (<code>:user-invalid</code>). L'attribut natif <code>disabled</code> est pris en charge.</p>
+          <div class="docs-demo">
+            <label class="ui-checkbox">
+              <input class="ui-checkbox__input" type="checkbox" />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Non cochée</span>
+            </label>
+            <label class="ui-checkbox">
+              <input class="ui-checkbox__input" type="checkbox" required />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">J'accepte les conditions</span>
+            </label>
+            <label class="ui-checkbox">
+              <input class="ui-checkbox__input" type="checkbox" disabled />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Désactivée</span>
+            </label>
+            <label class="ui-checkbox">
+              <input class="ui-checkbox__input" type="checkbox" checked disabled />
+              <span class="ui-checkbox__box" aria-hidden="true"></span>
+              <span class="ui-checkbox__label">Cochée et désactivée</span>
+            </label>
+          </div>
+          <pre class="docs-code"><code>&lt;label class="ui-checkbox"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Non cochée&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" required /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;J'accepte les conditions&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" disabled /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Désactivée&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-checkbox"&gt;
+  &lt;input class="ui-checkbox__input" type="checkbox" checked disabled /&gt;
+  &lt;span class="ui-checkbox__box" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-checkbox__label"&gt;Cochée et désactivée&lt;/span&gt;
+&lt;/label&gt;</code></pre>
         </section>
 
         <section class="docs-section" id="radio">
-          <h2 class="docs-section__title">Bouton radio</h2>
+          <div class="docs-section__header">
+            <h2 class="docs-section__title">Bouton radio</h2>
+            <span class="ui-badge ui-badge--success ui-badge--sm"><span class="ui-badge__dot" aria-hidden="true"></span>Disponible</span>
+          </div>
+          <p class="docs-section__description">Choix unique parmi plusieurs options d'un même groupe (attribut <code>name</code> commun). Le bouton natif reste dans le HTML, masqué visuellement : Tab pour atteindre le groupe, flèches pour changer d'option.</p>
+
+          <h3 class="docs-section__subtitle">Couleurs</h3>
+          <p class="docs-section__description">La couleur s'applique au point lumineux, à la bordure et au halo du bouton sélectionné.</p>
+          <div class="docs-demo">
+            <label class="ui-radio ui-radio--primary">
+              <input class="ui-radio__input" type="radio" name="radio-color-primary" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Primaire</span>
+            </label>
+            <label class="ui-radio ui-radio--secondary">
+              <input class="ui-radio__input" type="radio" name="radio-color-secondary" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Secondaire</span>
+            </label>
+            <label class="ui-radio ui-radio--success">
+              <input class="ui-radio__input" type="radio" name="radio-color-success" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Succès</span>
+            </label>
+            <label class="ui-radio ui-radio--warning">
+              <input class="ui-radio__input" type="radio" name="radio-color-warning" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Avertissement</span>
+            </label>
+            <label class="ui-radio ui-radio--danger">
+              <input class="ui-radio__input" type="radio" name="radio-color-danger" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Erreur</span>
+            </label>
+            <label class="ui-radio ui-radio--neutral">
+              <input class="ui-radio__input" type="radio" name="radio-color-neutral" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Neutre</span>
+            </label>
+          </div>
+          <pre class="docs-code"><code>&lt;label class="ui-radio ui-radio--primary"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-primary" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Primaire&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--secondary"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-secondary" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Secondaire&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--success"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-success" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Succès&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--warning"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-warning" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Avertissement&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--danger"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-danger" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Erreur&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--neutral"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-color-neutral" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Neutre&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Tailles</h3>
+          <p class="docs-section__description">Bouton de 16 px, 20 px (par défaut) ou 24 px.</p>
+          <div class="docs-demo">
+            <label class="ui-radio ui-radio--sm">
+              <input class="ui-radio__input" type="radio" name="radio-size" />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Petit</span>
+            </label>
+            <label class="ui-radio ui-radio--md">
+              <input class="ui-radio__input" type="radio" name="radio-size" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Moyen</span>
+            </label>
+            <label class="ui-radio ui-radio--lg">
+              <input class="ui-radio__input" type="radio" name="radio-size" />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Grand</span>
+            </label>
+          </div>
+          <pre class="docs-code"><code>&lt;label class="ui-radio ui-radio--sm"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-size" /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Petit&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--md"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-size" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Moyen&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--lg"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-size" /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Grand&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Polices</h3>
+          <p class="docs-section__description">Plus Jakarta Sans par défaut, JetBrains Mono pour un rendu technique.</p>
+          <div class="docs-demo">
+            <label class="ui-radio ui-radio--sans">
+              <input class="ui-radio__input" type="radio" name="radio-font" checked />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">Plus Jakarta Sans</span>
+            </label>
+            <label class="ui-radio ui-radio--mono">
+              <input class="ui-radio__input" type="radio" name="radio-font" />
+              <span class="ui-radio__circle" aria-hidden="true"></span>
+              <span class="ui-radio__label">JetBrains Mono</span>
+            </label>
+          </div>
+          <pre class="docs-code"><code>&lt;label class="ui-radio ui-radio--sans"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-font" checked /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;Plus Jakarta Sans&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="ui-radio ui-radio--mono"&gt;
+  &lt;input class="ui-radio__input" type="radio" name="radio-font" /&gt;
+  &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="ui-radio__label"&gt;JetBrains Mono&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+
+          <h3 class="docs-section__subtitle">Groupe et états</h3>
+          <p class="docs-section__description">Regroupez les options dans un <code>&lt;fieldset&gt;</code> <code>ui-radio-group</code> avec sa légende ; <code>--inline</code> les aligne horizontalement. L'attribut <code>disabled</code> est pris en charge.</p>
+          <div class="docs-demo">
+            <fieldset class="ui-radio-group">
+              <legend class="ui-radio-group__legend">Formule</legend>
+              <label class="ui-radio ui-radio--secondary">
+                <input class="ui-radio__input" type="radio" name="radio-plan" checked />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Mensuelle</span>
+              </label>
+              <label class="ui-radio ui-radio--secondary">
+                <input class="ui-radio__input" type="radio" name="radio-plan" />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Annuelle</span>
+              </label>
+              <label class="ui-radio ui-radio--secondary">
+                <input class="ui-radio__input" type="radio" name="radio-plan" disabled />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Entreprise (bientôt)</span>
+              </label>
+            </fieldset>
+            <fieldset class="ui-radio-group ui-radio-group--inline">
+              <legend class="ui-radio-group__legend">Livraison</legend>
+              <label class="ui-radio">
+                <input class="ui-radio__input" type="radio" name="radio-delivery" checked />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Standard</span>
+              </label>
+              <label class="ui-radio">
+                <input class="ui-radio__input" type="radio" name="radio-delivery" />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Express</span>
+              </label>
+              <label class="ui-radio">
+                <input class="ui-radio__input" type="radio" name="radio-delivery" disabled />
+                <span class="ui-radio__circle" aria-hidden="true"></span>
+                <span class="ui-radio__label">Retrait</span>
+              </label>
+            </fieldset>
+          </div>
+          <pre class="docs-code"><code>&lt;fieldset class="ui-radio-group"&gt;
+  &lt;legend class="ui-radio-group__legend"&gt;Formule&lt;/legend&gt;
+  &lt;label class="ui-radio ui-radio--secondary"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-plan" checked /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Mensuelle&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="ui-radio ui-radio--secondary"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-plan" /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Annuelle&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="ui-radio ui-radio--secondary"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-plan" disabled /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Entreprise (bientôt)&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;fieldset class="ui-radio-group ui-radio-group--inline"&gt;
+  &lt;legend class="ui-radio-group__legend"&gt;Livraison&lt;/legend&gt;
+  &lt;label class="ui-radio"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-delivery" checked /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Standard&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="ui-radio"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-delivery" /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Express&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="ui-radio"&gt;
+    &lt;input class="ui-radio__input" type="radio" name="radio-delivery" disabled /&gt;
+    &lt;span class="ui-radio__circle" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ui-radio__label"&gt;Retrait&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
         </section>
 
+        <footer class="docs-footer">
+          <p>CAJO · Projet Sass &amp; Tailwind CSS · 2026</p>
+        </footer>
       </main>
     </div>
-
-    <footer class="docs-footer">
-    </footer>
   </body>
 </html>
